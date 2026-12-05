@@ -1,0 +1,245 @@
+const navItems = [
+  ['Команда', 'team'],
+  ['PR', 'pr'],
+  ['HR', 'hr'],
+  ['Fundraising', 'fundraising'],
+  ['Проекты', 'projects'],
+];
+
+const app = document.querySelector('#app');
+
+function currentRoute() {
+  return window.location.hash.startsWith('#/')
+    ? window.location.hash.slice(2).replace(/\/$/, '')
+    : '';
+}
+
+function header(route) {
+  return `
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#/" aria-label="Enactus EC — главная">
+          <span class="brand-mark" aria-hidden="true">E</span>
+          <span class="brand-copy">ENACTUS EC<small>ENGINEERING COLLEGE</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Открыть меню">☰</button>
+        <nav class="main-nav" id="main-nav" aria-label="Главная навигация">
+          ${navItems.map(([label, path]) => `<a class="nav-link" href="#/${path}" ${route === path ? 'aria-current="page"' : ''}>${label}</a>`).join('')}
+          <a class="nav-link nav-join" href="#/contacts">Связаться</a>
+        </nav>
+      </div>
+    </header>`;
+}
+
+function footer() {
+  return `
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a class="brand" href="#/">
+          <span class="brand-mark" aria-hidden="true">E</span>
+          <span class="brand-copy">ENACTUS EC<small>ENGINEERING COLLEGE</small></span>
+        </a>
+        <p>Студенты создают решения для жизни.</p>
+        <div class="footer-links"><a href="#/projects">Проекты</a><a href="#/contacts">Контакты</a></div>
+      </div>
+    </footer>`;
+}
+
+function homePage() {
+  const projects = ['easygo', 'eco-brew', 'Keepo', 'Saqta'];
+  return `
+    <main id="main" class="animate-in">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <span class="eyebrow">Enactus Engineering College · Кыргызстан</span>
+            <h1>Большие идеи<br />начинаются <span>здесь.</span></h1>
+            <p class="lead">Мы — студенческая команда Enactus EC. Создаём проекты, которые помогают улучшать жизнь людей и студентов.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#/projects">Наши проекты <span aria-hidden="true">↗</span></a>
+              <a class="button button-secondary" href="#/team">Познакомиться с командой</a>
+            </div>
+          </div>
+          <div class="hero-art" aria-label="Логотип команды Enactus Engineering College">
+            <div class="orbit"><span class="orbit-dot"></span></div>
+            <div class="logo-card"><img src="assets/enactus-ec-logo.png" alt="Логотип Enactus Engineering College" /></div>
+            <div class="hero-note">Инициатива студентов.<br />Польза для сообщества.</div>
+          </div>
+        </div>
+      </section>
+      <div class="ticker" aria-label="Кратко о команде">
+        <div class="container ticker-inner">
+          <span class="ticker-item"><b>01</b> Студенты колледжа и университета</span>
+          <span class="ticker-item"><b>02</b> Инженерное мышление</span>
+          <span class="ticker-item"><b>03</b> Проекты с пользой</span>
+        </div>
+      </div>
+      <section class="section">
+        <div class="container">
+          <div class="section-heading">
+            <div><span class="eyebrow">Идеи в действии</span><h2>Четыре проекта.<br />Одна команда.</h2></div>
+            <p>Каждый проект начинается с вопроса: как сделать повседневную жизнь лучше? Познакомьтесь с идеями Enactus EC.</p>
+          </div>
+          <div class="project-grid">
+            ${projects.map((name, index) => `<a class="project-card" href="#/project/${name.toLowerCase()}"><span class="project-index">0${index + 1}</span><h3>${name}</h3><p>Познакомьтесь с проектом Enactus EC.</p><span class="card-link">О проекте <span aria-hidden="true">↗</span></span></a>`).join('')}
+          </div>
+        </div>
+      </section>
+      <section class="section" style="padding-top:0">
+        <div class="container story-panel">
+          <div class="story-copy"><span class="eyebrow">О нас</span><h2>Учимся создавать решения вместе.</h2><p>Enactus EC объединяет студентов, которые хотят применять знания на практике. В команде можно развивать идеи, работать над проектами и учиться сотрудничать.</p><a class="button button-dark" href="#/team">Узнать о команде <span aria-hidden="true">↗</span></a></div>
+          <div class="story-art" aria-hidden="true"><span class="story-stamp">EC</span></div>
+        </div>
+      </section>
+      <section class="section" style="padding-top:0">
+        <div class="container cta-band"><div><span class="eyebrow">Вместе сильнее</span><h2>Хочешь узнать о команде или связаться с нами?</h2></div><a class="button button-primary" href="#/contacts">Наши контакты <span aria-hidden="true">↗</span></a></div>
+      </section>
+    </main>`;
+}
+
+function teamPage() {
+  const leaders = [
+    ['У', 'Улук', 'Капитан команды'],
+    ['А', 'Адина', 'Вице-капитан'],
+    ['У', 'Умай', 'Вице-капитан'],
+  ];
+  return `
+    <main id="main" class="animate-in">
+      <section class="page-hero"><div class="container"><span class="eyebrow">Люди Enactus EC</span><h1>Команда, которая превращает идеи в действия.</h1><p class="lead">Студенты инженерного колледжа и университета объединяются, чтобы учиться, сотрудничать и создавать полезные проекты.</p></div></section>
+      <section class="page-content"><div class="container">
+        <div class="section-heading"><div><span class="eyebrow">Руководство</span><h2>Студенческое лидерство</h2></div><p>Капитан и вице-капитаны помогают команде двигаться к общим целям.</p></div>
+        <div class="team-strip">${leaders.map(([initial, name, role]) => `<article class="team-card"><div class="avatar" aria-hidden="true">${initial}</div><h3>${name}</h3><p>${role}</p></article>`).join('')}</div>
+        <div class="section-heading" style="margin-top:5rem"><div><span class="eyebrow">Советники</span><h2>Поддержка команды</h2></div><p>Имена советников добавим после подтверждения.</p></div>
+        <div class="info-grid"><article class="info-card"><span class="eyebrow">Advisor</span><h3>Business Advisor</h3><p>Помогает команде развивать практический и предпринимательский взгляд на проекты.</p></article><article class="info-card"><span class="eyebrow">Advisor</span><h3>Academic Advisor</h3><p>Поддерживает учебную и исследовательскую сторону работы команды.</p></article><article class="info-card"><span class="eyebrow">Участники</span><h3>Студенты колледжа и университета</h3><p>Участниками команды становятся действующие студенты инженерного колледжа и связанного с ним университета.</p></article></div>
+      </div></section>
+      <section class="section" style="padding-top:0"><div class="container cta-band"><div><span class="eyebrow">Хочешь присоединиться?</span><h2>Узнай, как связаться с командой.</h2></div><a class="button button-primary" href="#/contacts">Контакты <span aria-hidden="true">↗</span></a></div></section>
+    </main>`;
+}
+
+const departmentInfo = {
+  pr: {
+    title: 'PR',
+    fullName: 'Public Relations',
+    intro: 'PR помогает команде рассказывать о своей работе и проектах понятным и интересным языком.',
+    focus: 'Коммуникация, публикации, визуальные материалы и связь с аудиторией.',
+  },
+  hr: {
+    title: 'HR',
+    fullName: 'Human Resources',
+    intro: 'HR помогает создавать поддерживающую среду, где участники могут расти и работать вместе.',
+    focus: 'Работа с участниками, знакомство новых студентов с командой и командное взаимодействие.',
+  },
+};
+
+function departmentPage(key) {
+  const department = departmentInfo[key];
+  return `
+    <main id="main" class="animate-in">
+      <section class="page-hero"><div class="container"><span class="eyebrow">Подразделение Enactus EC</span><h1>${department.title}</h1><p class="lead">${department.intro}</p></div></section>
+      <section class="page-content"><div class="container">
+        <div class="project-detail">
+          <aside class="detail-aside"><span class="eyebrow">Направление</span><h2>${department.fullName}</h2><p>Часть студенческой команды Enactus EC.</p><a class="button button-dark" href="#/team">Вся команда</a></aside>
+          <div class="detail-copy"><h2>Чем занимается направление</h2><p>${department.focus}</p><div class="placeholder-box">Это общее описание направления. Конкретные задачи, состав и примеры работы Enactus EC команда добавит позже.</div><h3>Хочешь узнать больше?</h3><p>Свяжись с командой Enactus EC — расскажем о текущих возможностях и участии студентов.</p><a class="button button-primary" href="#/contacts">Контакты команды</a></div>
+        </div>
+      </div></section>
+    </main>`;
+}
+
+function fundraisingPage() {
+  return `
+    <main id="main" class="animate-in">
+      <section class="page-hero"><div class="container"><span class="eyebrow">Подразделение Enactus EC</span><h1>Fundraising</h1><p class="lead">Направление помогает искать ресурсы и партнёрскую поддержку для развития студенческих проектов.</p></div></section>
+      <section class="page-content"><div class="container">
+        <div class="section-heading"><div><span class="eyebrow">Ресурсы и партнёрства</span><h2>Помогаем идеям двигаться вперёд.</h2></div><p>Устойчивые проекты требуют планирования, сотрудничества и ответственного отношения к ресурсам.</p></div>
+        <div class="info-grid"><article class="info-card"><span class="eyebrow">Партнёрство</span><h3>Находить общие цели</h3><p>Искать организации и людей, которым близка идея проекта и сотрудничества со студентами.</p></article><article class="info-card"><span class="eyebrow">Ресурсы</span><h3>Поддерживать проекты</h3><p>Продумывать, какие ресурсы необходимы для развития инициатив команды.</p></article><article class="info-card"><span class="eyebrow">Планирование</span><h3>Работать прозрачно</h3><p>Планировать работу с партнёрами и ресурсами ответственно и понятно.</p></article></div>
+        <div class="placeholder-box">Это общее описание fundraising-направления. Партнёров, результаты, конкретные задачи и состав подразделения добавим после подтверждения командой.</div>
+        <div style="margin-top:2rem"><a class="button button-dark" href="#/contacts">Связаться с командой</a></div>
+      </div></section>
+    </main>`;
+}
+
+function projectsPage() {
+  const names = ['easygo', 'eco-brew', 'Keepo', 'Saqta'];
+  return `
+    <main id="main" class="animate-in">
+      <section class="page-hero"><div class="container"><span class="eyebrow">Идеи Enactus EC</span><h1>Проекты, которые растут из идей.</h1><p class="lead">Четыре проекта студенческой команды. Подробности о каждом появятся, когда команда подготовит описания.</p></div></section>
+      <section class="page-content"><div class="container"><div class="project-grid">
+        ${names.map((name, index) => `<a class="project-card" href="#/project/${name.toLowerCase()}"><span class="project-index">0${index + 1}</span><h3>${name}</h3><p>Студенческий проект Enactus EC.</p><span class="card-link">Открыть страницу <span aria-hidden="true">↗</span></span></a>`).join('')}
+      </div></div></section>
+    </main>`;
+}
+
+const projectNames = {
+  easygo: 'easygo',
+  'eco-brew': 'eco-brew',
+  keepo: 'Keepo',
+  saqta: 'Saqta',
+};
+
+function projectPage(key) {
+  const name = projectNames[key];
+  if (!name) return placeholderPage('projects');
+  return `
+    <main id="main" class="animate-in">
+      <section class="page-hero"><div class="container"><span class="eyebrow">Проект Enactus EC</span><h1>${name}</h1><p class="lead">Студенческий проект инженерного колледжа.</p></div></section>
+      <section class="page-content"><div class="container project-detail">
+        <aside class="detail-aside"><span class="eyebrow">Enactus EC</span><h2>${name}</h2><p>Командный проект</p><a class="button button-dark" href="#/projects">Все проекты</a></aside>
+        <div class="detail-copy"><h2>О проекте</h2><div class="placeholder-box">Описание проекта добавим позже, когда команда подготовит и утвердит информацию.</div><h3>Что будет на этой странице</h3><p>Идея проекта, какую задачу он решает, для кого создан, текущий статус и участники.</p></div>
+      </div></section>
+    </main>`;
+}
+
+function contactsPage() {
+  return `
+    <main id="main" class="animate-in">
+      <section class="page-hero"><div class="container"><span class="eyebrow">На связи</span><h1>Давайте познакомимся.</h1><p class="lead">Напиши или позвони команде Enactus EC, чтобы узнать о проектах и возможностях участия.</p></div></section>
+      <section class="page-content"><div class="container">
+        <div class="contact-grid">
+          <a class="contact-card" href="tel:0226083646"><span>Позвонить команде</span><strong>022 608 3646</strong></a>
+          <a class="contact-card" href="https://www.instagram.com/enactus_ec/" target="_blank" rel="noreferrer"><span>Instagram</span><strong>@enactus_ec <span aria-hidden="true">↗</span></strong></a>
+        </div>
+        <div class="placeholder-box">Участниками студенческой команды могут стать действующие студенты инженерного колледжа и связанного с ним университета. Подробности можно уточнить у команды.</div>
+      </div></section>
+    </main>`;
+}
+
+function placeholderPage(route) {
+  const known = navItems.find(([, path]) => path === route)?.[0] || 'Раздел';
+  return `<main id="main" class="page-hero"><div class="container"><span class="eyebrow">Enactus EC</span><h1>${known}</h1><p class="lead">Раздел готовится. Информация будет добавлена командой.</p><a class="button button-primary" href="#/">На главную</a></div></main>`;
+}
+
+function render() {
+  const route = currentRoute();
+  const firstSegment = route.split('/')[0];
+  const content = route === '' ? homePage()
+    : firstSegment === 'team' ? teamPage()
+        : firstSegment === 'fundraising' ? fundraisingPage()
+        : firstSegment === 'projects' ? projectsPage()
+        : firstSegment === 'project' ? projectPage(route.split('/')[1])
+        : firstSegment === 'contacts' ? contactsPage()
+      : departmentInfo[firstSegment] ? departmentPage(firstSegment)
+        : placeholderPage(firstSegment);
+  app.innerHTML = `${header(route.split('/')[0])}${content}${footer()}`;
+  const menu = document.querySelector('.menu-toggle');
+  menu?.addEventListener('click', () => {
+    const nav = document.querySelector('.main-nav');
+    const expanded = menu.getAttribute('aria-expanded') === 'true';
+    menu.setAttribute('aria-expanded', String(!expanded));
+    menu.setAttribute('aria-label', expanded ? 'Открыть меню' : 'Закрыть меню');
+    nav.classList.toggle('is-open', !expanded);
+  });
+  document.querySelectorAll('.main-nav a').forEach((link) => link.addEventListener('click', () => {
+    document.querySelector('.main-nav')?.classList.remove('is-open');
+    menu?.setAttribute('aria-expanded', 'false');
+    menu?.setAttribute('aria-label', 'Открыть меню');
+  }));
+  const title = route === 'team' ? 'Команда'
+    : departmentInfo[firstSegment]?.title || (firstSegment === 'fundraising' ? 'Fundraising' : '')
+      || (firstSegment === 'projects' ? 'Проекты' : '')
+      || (firstSegment === 'contacts' ? 'Контакты' : '')
+      || (firstSegment === 'project' ? projectNames[route.split('/')[1]] || 'Проект' : 'Главная');
+  document.title = `${title} — Enactus EC`;
+}
+
+window.addEventListener('hashchange', render);
+render();
