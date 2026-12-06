@@ -127,21 +127,33 @@ const departmentInfo = {
   hr: {
     title: 'HR',
     fullName: 'Human Resources',
-    intro: 'HR помогает создавать поддерживающую среду, где участники могут расти и работать вместе.',
-    focus: 'Работа с участниками, знакомство новых студентов с командой и командное взаимодействие.',
+    intro: 'HR помогает участникам знакомиться с командой, взаимодействовать друг с другом и делиться обратной связью.',
+    focus: 'Направление координирует внутреннюю работу HR, помогает участникам ориентироваться в командных задачах и поддерживает рабочее взаимодействие.',
+    note: 'Имена участников и личные контакты не указаны. Их можно добавить, если каждый участник согласится на публикацию.',
+    roles: [
+      ['HR Coordinator', 'Координирует работу HR-направления, распределяет задачи внутри отдела и взаимодействует с руководством команды.'],
+      ['Deputy Coordinator', 'Поддерживает координацию задач, помогает организовывать работу отдела и фиксировать итоги встреч.'],
+      ['HR Specialist', 'Помогает участникам выстраивать рабочее взаимодействие и поддерживает командную коммуникацию.'],
+      ['HR Assistant', 'Помогает с организационными поручениями и оформлением рабочих документов HR-отдела.'],
+      ['HR Online Coordinator', 'Готовит онлайн-опросы и собирает обратную связь от участников команды.'],
+    ],
   },
 };
 
 function departmentPage(key) {
   const department = departmentInfo[key];
+  const roles = department.roles?.length
+    ? `<section style="margin-top:4rem"><div class="section-heading"><div><span class="eyebrow">Команда HR</span><h2>Роли и обязанности</h2></div><p>Кратко о том, как распределена работа внутри направления.</p></div><div class="info-grid">${department.roles.map(([title, description]) => `<article class="info-card"><span class="eyebrow">HR</span><h3>${title}</h3><p>${description}</p></article>`).join('')}</div></section>`
+    : '';
   return `
     <main id="main" class="animate-in">
       <section class="page-hero"><div class="container"><span class="eyebrow">Подразделение Enactus EC</span><h1>${department.title}</h1><p class="lead">${department.intro}</p></div></section>
       <section class="page-content"><div class="container">
         <div class="project-detail">
           <aside class="detail-aside"><span class="eyebrow">Направление</span><h2>${department.fullName}</h2><p>Часть студенческой команды Enactus EC.</p><a class="button button-dark" href="#/team">Вся команда</a></aside>
-          <div class="detail-copy"><h2>Чем занимается направление</h2><p>${department.focus}</p><div class="placeholder-box">Это общее описание направления. Конкретные задачи, состав и примеры работы Enactus EC команда добавит позже.</div><h3>Хочешь узнать больше?</h3><p>Свяжись с командой Enactus EC — расскажем о текущих возможностях и участии студентов.</p><a class="button button-primary" href="#/contacts">Контакты команды</a></div>
+          <div class="detail-copy"><h2>Чем занимается направление</h2><p>${department.focus}</p><div class="placeholder-box">${department.note || 'Это общее описание направления. Конкретные задачи, состав и примеры работы Enactus EC команда добавит позже.'}</div><h3>Хочешь узнать больше?</h3><p>Свяжись с командой Enactus EC — расскажем о текущих возможностях и участии студентов.</p><a class="button button-primary" href="#/contacts">Контакты команды</a></div>
         </div>
+        ${roles}
       </div></section>
     </main>`;
 }
