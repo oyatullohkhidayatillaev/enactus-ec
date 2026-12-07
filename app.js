@@ -3,6 +3,7 @@ const navItems = [
   ['PR', 'pr'],
   ['HR', 'hr'],
   ['Fundraising', 'fundraising'],
+  ['Проектный отдел', 'project-team'],
   ['Проекты', 'projects'],
 ];
 
@@ -118,6 +119,13 @@ function teamPage() {
 }
 
 const departmentInfo = {
+  'project-team': {
+    title: 'Проектный отдел',
+    fullName: 'Project Team',
+    intro: 'Направление объединяет работу над проектами Enactus EC и помогает команде развивать идеи.',
+    focus: 'Состав, роли участников и примеры работы проектного отдела добавим после согласования с командой.',
+    note: 'Участники и распределение обязанностей пока не указаны.',
+  },
   pr: {
     title: 'PR',
     fullName: 'Public Relations',
