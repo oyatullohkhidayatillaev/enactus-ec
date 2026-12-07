@@ -76,6 +76,20 @@ function homePage() {
           <span class="ticker-item"><b>03</b> Проекты с пользой</span>
         </div>
       </div>
+      <section class="section department-section">
+        <div class="container">
+          <div class="section-heading">
+            <div><span class="eyebrow">Команда в действии</span><h2>Четыре направления.<br />Общая цель.</h2></div>
+            <p>У каждого направления своя роль — вместе они помогают команде развивать идеи и проекты.</p>
+          </div>
+          <div class="department-grid">
+            <a class="department-card" href="#/pr"><span class="department-number">01</span><span class="department-symbol" aria-hidden="true">↗</span><h3>PR</h3><p>Коммуникация, публикации и визуальные материалы.</p><span class="card-link">Об отделе <span aria-hidden="true">↗</span></span></a>
+            <a class="department-card" href="#/hr"><span class="department-number">02</span><span class="department-symbol" aria-hidden="true">◎</span><h3>HR</h3><p>Внутренняя работа команды и поддержка участников.</p><span class="card-link">Об отделе <span aria-hidden="true">↗</span></span></a>
+            <a class="department-card" href="#/fundraising"><span class="department-number">03</span><span class="department-symbol" aria-hidden="true">◇</span><h3>Fundraising</h3><p>Ресурсы и партнёрская поддержка проектов.</p><span class="card-link">Об отделе <span aria-hidden="true">↗</span></span></a>
+            <a class="department-card" href="#/project-team"><span class="department-number">04</span><span class="department-symbol" aria-hidden="true">✳</span><h3>Проектный отдел</h3><p>Развитие идей и работа над проектами команды.</p><span class="card-link">Об отделе <span aria-hidden="true">↗</span></span></a>
+          </div>
+        </div>
+      </section>
       <section class="section">
         <div class="container">
           <div class="section-heading">
