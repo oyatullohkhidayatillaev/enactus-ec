@@ -54,7 +54,7 @@ function homePage() {
         <div class="container hero-grid">
           <div>
             <span class="eyebrow">Enactus Engineering College · Кыргызстан</span>
-            <h1>Большие идеи<br />начинаются <span>здесь.</span></h1>
+            <h1>Создаём<br />решения, которые <span>двигают вперёд.</span></h1>
             <p class="lead">Мы — студенческая команда Enactus EC. Создаём проекты, которые помогают улучшать жизнь людей и студентов.</p>
             <div class="hero-actions">
               <a class="button button-primary" href="#/projects">Наши проекты <span aria-hidden="true">↗</span></a>
