@@ -2,16 +2,18 @@
 
 :root {
   color-scheme: light;
-  --ink: #14231d;
-  --muted: #63716a;
-  --paper: #f7f8f4;
-  --white: #fff;
-  --green: #1f704c;
-  --green-dark: #123b2a;
-  --lime: #d1ed6a;
-  --gold: #f3c84c;
-  --line: #dfe5dc;
-  --shadow: 0 24px 70px rgba(17, 39, 28, .11);
+  --ink: #f4f1ea;
+  --muted: #a4a6a5;
+  --paper: #0a0c0e;
+  --white: #141719;
+  --green: #a4cb82;
+  --green-dark: #101416;
+  --lime: #ff6b32;
+  --gold: #ff9a55;
+  --line: #303436;
+  --shadow: 0 24px 70px rgba(0, 0, 0, .38);
+  --surface: #171b1d;
+  --surface-raised: #1c2123;
   font-family: 'DM Sans', system-ui, sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -19,7 +21,7 @@
 
 * { box-sizing: border-box; }
  :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; background: var(--paper); }
 body { margin: 0; background: var(--paper); color: var(--ink); font-size: 16px; line-height: 1.6; }
 button, a { font: inherit; }
 a { color: inherit; }
