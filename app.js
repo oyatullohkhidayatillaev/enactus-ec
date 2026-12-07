@@ -17,6 +17,8 @@ function currentRoute() {
 
 function header(route) {
   const activeRoute = route.startsWith('project/') ? 'projects' : route.split('/')[0];
+  const isDepartmentPage = ['pr', 'hr', 'fundraising', 'project-team'].includes(activeRoute);
+  const visibleNavItems = navItems.filter(([, path]) => !(isDepartmentPage && path === activeRoute));
   return `
     <header class="site-header">
       <div class="header-inner">
@@ -26,7 +28,7 @@ function header(route) {
         </a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Открыть меню">☰</button>
         <nav class="main-nav" id="main-nav" aria-label="Главная навигация">
-          ${navItems.map(([label, path]) => `<a class="nav-link" href="#/${path}" ${activeRoute === path ? 'aria-current="page"' : ''}>${label}</a>`).join('')}
+          ${visibleNavItems.map(([label, path]) => `<a class="nav-link" href="#/${path}" ${activeRoute === path ? 'aria-current="page"' : ''}>${label}</a>`).join('')}
           <a class="nav-link nav-join" href="#/contacts">Связаться</a>
         </nav>
       </div>
