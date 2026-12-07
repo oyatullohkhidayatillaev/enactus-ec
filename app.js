@@ -93,8 +93,8 @@ function homePage() {
       <section class="section">
         <div class="container">
           <div class="section-heading">
-            <div><span class="eyebrow">Идеи в действии</span><h2>Четыре проекта.<br />Одна команда.</h2></div>
-            <p>Каждый проект начинается с вопроса: как сделать повседневную жизнь лучше? Познакомьтесь с идеями Enactus EC.</p>
+            <div><span class="eyebrow">Проекты Enactus EC</span><h2>Идеи, которые<br />двигаются вперёд.</h2></div>
+            <p>Познакомьтесь с проектами команды. Подробные описания и фотографии добавим после подтверждения информации.</p>
           </div>
           <div class="project-grid">
             ${projects.map((name, index) => `<a class="project-card" href="#/project/${name.toLowerCase()}"><span class="project-index">0${index + 1}</span><h3>${name}</h3><p>Познакомьтесь с проектом Enactus EC.</p><span class="card-link">О проекте <span aria-hidden="true">↗</span></span></a>`).join('')}
@@ -210,7 +210,7 @@ function projectsPage() {
   const names = ['easygo', 'eco-brew', 'Keepo', 'Saqta'];
   return `
     <main id="main" class="animate-in">
-      <section class="page-hero"><div class="container"><span class="eyebrow">Идеи Enactus EC</span><h1>Проекты, которые растут из идей.</h1><p class="lead">Четыре проекта студенческой команды. Подробности о каждом появятся, когда команда подготовит описания.</p></div></section>
+      <section class="page-hero"><div class="container"><span class="eyebrow">Идеи Enactus EC</span><h1>Проекты, которые растут из идей.</h1><p class="lead">Четыре проекта студенческой команды. Описания и результаты добавим, когда команда подтвердит материалы.</p></div></section>
       <section class="page-content"><div class="container"><div class="project-grid">
         ${names.map((name, index) => `<a class="project-card" href="#/project/${name.toLowerCase()}"><span class="project-index">0${index + 1}</span><h3>${name}</h3><p>Студенческий проект Enactus EC.</p><span class="card-link">Открыть страницу <span aria-hidden="true">↗</span></span></a>`).join('')}
       </div></div></section>
