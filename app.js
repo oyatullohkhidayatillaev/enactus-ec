@@ -229,6 +229,59 @@ const projectNames = {
 function projectPage(key) {
   const name = projectNames[key];
   if (!name) return placeholderPage('projects');
+  if (key === 'keepo') {
+    return `
+      <main id="main" class="animate-in keepo-page">
+        <section class="keepo-hero">
+          <div class="container keepo-hero-grid">
+            <div class="keepo-hero-copy">
+              <span class="keepo-eyebrow"><span></span> Enactus EC · Концепция проекта</span>
+              <h1>Безопасность,<br /><em>когда она нужна.</em></h1>
+              <p class="keepo-lead">KEEPO объединяет носимые устройства и мобильное приложение, чтобы помочь человеку быстрее сообщить о необходимости помощи, а близким — получить важное уведомление.</p>
+              <div class="keepo-actions"><a class="keepo-button keepo-scroll-link" href="#keepo-directions">Два направления <span aria-hidden="true">↓</span></a><a class="keepo-link" href="#/projects">Все проекты <span aria-hidden="true">↗</span></a></div>
+              <div class="keepo-hero-note"><b>KEEPO SOS</b><span>Персональная безопасность</span><i></i><b>KEEPO KIDS</b><span>Безопасность детей</span></div>
+            </div>
+            <div class="keepo-hero-art" aria-label="Концептуальная иллюстрация устройства KEEPO с кнопкой SOS">
+              <span class="keepo-orbit keepo-orbit-one"></span><span class="keepo-orbit keepo-orbit-two"></span><span class="keepo-signal keepo-signal-a"></span><span class="keepo-signal keepo-signal-b"></span>
+              <div class="keepo-device"><span class="keepo-device-label">KEEPO · SOS</span><div class="keepo-device-button"><span>SOS</span></div><span class="keepo-device-caption">Нажать и отправить сигнал</span><span class="keepo-device-dot"></span></div>
+              <div class="keepo-location-card"><span class="keepo-location-pin">⌖</span><span><b>Сигнал помощи</b><small>Доверенным контактам</small></span><span class="keepo-card-arrow">↗</span></div>
+              <span class="keepo-art-index">ENACTUS EC <b>·</b> 02 / 04</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="keepo-intro">
+          <div class="container keepo-intro-grid">
+            <div><span class="keepo-kicker">О проекте</span><h2>Одна система.<br />Два сценария заботы.</h2></div>
+            <div><p>В незнакомом месте, поздней поездке или повседневной спешке не всегда удобно искать телефон. KEEPO предлагает продумать быстрый способ подать сигнал и поделиться местоположением с теми, кому доверяешь.</p><p class="keepo-muted">Это описание концепции. Устройства и функции находятся на этапе разработки и проверки; страница не является сервисом экстренной помощи.</p></div>
+          </div>
+        </section>
+
+        <section class="keepo-directions" id="keepo-directions">
+          <div class="container">
+            <div class="keepo-section-heading"><div><span class="keepo-kicker">Направления</span><h2>Два решения для разных ситуаций.</h2></div><p>Оба направления задуманы как сочетание физического устройства и приложения KEEPO.</p></div>
+            <div class="keepo-track-grid">
+              <article class="keepo-track keepo-track-sos"><div class="keepo-track-top"><span class="keepo-track-number">01</span><span class="keepo-track-chip">KEEPO SOS</span></div><div class="keepo-track-icon" aria-hidden="true"><span>SOS</span></div><h3>Быстро позвать на помощь</h3><p>Носимое устройство с физической кнопкой — для человека, которому важно иметь простой способ отправить сигнал доверенным контактам.</p><h4>Предлагаемые функции</h4><ul><li>Кнопка SOS и отправка экстренного уведомления</li><li>Передача местоположения выбранным контактам</li><li>Приложение для подключения устройства и просмотра истории событий</li></ul><span class="keepo-track-audience">Для людей разного возраста, студентов, путешественников и тех, кто часто передвигается один.</span></article>
+              <article class="keepo-track keepo-track-kids"><div class="keepo-track-top"><span class="keepo-track-number">02</span><span class="keepo-track-chip">KEEPO KIDS</span></div><div class="keepo-track-icon keepo-kids-icon" aria-hidden="true"><span>⌖</span></div><h3>Помочь родителям быть спокойнее</h3><p>Идея компактного GPS-устройства и приложения для родителей, чтобы проверять местоположение ребёнка и получать уведомления о важных событиях.</p><h4>Предлагаемые функции</h4><ul><li>Местоположение и история перемещений</li><li>Безопасные зоны и уведомление при выходе из них</li><li>Режим поиска с оповещением людей поблизости</li></ul><span class="keepo-track-audience">Для семей с детьми, в том числе детей, которым может быть сложнее ориентироваться или сообщить о своём местонахождении.</span></article>
+            </div>
+          </div>
+        </section>
+
+        <section class="keepo-safety">
+          <div class="container keepo-safety-grid"><div><span class="keepo-kicker">Доверие и приватность</span><h2>Данные о местоположении требуют особой защиты.</h2><p>В концепции KEEPO отдельно предусмотрены конфиденциальность, защита персональных данных и ограничение доступа. Для детского направления важно учитывать согласие родителей и заранее определить, кто и когда может видеть местоположение.</p></div><div class="keepo-safety-list"><div><b>01</b><span>Доступ только для выбранных доверенных контактов</span></div><div><b>02</b><span>Понятные настройки передачи и хранения данных</span></div><div><b>03</b><span>Проверка работы при потере связи и разряде устройства</span></div></div></div>
+        </section>
+
+        <section class="keepo-next">
+          <div class="container"><div class="keepo-section-heading"><div><span class="keepo-kicker">Что предстоит</span><h2>От концепции к проверенному прототипу.</h2></div><p>Команда планирует проверить техническую реализуемость и интерес пользователей до масштабирования проекта.</p></div>
+            <div class="keepo-next-grid"><article><span>01</span><h3>Изучить потребности</h3><p>Поговорить с потенциальными пользователями и уточнить, какие сценарии важнее всего.</p></article><article><span>02</span><h3>Собрать прототип</h3><p>Проверить устройство, модуль связи, точность определения местоположения и автономность.</p></article><article><span>03</span><h3>Проверить приложение</h3><p>Продумать подключение устройств, уведомления и безопасное управление доступом.</p></article><article><span>04</span><h3>Испытать сценарии</h3><p>Проверить работу при слабом интернете, потере связи и низком заряде батареи.</p></article></div>
+            <p class="keepo-status-note">Этапы — планы, указанные в описании проекта. Текущий прогресс и результаты испытаний команда добавит после подтверждения.</p>
+          </div>
+        </section>
+
+        <section class="keepo-bottom"><div class="container keepo-bottom-inner"><div><span class="keepo-kicker">KEEPO · Enactus EC</span><h2>Технологии, которые помогают чувствовать себя увереннее.</h2></div><a class="keepo-button" href="#/projects">Вернуться к проектам <span aria-hidden="true">↗</span></a></div></section>
+      </main>`;
+  }
+
   return `
     <main id="main" class="animate-in">
       <section class="page-hero"><div class="container"><span class="eyebrow">Проект Enactus EC</span><h1>${name}</h1><p class="lead">Студенческий проект инженерного колледжа.</p></div></section>
@@ -282,6 +335,10 @@ function render() {
     document.querySelector('.main-nav')?.classList.remove('is-open');
     menu?.setAttribute('aria-expanded', 'false');
     menu?.setAttribute('aria-label', 'Открыть меню');
+  }));
+  document.querySelectorAll('.keepo-scroll-link').forEach((link) => link.addEventListener('click', (event) => {
+    event.preventDefault();
+    document.querySelector('#keepo-directions')?.scrollIntoView({ behavior: 'smooth' });
   }));
   const title = route === 'team' ? 'Команда'
     : departmentInfo[firstSegment]?.title || (firstSegment === 'fundraising' ? 'Fundraising' : '')
