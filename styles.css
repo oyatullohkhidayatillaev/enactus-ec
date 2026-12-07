@@ -189,6 +189,9 @@ h3 { font-size: 1.35rem; }
   .process-card { min-height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
   .process-card:last-child { border-bottom: 0; }
   .process-index { margin-bottom: 1.2rem; }
+  .hr-profile-grid { grid-template-columns: 1fr; }
+  .hr-profile-card { grid-template-columns: 1fr; }
+  .hr-photo-placeholder { min-height: 190px; }
   .project-card { min-height: 215px; }
   .project-index { margin-bottom: 1.5rem; }
   .cta-band { padding: 30px 24px; align-items: flex-start; flex-direction: column; }
@@ -200,6 +203,18 @@ h3 { font-size: 1.35rem; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+.hr-team-section { margin-top: 4rem; }
+.hr-profile-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.hr-profile-card { display: grid; grid-template-columns: minmax(130px, .65fr) 1fr; overflow: hidden; border: 1px solid var(--line); border-radius: 24px; background: var(--white); }
+.hr-photo-placeholder { min-height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .65rem; background: linear-gradient(145deg, #eaf0e5, #d8e5d5); color: var(--green-dark); }
+.hr-photo-placeholder span { width: 72px; height: 72px; display: grid; place-items: center; border: 1px solid rgba(27, 61, 47, .2); border-radius: 50%; background: rgba(255,255,255,.58); font-family: Manrope, sans-serif; font-size: 2rem; font-weight: 800; }
+.hr-photo-placeholder small { color: var(--muted); font-size: .78rem; }
+.hr-profile-copy { padding: 1.5rem; }
+.hr-profile-copy h3 { margin: .5rem 0 1.2rem; }
+.hr-profile-copy h4 { margin: 0 0 .5rem; font-size: .95rem; }
+.hr-profile-copy ul { margin: 0; padding-left: 1.15rem; color: var(--muted); font-size: .9rem; }
+.hr-profile-copy li + li { margin-top: .45rem; }
 
 /* KEEPO project page: personal safety concept in a navy and amber palette. */
 .keepo-page { --keepo-night: #101a2c; --keepo-blue: #1d3150; --keepo-amber: #f5b832; --keepo-paper: #f4f2ed; --keepo-ink: #17243a; --keepo-muted: #687487; }
