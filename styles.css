@@ -125,20 +125,20 @@ h3 { font-size: 1.35rem; }
 .cta-band { padding: 54px; display: flex; align-items: center; justify-content: space-between; gap: 2rem; border-radius: 26px; background: var(--green-dark); color: var(--white); }
 .cta-band h2 { max-width: 650px; margin: .8rem 0 0; font-size: clamp(2rem, 3vw, 3rem); }
 .cta-band .eyebrow { color: var(--lime); }
-.page-hero { padding: 78px 0 64px; background: var(--green-dark); color: var(--white); }
-.page-hero .eyebrow { color: var(--lime); }
+.page-hero { padding: 78px 0 64px; background: radial-gradient(ellipse at 86% 10%, rgba(255,107,50,.12), transparent 36%), linear-gradient(110deg, #0a0c0e, #121618); color: var(--ink); }
+.page-hero .eyebrow { color: #ff9a6d; }
 .page-hero h1 { max-width: 850px; margin: 1rem 0; font-size: clamp(3rem, 7vw, 5.2rem); }
 .page-hero .lead { color: #c5d2c9; }
-.page-content { padding: 64px 0 100px; }
+.page-content { padding: 64px 0 100px; background: #0d1012; }
 .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
 .info-card { padding: 1.5rem; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(145deg, #191d1f, #111416); }
 .info-card p { margin-bottom: 0; color: var(--muted); }
 .project-detail { display: grid; grid-template-columns: .7fr 1.3fr; gap: 3rem; align-items: start; }
-.detail-aside { padding: 1.5rem; border: 1px solid var(--line); border-radius: 20px; background: var(--white); }
+.detail-aside { padding: 1.5rem; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(145deg, #191d1f, #111416); }
 .detail-aside p:last-child { margin-bottom: 0; }
 .detail-copy { color: var(--muted); font-size: 1.12rem; }
 .detail-copy h2, .detail-copy h3 { margin-top: 2rem; color: var(--ink); }
-.placeholder-box { margin-top: 1.5rem; padding: 1.2rem 1.3rem; border-left: 4px solid var(--gold); border-radius: 0 14px 14px 0; background: #fff8df; color: #554719; }
+.placeholder-box { margin-top: 1.5rem; padding: 1.2rem 1.3rem; border: 1px solid rgba(255,107,50,.28); border-left: 4px solid var(--lime); border-radius: 0 14px 14px 0; background: rgba(255,107,50,.07); color: #e2c2b4; }
 .contact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
 .contact-card { padding: 2rem; border: 1px solid var(--line); border-radius: 24px; background: var(--white); text-decoration: none; transition: transform .2s, box-shadow .2s; }
 .contact-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
