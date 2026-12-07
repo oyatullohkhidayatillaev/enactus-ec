@@ -101,6 +101,19 @@ function homePage() {
           </div>
         </div>
       </section>
+      <section class="section process-section">
+        <div class="container">
+          <div class="section-heading">
+            <div><span class="eyebrow">От замысла к действию</span><h2>Как идея становится проектом.</h2></div>
+            <p>Понятный маршрут помогает связать важную задачу с работающим решением.</p>
+          </div>
+          <div class="process-grid">
+            <article class="process-card"><span class="process-index">01</span><h3>Замечаем задачу</h3><p>Разбираемся, кому и почему нужна помощь.</p></article>
+            <article class="process-card"><span class="process-index">02</span><h3>Развиваем идею</h3><p>Обсуждаем, каким может быть полезное решение.</p></article>
+            <article class="process-card"><span class="process-index">03</span><h3>Действуем вместе</h3><p>Работаем над проектом и делимся его развитием.</p></article>
+          </div>
+        </div>
+      </section>
       <section class="section" style="padding-top:0">
         <div class="container story-panel">
           <div class="story-copy"><span class="eyebrow">О нас</span><h2>Учимся создавать решения вместе.</h2><p>Enactus EC объединяет студентов, которые хотят применять знания на практике. В команде можно развивать идеи, работать над проектами и учиться сотрудничать.</p><a class="button button-dark" href="#/team">Узнать о команде <span aria-hidden="true">↗</span></a></div>
