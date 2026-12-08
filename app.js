@@ -96,7 +96,7 @@ function homePage() {
         <div class="container">
           <div class="section-heading">
             <div><span class="eyebrow">Проекты Enactus EC</span><h2>Идеи, которые<br />двигаются вперёд.</h2></div>
-            <p>Познакомьтесь с проектами команды. Подробные описания и фотографии добавим после подтверждения информации.</p>
+            <p>Познакомьтесь с проектами команды. Подробные описания и результаты добавим после подтверждения информации.</p>
           </div>
           <div class="project-grid">
             ${projects.map((name, index) => `<a class="project-card" href="#/project/${name.toLowerCase()}"><span class="project-index">0${index + 1}</span><h3>${name}</h3><p>Познакомьтесь с проектом Enactus EC.</p><span class="card-link">О проекте <span aria-hidden="true">↗</span></span></a>`).join('')}
@@ -160,7 +160,7 @@ const departmentInfo = {
     fullName: 'Медиа-отдел · Public Relations',
     intro: 'Медиа-отдел формирует публичный образ Enactus EC и рассказывает о проектах и результатах команды.',
     focus: 'Команда координирует публикации, создаёт фото- и видеоматериалы, готовит презентации и оценивает отклик аудитории.',
-    note: 'Фамилии и фотографии участников добавим, когда команда их предоставит.',
+    note: 'Фамилии участников добавим, когда команда их предоставит.',
     roles: [
       {
         name: 'Оятуллох',
@@ -184,7 +184,7 @@ const departmentInfo = {
     fullName: 'Human Resources',
     intro: 'HR помогает участникам знакомиться с командой, взаимодействовать друг с другом и делиться обратной связью.',
     focus: 'Направление координирует внутреннюю работу HR, помогает участникам ориентироваться в командных задачах и поддерживает рабочее взаимодействие.',
-    note: 'Фамилии и фотографии добавим позже, когда команда их предоставит.',
+    note: 'Фамилии участников добавим позже, когда команда их предоставит.',
     roles: [
       {
         name: 'Злата',
@@ -218,7 +218,7 @@ const departmentInfo = {
 function departmentPage(key) {
   const department = departmentInfo[key];
   const roles = department.roles?.length
-    ? `<section class="hr-team-section"><div class="section-heading"><div><span class="eyebrow">Команда ${department.title}</span><h2>Участники и обязанности</h2></div><p>Каждый участник отвечает за своё направление работы.</p></div><div class="hr-profile-grid">${department.roles.map((member) => `<article class="hr-profile-card"><div class="hr-photo-placeholder" role="img" aria-label="Фото ${member.name} будет добавлено позже"><span>${member.name.slice(0, 1)}</span><small>Фото скоро</small></div><div class="hr-profile-copy"><span class="eyebrow">${member.role}</span><h3>${member.name}</h3><h4>Обязанности</h4><ul>${member.duties.map((duty) => `<li>${duty}</li>`).join('')}</ul></div></article>`).join('')}</div></section>`
+    ? `<section class="hr-team-section"><div class="section-heading"><div><span class="eyebrow">Команда ${department.title}</span><h2>Участники и обязанности</h2></div><p>Каждый участник отвечает за своё направление работы.</p></div><div class="hr-profile-grid">${department.roles.map((member) => `<article class="hr-profile-card"><div class="hr-profile-copy"><span class="eyebrow">${member.role}</span><h3>${member.name}</h3><h4>Обязанности</h4><ul>${member.duties.map((duty) => `<li>${duty}</li>`).join('')}</ul></div></article>`).join('')}</div></section>`
     : '';
   return `
     <main id="main" class="animate-in">
