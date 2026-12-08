@@ -3,11 +3,17 @@ const navItems = [
   ['PR', 'pr'],
   ['HR', 'hr'],
   ['Fundraising', 'fundraising'],
-  ['Проектный отдел', 'project-team'],
   ['Проекты', 'projects'],
 ];
 
 const app = document.querySelector('#app');
+
+const projectMeta = {
+  easygo: { type: 'Мобильное приложение', status: 'Разработка', number: '01', idea: 'Команда развивает цифровой продукт и его функции.', task: 'Подробности задачи команда добавит после согласования.', audience: 'Подробности об аудитории уточняются.', participants: 'Состав проекта скоро появится на странице.' },
+  'eco-brew': { type: 'Экологичный продукт', status: 'Идея продукта', number: '02', idea: 'Повторно использовать кофейный жмых.', task: 'Изучить, как превратить остатки кофе в удобрение.', audience: 'Люди, которые выращивают растения, и кофейни.', participants: 'Участники проекта скоро появятся на странице.' },
+  keepo: { type: 'Технологический проект', status: 'Концепция', number: '03', idea: 'Носимое устройство и приложение для связи с близкими.', task: 'Продумать удобные сценарии передачи сигнала и местоположения.', audience: 'Люди, которым важна связь с доверенными контактами.', participants: 'Участники проекта скоро появятся на странице.' },
+  saqta: { type: 'Сервис сокращения пищевых отходов', status: 'MVP · подготовка пилота', number: '04', idea: 'Продавать свежую еду, которая остаётся к закрытию.', task: 'Соединить кафе с покупателями через боксы со скидкой от 50%.', audience: 'Кофейни, пекарни и жители Бишкека, особенно студенты.', participants: 'Студенческая команда Saqta готовит первые партнёрства.' },
+};
 
 function currentRoute() {
   return window.location.hash.startsWith('#/')
@@ -15,9 +21,39 @@ function currentRoute() {
     : '';
 }
 
+function breadcrumb(route) {
+  if (!route) return '';
+  const parts = route.split('/');
+  const pageLabels = { team: 'Команда', pr: 'PR', hr: 'HR', fundraising: 'Fundraising', projects: 'Проекты', contacts: 'Контакты' };
+  const items = [{ label: 'Главная', href: '#/' }];
+  if (parts[0] === 'project') {
+    items.push({ label: 'Проекты', href: '#/projects' });
+    items.push({ label: projectNames[parts[1]] || parts[1] || 'Проект' });
+  } else items.push({ label: pageLabels[parts[0]] || parts[0] });
+  return `<nav class="breadcrumbs container" aria-label="Навигационная цепочка">${items.map((item, index) => `${index ? '<span class="breadcrumb-divider" aria-hidden="true">/</span>' : ''}${item.href ? `<a href="${item.href}">${item.label}</a>` : `<span aria-current="page">${item.label}</span>`}`).join('')}</nav>`;
+}
+
+function projectDetails(key) {
+  const meta = projectMeta[key];
+  if (!meta) return '';
+  const name = projectNames[key];
+  const otherProjects = Object.entries(projectNames).filter(([id]) => id !== key);
+  return `<section class="project-overview"><div class="container">
+    <div class="project-meta-panel" data-reveal><div class="project-meta-heading"><span class="project-geometry geometry-${key}">${key === 'easygo' ? '↗' : key === 'eco-brew' ? '✳' : key === 'keepo' ? '⌖' : '◒'}</span><div><span class="eyebrow">Карточка проекта</span><h2>${name}</h2></div></div><dl class="project-meta-table"><div><dt>Тип</dt><dd>${meta.type}</dd></div><div><dt>Номер</dt><dd>${meta.number} / 04</dd></div><div><dt>Статус</dt><dd><span class="status-chip">${meta.status}</span></dd></div></dl></div>
+    <div class="project-soon-heading"><span class="eyebrow">Кратко о проекте</span><h2>Главное — на одной странице.</h2></div>
+    <div class="project-facts-grid"><article data-reveal><span>01 · ИДЕЯ</span><h3>${meta.idea}</h3></article><article data-reveal><span>02 · ЗАДАЧА</span><h3>${meta.task}</h3></article><article data-reveal><span>03 · АУДИТОРИЯ</span><h3>${meta.audience}</h3></article><article data-reveal><span>04 · УЧАСТНИКИ</span><h3>${meta.participants}</h3></article></div>
+    <div class="related-projects"><div class="section-heading"><div><span class="eyebrow">Ещё проекты команды</span><h2>Другие идеи Enactus EC.</h2></div><a class="card-link" href="#/projects">Все проекты ↗</a></div><div class="related-project-grid">${otherProjects.map(([id, title]) => `<a href="#/project/${id}" class="related-project-card"><span class="project-geometry geometry-${id}">${id === 'easygo' ? '↗' : id === 'eco-brew' ? '✳' : id === 'keepo' ? '⌖' : '◒'}</span><span>${title}</span><b aria-hidden="true">↗</b></a>`).join('')}</div></div>
+  </div></section>`;
+}
+
+function otherDirections(current) {
+  const directions = [['pr','PR','Коммуникация и образ команды.'],['hr','HR','Поддержка участников и команды.'],['fundraising','Fundraising','Партнёрства и ресурсы проектов.']].filter(([key]) => key !== current);
+  return `<section class="other-directions"><div class="container"><div class="section-heading"><div><span class="eyebrow">Команда в действии</span><h2>Другие направления.</h2></div><a class="card-link" href="#/team">Структура команды ↗</a></div><div class="other-directions-grid">${directions.map(([key,title,description]) => `<a href="#/${key}"><span>${title}</span><small>${description}</small><b aria-hidden="true">↗</b></a>`).join('')}</div></div></section>`;
+}
+
 function header(route) {
   const activeRoute = route.startsWith('project/') ? 'projects' : route.split('/')[0];
-  const isDepartmentPage = ['pr', 'hr', 'fundraising', 'project-team'].includes(activeRoute);
+  const isDepartmentPage = ['pr', 'hr', 'fundraising'].includes(activeRoute);
   const visibleNavItems = navItems.filter(([, path]) => !(isDepartmentPage && path === activeRoute));
   return `
     <header class="site-header">
@@ -38,13 +74,17 @@ function header(route) {
 function footer() {
   return `
     <footer class="site-footer">
-      <div class="container footer-inner">
+      <div class="container footer-grid">
         <a class="brand" href="#/">
           <span class="brand-mark" aria-hidden="true">E</span>
           <span class="brand-copy">ENACTUS EC<small>ENGINEERING COLLEGE</small></span>
         </a>
-        <p>Студенты создают решения для жизни.</p>
-        <div class="footer-links"><a href="#/projects">Проекты</a><a href="#/contacts">Контакты</a></div>
+        <p class="footer-statement">Студенты создают решения для жизни.</p>
+        <div class="footer-column"><h2>Разделы</h2><a href="#/team">Команда</a><a href="#/projects">Проекты</a><a href="#/contacts">Контакты</a></div>
+        <div class="footer-column"><h2>Направления</h2><a href="#/pr">PR</a><a href="#/hr">HR</a><a href="#/fundraising">Fundraising</a></div>
+        <div class="footer-column"><h2>Проекты</h2><a href="#/project/easygo">easygo</a><a href="#/project/eco-brew">eco-brew</a><a href="#/project/keepo">Keepo</a><a href="#/project/saqta">Saqta</a></div>
+        <div class="footer-column footer-contact"><h2>Связаться</h2><a href="tel:0226083646">022 608 3646</a><a href="https://www.instagram.com/enactus_ec/" target="_blank" rel="noreferrer">@enactus_ec ↗</a><button type="button" class="back-to-top" data-scroll-top>Наверх <span aria-hidden="true">↑</span></button></div>
+        <div class="footer-meta"><span>© Enactus EC · Кыргызстан</span><span>Студенческая команда Engineering College</span></div>
       </div>
     </footer>`;
 }
@@ -71,6 +111,14 @@ function homePage() {
           </div>
         </div>
       </section>
+      <section class="impact-strip" aria-label="Enactus EC в цифрах">
+        <div class="container impact-grid">
+          <article><strong data-count="4">0</strong><span>проекта</span></article>
+          <article><strong data-count="3">0</strong><span>направления</span></article>
+          <article><strong data-count="3">0</strong><span>лидера</span></article>
+          <article><strong data-count="2">0</strong><span>советника</span></article>
+        </div>
+      </section>
       <div class="ticker" aria-label="Кратко о команде">
         <div class="container ticker-inner">
           <span class="ticker-item"><b>01</b> Студенты колледжа и университета</span>
@@ -78,17 +126,16 @@ function homePage() {
           <span class="ticker-item"><b>03</b> Проекты с пользой</span>
         </div>
       </div>
-      <section class="section department-section">
+      <section class="section department-section" id="directions">
         <div class="container">
           <div class="section-heading">
-            <div><span class="eyebrow">Команда в действии</span><h2>Четыре направления.<br />Общая цель.</h2></div>
-            <p>У каждого направления своя роль — вместе они помогают команде развивать идеи и проекты.</p>
+            <div><span class="eyebrow">Команда в действии</span><h2>Три направления.<br />Одна команда.</h2></div>
+            <p>Наведите на строку, чтобы увидеть, чем занимается направление. Каждая роль усиливает проекты Enactus EC.</p>
           </div>
-          <div class="department-grid">
-            <a class="department-card" href="#/pr"><span class="department-number">01</span><span class="department-symbol" aria-hidden="true">↗</span><h3>PR</h3><p>Коммуникация, публикации и визуальные материалы.</p><span class="card-link">Об отделе <span aria-hidden="true">↗</span></span></a>
-            <a class="department-card" href="#/hr"><span class="department-number">02</span><span class="department-symbol" aria-hidden="true">◎</span><h3>HR</h3><p>Внутренняя работа команды и поддержка участников.</p><span class="card-link">Об отделе <span aria-hidden="true">↗</span></span></a>
-            <a class="department-card" href="#/fundraising"><span class="department-number">03</span><span class="department-symbol" aria-hidden="true">◇</span><h3>Fundraising</h3><p>Ресурсы и партнёрская поддержка проектов.</p><span class="card-link">Об отделе <span aria-hidden="true">↗</span></span></a>
-            <a class="department-card" href="#/project-team"><span class="department-number">04</span><span class="department-symbol" aria-hidden="true">✳</span><h3>Проектный отдел</h3><p>Развитие идей и работа над проектами команды.</p><span class="card-link">Об отделе <span aria-hidden="true">↗</span></span></a>
+          <div class="direction-list">
+            <a class="direction-row" href="#/pr"><span class="direction-number">01</span><span class="direction-title">PR</span><span class="direction-description">Рассказывает о команде, проектах и результатах — от публикаций до презентаций.</span><span class="direction-arrow" aria-hidden="true">↗</span></a>
+            <a class="direction-row" href="#/hr"><span class="direction-number">02</span><span class="direction-title">HR</span><span class="direction-description">Помогает участникам сотрудничать, расти и поддерживать здоровую работу команды.</span><span class="direction-arrow" aria-hidden="true">↗</span></a>
+            <a class="direction-row" href="#/fundraising"><span class="direction-number">03</span><span class="direction-title">Fundraising</span><span class="direction-description">Ищет ресурсы и партнёрства, которые помогают студенческим проектам развиваться.</span><span class="direction-arrow" aria-hidden="true">↗</span></a>
           </div>
         </div>
       </section>
@@ -99,7 +146,7 @@ function homePage() {
             <p>Познакомьтесь с проектами команды. Подробные описания и результаты добавим после подтверждения информации.</p>
           </div>
           <div class="project-grid">
-            ${projects.map((name, index) => `<a class="project-card" href="#/project/${name.toLowerCase()}"><span class="project-index">0${index + 1}</span><h3>${name}</h3><p>Познакомьтесь с проектом Enactus EC.</p><span class="card-link">О проекте <span aria-hidden="true">↗</span></span></a>`).join('')}
+            ${projects.map((name, index) => `<a class="project-card" href="#/project/${name.toLowerCase()}"><span class="project-index">0${index + 1}</span><h3>${name}</h3><p>${name.toLowerCase() === 'saqta' ? 'Спасаем свежую еду и помогаем покупать её выгоднее.' : 'Познакомьтесь с проектом Enactus EC.'}</p><span class="card-link">О проекте <span aria-hidden="true">↗</span></span></a>`).join('')}
           </div>
         </div>
       </section>
@@ -114,6 +161,19 @@ function homePage() {
             <article class="process-card"><span class="process-index">02</span><h3>Развиваем идею</h3><p>Обсуждаем, каким может быть полезное решение.</p></article>
             <article class="process-card"><span class="process-index">03</span><h3>Действуем вместе</h3><p>Работаем над проектом и делимся его развитием.</p></article>
           </div>
+        </div>
+      </section>
+      <section class="section principles-section">
+        <div class="container">
+          <div class="section-heading"><div><span class="eyebrow">Наш подход</span><h2>Принципы в каждом проекте.</h2></div><p>Действуем осмысленно: учимся на практике и создаём пользу вместе.</p></div>
+          <div class="principle-grid"><article><span>01</span><h3>Практика</h3><p>Проверяем идеи действием и учимся на реальном опыте.</p></article><article><span>02</span><h3>Сотрудничество</h3><p>Соединяем разные навыки ради общей цели.</p></article><article><span>03</span><h3>Инициатива</h3><p>Замечаем задачи и не ждём, пока кто-то начнёт первым.</p></article><article><span>04</span><h3>Польза</h3><p>Создаём решения, которые улучшают жизнь людей.</p></article></div>
+        </div>
+      </section>
+      <section class="section join-steps-section">
+        <div class="container">
+          <div class="section-heading"><div><span class="eyebrow">Войти в команду</span><h2>Как стать частью Enactus EC.</h2></div><p>Начать можно с простого разговора. Расскажем о проектах и поможем найти подходящую роль.</p></div>
+          <div class="join-steps"><article><span>01</span><h3>Свяжись с нами</h3><p>Напиши в Instagram или позвони команде.</p></article><article><span>02</span><h3>Расскажи о себе</h3><p>Поделись интересами, навыками и идеями.</p></article><article><span>03</span><h3>Выбери направление</h3><p>Познакомься с участниками и присоединяйся к работе.</p></article></div>
+          <a class="button button-primary" href="#/contacts">Связаться с командой <span aria-hidden="true">↗</span></a>
         </div>
       </section>
       <section class="section" style="padding-top:0">
@@ -138,6 +198,12 @@ function teamPage() {
     <main id="main" class="animate-in">
       <section class="page-hero"><div class="container"><span class="eyebrow">Люди Enactus EC</span><h1>Команда, которая превращает идеи в действия.</h1><p class="lead">Студенты инженерного колледжа и университета объединяются, чтобы учиться, сотрудничать и создавать полезные проекты.</p></div></section>
       <section class="page-content"><div class="container">
+        <section class="leadership-chart" aria-label="Структура команды" data-reveal>
+          <div class="advisor-branches"><article><span>БИЗНЕС-АДВАЙЗЕР</span><b>Поддержка развития проектов</b></article><article><span>АКАДЕМИЧЕСКИЙ АДВАЙЗЕР</span><b>Поддержка учебной стороны</b></article></div>
+          <div class="leadership-root"><span class="structure-level">КАПИТАН</span><strong>Улук</strong><small>Общее направление команды</small></div>
+          <div class="leadership-branches"><article><span class="structure-level">ВИЦЕ-КАПИТАН</span><strong>Адина</strong><small>Координация команды</small></article><article><span class="structure-level">ВИЦЕ-КАПИТАН</span><strong>Умай</strong><small>Координация команды</small></article></div>
+          <div class="structure-team"><span class="structure-level">НАПРАВЛЕНИЯ И ПРОЕКТЫ</span><div><a href="#/pr">PR</a><a href="#/hr">HR</a><a href="#/fundraising">Fundraising</a><a href="#/projects">Проекты</a></div><p>Участники — студенты инженерного колледжа и университета.</p></div>
+        </section>
         <div class="section-heading"><div><span class="eyebrow">Руководство</span><h2>Студенческое лидерство</h2></div><p>Капитан и вице-капитаны помогают команде двигаться к общим целям.</p></div>
         <div class="team-strip">${leaders.map(([initial, name, role]) => `<article class="team-card"><div class="avatar" aria-hidden="true">${initial}</div><h3>${name}</h3><p>${role}</p></article>`).join('')}</div>
         <div class="section-heading" style="margin-top:5rem"><div><span class="eyebrow">Советники</span><h2>Поддержка команды</h2></div><p>Имена советников добавим после подтверждения.</p></div>
@@ -148,13 +214,6 @@ function teamPage() {
 }
 
 const departmentInfo = {
-  'project-team': {
-    title: 'Проектный отдел',
-    fullName: 'Project Team',
-    intro: 'Направление объединяет работу над проектами Enactus EC и помогает команде развивать идеи.',
-    focus: 'Состав, роли участников и примеры работы проектного отдела добавим после согласования с командой.',
-    note: 'Участники и распределение обязанностей пока не указаны.',
-  },
   pr: {
     title: 'PR',
     fullName: 'Медиа-отдел · Public Relations',
@@ -230,6 +289,7 @@ function departmentPage(key) {
         </div>
         ${roles}
       </div></section>
+      ${otherDirections(key)}
     </main>`;
 }
 
@@ -243,16 +303,19 @@ function fundraisingPage() {
         <div class="placeholder-box">Это общее описание fundraising-направления. Партнёров, результаты, конкретные задачи и состав подразделения добавим после подтверждения командой.</div>
         <div style="margin-top:2rem"><a class="button button-dark" href="#/contacts">Связаться с командой</a></div>
       </div></section>
+      ${otherDirections('fundraising')}
     </main>`;
 }
 
 function projectsPage() {
   const names = ['easygo', 'eco-brew', 'Keepo', 'Saqta'];
+  const icons = { easygo: '↗', 'eco-brew': '✳', keepo: '⌖', saqta: '◒' };
+  const descriptions = { easygo: 'Мобильное приложение и цифровой продукт.', 'eco-brew': 'Кофейный жмых получает новую роль.', keepo: 'Технологии безопасности и связи.', saqta: 'Свежая еда со скидкой и меньше отходов.' };
   return `
     <main id="main" class="animate-in">
       <section class="page-hero"><div class="container"><span class="eyebrow">Идеи Enactus EC</span><h1>Проекты, которые растут из идей.</h1><p class="lead">Четыре проекта студенческой команды. Описания и результаты добавим, когда команда подтвердит материалы.</p></div></section>
       <section class="page-content"><div class="container"><div class="project-grid">
-        ${names.map((name, index) => `<a class="project-card" href="#/project/${name.toLowerCase()}"><span class="project-index">0${index + 1}</span><h3>${name}</h3><p>Студенческий проект Enactus EC.</p><span class="card-link">Открыть страницу <span aria-hidden="true">↗</span></span></a>`).join('')}
+        ${names.map((name, index) => `<a class="project-card project-card-${name.toLowerCase()}" href="#/project/${name.toLowerCase()}" data-reveal><span class="project-index">0${index + 1}</span><span class="project-geometry geometry-${name.toLowerCase()}" aria-hidden="true">${icons[name.toLowerCase()]}</span><h3>${name}</h3><p>${descriptions[name.toLowerCase()]}</p><span class="card-link">Открыть страницу <span aria-hidden="true">↗</span></span></a>`).join('')}
       </div></div></section>
     </main>`;
 }
@@ -264,9 +327,86 @@ const projectNames = {
   saqta: 'Saqta',
 };
 
+let saqtaScreen = 'nearby';
+let saqtaCategory = 'Все';
+let saqtaOrderHistory = false;
+const saqtaFavorites = new Set();
+
+const saqtaOffers = [
+  { id: 'bakery', name: 'Бокс из пекарни', type: 'Выпечка', detail: 'Свежее к закрытию', oldPrice: 400, price: 150, discount: '−63%', time: '16:00–18:00', art: 'bread' },
+  { id: 'dessert', name: 'Сладкий бокс', type: 'Десерты', detail: 'Десерты и выпечка', oldPrice: 500, price: 200, discount: '−60%', time: '17:00–19:00', art: 'cake' },
+  { id: 'lunch', name: 'Бокс дня', type: 'Готовая еда', detail: 'Разные блюда дня', oldPrice: 350, price: 170, discount: '−51%', time: '18:00–20:00', art: 'meal' },
+];
+
+function saqtaOfferCard(offer) {
+  const favorite = saqtaFavorites.has(offer.id);
+  return `<article class="saqta-app-offer">
+    <div class="saqta-app-art saqta-art-${offer.art}" aria-hidden="true"><span class="saqta-app-art-emoji">${offer.art === 'bread' ? '🥐' : offer.art === 'cake' ? '🍰' : '🥗'}</span><span class="saqta-app-discount">${offer.discount}</span><span class="saqta-app-stock">Осталось 5</span></div>
+    <button class="saqta-app-heart ${favorite ? 'is-favorite' : ''}" type="button" data-saqta-favorite="${offer.id}" aria-label="${favorite ? 'Убрать из избранного' : 'Добавить в избранное'}">${favorite ? '♥' : '♡'}</button>
+    <div class="saqta-app-offer-body"><div class="saqta-app-offer-title"><div><h3>${offer.name}</h3><p>${offer.type} · ${offer.detail}</p></div><span class="saqta-app-rating">★ 5,0</span></div><p class="saqta-app-pickup">◷ Забрать сегодня ${offer.time} · 2,1 км</p><div class="saqta-app-price"><s>${offer.oldPrice} сом</s><b>${offer.price} сом</b><button type="button" data-saqta-reserve="${offer.id}">Забрать</button></div></div>
+  </article>`;
+}
+
+function saqtaAppPreview() {
+  const tabs = [['nearby', '⌂', 'Рядом'], ['favorites', '♡', 'Избранное'], ['map', '⌖', 'Карта'], ['orders', '▢', 'Заказы'], ['profile', '♙', 'Профиль']];
+  const offerList = saqtaOffers.filter((offer) => (saqtaScreen !== 'favorites' || saqtaFavorites.has(offer.id)) && (saqtaCategory === 'Все' || offer.type === saqtaCategory));
+  let screenContent = '';
+  if (saqtaScreen === 'nearby' || saqtaScreen === 'favorites') {
+    const heading = saqtaScreen === 'favorites' ? 'Избранное' : 'Боксы рядом';
+    const empty = saqtaScreen === 'favorites' && !offerList.length;
+    screenContent = `<header class="saqta-app-header"><h2>${heading}</h2><p>${saqtaScreen === 'favorites' ? 'Сохранённые предложения' : 'Спасайте еду с выгодой'}</p></header>${saqtaScreen === 'nearby' ? `<label class="saqta-app-search"><span>⌕</span><input type="search" placeholder="Поиск по заведению" aria-label="Поиск по заведению" /><button type="button" aria-label="Фильтры">☷</button></label><div class="saqta-app-categories">${['Все','Выпечка','Десерты','Готовая еда'].map((category) => `<button type="button" data-saqta-category="${category}" class="${saqtaCategory === category ? 'is-active' : ''}">${category}</button>`).join('')}</div><p class="saqta-app-demo-note">Демонстрационные предложения · цены и точки условные</p>` : ''}${empty ? `<div class="saqta-app-empty"><span>♡</span><h3>Пока пусто</h3><p>Добавляйте боксы в избранное, чтобы вернуться к ним позже.</p><button type="button" data-saqta-screen="nearby">Найти бокс</button></div>` : `<div class="saqta-app-offers">${offerList.map(saqtaOfferCard).join('')}</div>`}`;
+  } else if (saqtaScreen === 'map') {
+    screenContent = `<header class="saqta-app-header"><h2>Карта</h2><p>Точки рядом · макет без геолокации</p></header><div class="saqta-app-map"><span class="saqta-map-road road-one"></span><span class="saqta-map-road road-two"></span><span class="saqta-map-road road-three"></span><i class="saqta-map-point point-one">150 сом</i><i class="saqta-map-point point-two">200 сом</i><i class="saqta-map-point point-three">170 сом</i><span class="saqta-map-neighborhood">Бишкек · пример карты</span></div><p class="saqta-app-demo-note">Метки показаны для демонстрации. Реальная карта появится после подключения заведений.</p>`;
+  } else if (saqtaScreen === 'orders') {
+    screenContent = `<header class="saqta-app-header"><h2>Заказы</h2><p>Ваши бронирования</p></header><div class="saqta-app-segment"><button type="button" data-saqta-history="false" class="${!saqtaOrderHistory ? 'is-active' : ''}">Активные</button><button type="button" data-saqta-history="true" class="${saqtaOrderHistory ? 'is-active' : ''}">История</button></div><div class="saqta-app-empty"><span>▢</span><h3>${saqtaOrderHistory ? 'История пока пуста' : 'Активных заказов нет'}</h3><p>${saqtaOrderHistory ? 'Здесь появятся завершённые заказы.' : 'Загляните во вкладку «Рядом» — там боксы на сегодня.'}</p>${!saqtaOrderHistory ? '<button type="button" data-saqta-screen="nearby">Найти бокс</button>' : ''}</div>`;
+  } else {
+    screenContent = `<header class="saqta-app-header"><h2>Профиль</h2><p>Ваш вклад в сокращение пищевых отходов</p></header><div class="saqta-app-user"><span class="saqta-app-avatar">S</span><div><b>Гость Saqta</b><small>Демо-профиль</small></div><span>↗</span></div><h3 class="saqta-app-section-title">Ваш вклад</h3><div class="saqta-app-impact"><article><span>♧</span><b>0</b><small>боксов спасено</small></article><article><span>♨</span><b>0 кг</b><small>еды</small></article><article><span>◇</span><b>0 сом</b><small>сэкономлено</small></article><article><span>☁</span><b>0 кг</b><small>CO₂ не попало в атмосферу</small></article></div><div class="saqta-app-menu"><div>♧ <span>Уведомления</span><b>›</b></div><div>♡ <span>Избранное</span><b>›</b></div><div>Язык <span>Русский · Кыргызча</span><b>›</b></div></div><p class="saqta-app-demo-note">Профиль показан как часть концепта приложения.</p>`;
+  }
+  return `<section class="saqta-app-showcase"><div class="container saqta-showcase-grid"><div class="saqta-showcase-copy"><span class="saqta-eyebrow"><i></i> Enactus EC · Бишкек</span><h1>Хорошая еда<br /><em>не пропадает.</em></h1><p class="saqta-lead">Saqta помогает кафе и пекарням продавать остатки свежей еды, а студентам и горожанам — забирать их со скидкой.</p><div class="saqta-showcase-points"><span><b>50%+</b> скидка на боксы</span><span><b>15%</b> комиссия только с продажи</span><span><b>0 сом</b> за подключение кафе</span></div><a class="saqta-button saqta-scroll-link" href="#saqta-how-it-works">Узнать о проекте <span aria-hidden="true">↓</span></a></div><div class="saqta-app-demo"><div class="saqta-app-topline"><span class="saqta-app-brand"><span class="saqta-app-brand-mark">♧</span> SAQTA</span><span class="saqta-app-location">Бишкек <b>⌄</b></span></div><div class="saqta-app-content">${screenContent}</div><nav class="saqta-app-nav" aria-label="Разделы демо-приложения">${tabs.map(([id, icon, label]) => `<button type="button" data-saqta-screen="${id}" class="${saqtaScreen === id ? 'is-active' : ''} ${id === 'map' ? 'is-map-tab' : ''}" aria-current="${saqtaScreen === id ? 'page' : 'false'}"><span>${icon}</span><small>${label}</small></button>`).join('')}</nav></div></div></section>`;
+}
+
 function projectPage(key) {
   const name = projectNames[key];
   if (!name) return placeholderPage('projects');
+  if (key === 'saqta') {
+    return `
+      <main id="main" class="animate-in saqta-page">
+        ${saqtaAppPreview()}
+
+        <section class="saqta-problem">
+          <div class="container saqta-intro-grid">
+            <div><span class="saqta-kicker">Зачем нужен Saqta</span><h2>Свежая еда остаётся.<br />Польза может остаться тоже.</h2></div>
+            <div><p>К закрытию в кофейнях и пекарнях остаются свежие продукты и выпечка. Заведения списывают их, а горожане — особенно студенты — ищут вкусную еду по доступной цене.</p><p class="saqta-muted">Saqta помогает найти друг друга: заведения возвращают часть выручки, покупатели забирают боксы со скидкой.</p></div>
+          </div>
+        </section>
+
+        <section class="saqta-how" id="saqta-how-it-works">
+          <div class="container">
+            <div class="saqta-section-heading"><div><span class="saqta-kicker">Путь заказа</span><h2>Четыре шага — и бокс у тебя.</h2></div><p>Заказ и оплата проходят в приложении, получение — в выбранном заведении.</p></div>
+            <div class="saqta-steps"><article><span>01</span><div aria-hidden="true">⌖</div><h3>Найти рядом</h3><p>Открыть карту или ленту и выбрать кофейню либо пекарню поблизости.</p></article><article><span>02</span><div aria-hidden="true">▣</div><h3>Забронировать бокс</h3><p>Выбрать бокс-сюрприз со свежими продуктами и скидкой от 50%.</p></article><article><span>03</span><div aria-hidden="true">↗</div><h3>Оплатить онлайн</h3><p>Оформить заказ и оплатить его прямо в приложении.</p></article><article><span>04</span><div aria-hidden="true">▦</div><h3>Забрать по QR</h3><p>Прийти в указанное время, показать QR-код и получить заказ без очереди.</p></article></div>
+            <div class="saqta-mvp-note"><span class="saqta-mvp-check">✓</span><p><b>В MVP уже есть онлайн-оплата и получение заказа по QR-коду.</b><br />Сейчас команда готовится проверить сервис в реальных заведениях.</p></div>
+          </div>
+        </section>
+
+        <section class="saqta-model">
+          <div class="container saqta-model-grid"><div><span class="saqta-kicker">Модель проекта</span><h2>Просто для кафе.<br />Выгодно для покупателя.</h2><p>Подключение заведений бесплатное, абонентской платы нет. Saqta получает комиссию только с проданного заказа.</p></div><div class="saqta-model-cards"><article><span>Для партнёров</span><strong>0 сом</strong><p>Подключение без платы и подписки.</p></article><article><span>С продажи</span><strong>15%</strong><p>Комиссия Saqta с каждого заказа.</p></article><article><span>Для покупателей</span><strong>−50%+</strong><p>Скидка на бокс перед закрытием.</p></article></div></div>
+        </section>
+
+        <section class="saqta-proof">
+          <div class="container">
+            <div class="saqta-section-heading"><div><span class="saqta-kicker">Проверка идеи</span><h2>Что команда уже узнала.</h2></div><p>Результаты опроса жителей Бишкека, проведённого командой проекта.</p></div>
+            <div class="saqta-stats"><article><strong>420</strong><span>жителей участвовали в опросе</span></article><article><strong>90%</strong><span>поддержали идею Saqta</span></article><article><strong>84%</strong><span>готовы покупать бокс за 200 сомов</span></article><article><strong>126</strong><span>потенциальных заведений в базе для обхода</span></article></div>
+            <p class="saqta-data-note">Данные опроса и базы заведений предоставлены командой Saqta.</p>
+          </div>
+        </section>
+
+        <section class="saqta-next">
+          <div class="container saqta-next-grid"><div><span class="saqta-kicker">Следующий этап</span><h2>От MVP — к первым точкам в Бишкеке.</h2><p>Сейчас команда планирует лично обойти заведения из базы, договориться с первыми партнёрами и провести первые реальные продажи.</p></div><div class="saqta-next-list"><div><b>01</b><span>Посетить 126 потенциальных заведений</span></div><div><b>02</b><span>Подключить первые кофейни и пекарни</span></div><div><b>03</b><span>Провести первые продажи и измерить результат</span></div><div><b>04</b><span>Посчитать килограммы еды, спасённой от списания</span></div></div></div>
+        </section>
+
+        <section class="saqta-bottom"><div class="container saqta-bottom-inner"><div><span class="saqta-kicker">Saqta · Enactus EC</span><h2>Каждый бокс — меньше еды впустую.</h2><p>Хочешь подключить заведение или узнать о проекте? Свяжись с командой.</p></div><a class="saqta-button" href="#/contacts">Связаться с командой <span aria-hidden="true">↗</span></a></div></section>
+      </main>`;
+  }
   if (key === 'keepo') {
     return `
       <main id="main" class="animate-in keepo-page">
@@ -320,6 +460,60 @@ function projectPage(key) {
       </main>`;
   }
 
+  if (key === 'eco-brew') {
+    return `
+      <main id="main" class="animate-in eco-brew-page">
+        <section class="eco-hero">
+          <div class="container eco-hero-grid">
+            <div class="eco-hero-copy">
+              <span class="eco-eyebrow">Enactus EC <i></i> Студенческий проект</span>
+              <h1>Кофейный жмых.<br /><em>Новая жизнь.</em></h1>
+              <p class="eco-lead">EcoBrew изучает, как превратить остатки кофе в основу удобрения для растений.</p>
+              <div class="eco-hero-actions">
+                <a class="eco-button" href="#eco-process">Идея проекта <span aria-hidden="true">↓</span></a>
+                <a class="eco-text-link" href="#/projects">Все проекты <span aria-hidden="true">↗</span></a>
+              </div>
+              <span class="eco-hero-footnote">Меньше отходов. Больше возможностей для роста.</span>
+            </div>
+            <div class="eco-visual" role="img" aria-label="Иллюстрация EcoBrew: упаковка удобрения из кофейного жмыха среди листьев">
+              <span class="eco-leaf eco-leaf-one"></span><span class="eco-leaf eco-leaf-two"></span><span class="eco-leaf eco-leaf-three"></span>
+              <div class="eco-product-pack"><span class="eco-pack-label">ENACTUS EC <b>·</b> ИДЕЯ ПРОЕКТА</span><strong>eco<br /><i>brew</i></strong><span class="eco-pack-rule"></span><span class="eco-pack-copy">Кофейный жмых<br />для заботы о растениях</span><span class="eco-pack-seal">RE<br />USE</span></div>
+              <span class="eco-visual-note">Дать жмыху<br />новую роль</span>
+              <span class="eco-visual-index">01 / EC</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="eco-intro">
+          <div class="container eco-intro-grid">
+            <div><span class="eco-kicker">О проекте</span><h2>Идея начинается<br />с того, что обычно выбрасывают.</h2></div>
+            <div><p>После приготовления кофе остаётся жмых. Команда EcoBrew ищет способ использовать его повторно и разрабатывает идею удобрения для растений.</p><p class="eco-muted">Подробный состав смеси и результаты испытаний добавим, когда команда подготовит материалы.</p></div>
+          </div>
+          <div class="container eco-values"><span><b>01</b> Повторное использование</span><span><b>02</b> Студенческая разработка</span><span><b>03</b> Забота о растениях</span></div>
+        </section>
+
+        <section class="eco-process" id="eco-process">
+          <div class="container">
+            <div class="eco-section-heading"><div><span class="eco-kicker">Путь идеи</span><h2>От кофейной чашки<br />к зелёной идее.</h2></div><p>Команда прорабатывает каждый этап: от сбора материала до проверки будущей смеси.</p></div>
+            <div class="eco-steps">
+              <article class="eco-step"><span class="eco-step-number">01</span><div class="eco-step-icon eco-icon-coffee" aria-hidden="true">✳</div><h3>Собрать жмых</h3><p>Использованный кофейный жмых становится исходным материалом проекта.</p></article>
+              <article class="eco-step"><span class="eco-step-number">02</span><div class="eco-step-icon eco-icon-mix" aria-hidden="true">⌁</div><h3>Продумать смесь</h3><p>Подобрать состав и способ смешивания, чтобы создать удобрение для растений.</p></article>
+              <article class="eco-step"><span class="eco-step-number">03</span><div class="eco-step-icon eco-icon-grow" aria-hidden="true">↟</div><h3>Проверить идею</h3><p>Испытать разработку и показать, как кофейный остаток можно использовать по-новому.</p></article>
+            </div>
+            <p class="eco-process-note">Точная рецептура и детали процесса будут опубликованы после подтверждения командой.</p>
+          </div>
+        </section>
+
+        <section class="eco-film-section">
+          <div class="container eco-film-card">
+            <div class="eco-film-art"><span class="eco-film-leaf eco-film-leaf-a"></span><span class="eco-film-leaf eco-film-leaf-b"></span><span class="eco-film-play" aria-hidden="true">▶</span><span class="eco-film-label">ECOBREW · ENACTUS EC</span></div>
+            <div class="eco-film-copy"><span class="eco-kicker">Скоро</span><h2>Покажем проект в деле.</h2><p>Команда готовит проморолик о EcoBrew. Здесь появится видео о пути от кофейного жмыха к новой идее.</p><a class="eco-text-link eco-dark-link" href="#/contacts">Связаться с командой <span aria-hidden="true">↗</span></a></div>
+          </div>
+        </section>
+
+        <section class="eco-bottom"><div class="container eco-bottom-inner"><div><span class="eco-kicker">EcoBrew · Enactus EC</span><h2>У каждой идеи есть шанс вырасти.</h2></div><a class="eco-button" href="#/projects">Вернуться к проектам <span aria-hidden="true">↗</span></a></div></section>
+      </main>`;
+  }
   return `
     <main id="main" class="animate-in">
       <section class="page-hero"><div class="container"><span class="eyebrow">Проект Enactus EC</span><h1>${name}</h1><p class="lead">Студенческий проект инженерного колледжа.</p></div></section>
@@ -340,6 +534,8 @@ function contactsPage() {
           <a class="contact-card" href="https://www.instagram.com/enactus_ec/" target="_blank" rel="noreferrer"><span>Instagram</span><strong>@enactus_ec <span aria-hidden="true">↗</span></strong></a>
         </div>
         <div class="placeholder-box">Участниками студенческой команды могут стать действующие студенты инженерного колледжа и связанного с ним университета. Подробности можно уточнить у команды.</div>
+        <section class="contact-join-steps"><div class="section-heading"><div><span class="eyebrow">Присоединиться</span><h2>Три шага до первого проекта.</h2></div><p>Никакой сложной анкеты — начни с разговора.</p></div><div class="join-steps"><article><span>01</span><h3>Напиши или позвони</h3><p>Выбери удобный способ и сообщи, что хочешь узнать о команде.</p></article><article><span>02</span><h3>Познакомься</h3><p>Расскажи, где учишься и какие задачи тебе интересны.</p></article><article><span>03</span><h3>Выбери направление</h3><p>Узнай, как участвовать в работе команды и проектов.</p></article></div></section>
+        <section class="faq-section"><div class="section-heading"><div><span class="eyebrow">FAQ</span><h2>Частые вопросы.</h2></div></div><div class="faq-list"><details><summary>Кто может присоединиться к Enactus EC?</summary><p>Действующие студенты инженерного колледжа и университета. Напиши команде — подскажем, как начать.</p></details><details><summary>Нужно ли уже иметь опыт?</summary><p>Нет. В команде можно учиться, пробовать разные задачи и развивать навыки на практике.</p></details><details><summary>В каком направлении можно участвовать?</summary><p>В PR, HR, fundraising или проектной команде. Вместе выберем подходящее по твоим интересам.</p></details></div></section>
       </div></section>
     </main>`;
 }
@@ -349,10 +545,67 @@ function placeholderPage(route) {
   return `<main id="main" class="page-hero"><div class="container"><span class="eyebrow">Enactus EC</span><h1>${known}</h1><p class="lead">Раздел готовится. Информация будет добавлена командой.</p><a class="button button-primary" href="#/">На главную</a></div></main>`;
 }
 
+let revealObserver;
+let countObserver;
+let countScrollHandler;
+let lastRenderedRoute = null;
+
+function runCounter(counter, observer) {
+  if (counter.dataset.counted === 'true') return;
+  counter.dataset.counted = 'true';
+  observer?.unobserve(counter);
+  const end = Number(counter.dataset.count);
+  const start = performance.now();
+  const duration = 950;
+  const tick = (now) => {
+    const progress = Math.min((now - start) / duration, 1);
+    counter.textContent = String(Math.round(end * (1 - Math.pow(1 - progress, 3))));
+    if (progress < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+function animatePage() {
+  revealObserver?.disconnect();
+  countObserver?.disconnect();
+  if (countScrollHandler) window.removeEventListener('scroll', countScrollHandler);
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const revealItems = [...document.querySelectorAll('[data-reveal]')];
+  const counters = [...document.querySelectorAll('[data-count]')];
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealItems.forEach((item) => item.classList.add('is-revealed'));
+    counters.forEach((counter) => { counter.textContent = counter.dataset.count; });
+    return;
+  }
+  revealItems.forEach((item) => item.classList.add('reveal-ready'));
+  revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-revealed');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: .14 });
+  revealItems.forEach((item) => revealObserver.observe(item));
+  countObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      runCounter(entry.target, observer);
+    });
+  }, { threshold: .05 });
+  counters.forEach((counter) => countObserver.observe(counter));
+  countScrollHandler = () => counters.forEach((counter) => {
+    if (counter.dataset.counted !== 'true' && counter.getBoundingClientRect().top < window.innerHeight * .92) runCounter(counter, countObserver);
+  });
+  window.addEventListener('scroll', countScrollHandler, { passive: true });
+  countScrollHandler();
+}
+
 function render() {
   const route = currentRoute();
+  if (lastRenderedRoute !== null && route !== lastRenderedRoute) window.scrollTo(0, 0);
+  lastRenderedRoute = route;
   const firstSegment = route.split('/')[0];
-  const content = route === '' ? homePage()
+  let content = route === '' ? homePage()
     : firstSegment === 'team' ? teamPage()
         : firstSegment === 'fundraising' ? fundraisingPage()
         : firstSegment === 'projects' ? projectsPage()
@@ -360,7 +613,8 @@ function render() {
         : firstSegment === 'contacts' ? contactsPage()
       : departmentInfo[firstSegment] ? departmentPage(firstSegment)
         : placeholderPage(firstSegment);
-  app.innerHTML = `${header(route.split('/')[0])}${content}${footer()}`;
+  if (firstSegment === 'project') content = content.replace('</main>', `${projectDetails(route.split('/')[1])}</main>`);
+  app.innerHTML = `${header(route.split('/')[0])}${breadcrumb(route)}${content}${footer()}`;
   const menu = document.querySelector('.menu-toggle');
   menu?.addEventListener('click', () => {
     const nav = document.querySelector('.main-nav');
@@ -378,6 +632,38 @@ function render() {
     event.preventDefault();
     document.querySelector('#keepo-directions')?.scrollIntoView({ behavior: 'smooth' });
   }));
+  document.querySelectorAll('.saqta-scroll-link').forEach((link) => link.addEventListener('click', (event) => {
+    event.preventDefault();
+    document.querySelector('#saqta-how-it-works')?.scrollIntoView({ behavior: 'smooth' });
+  }));
+  document.querySelectorAll('[data-scroll-top]').forEach((button) => button.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' })));
+  document.querySelectorAll('[data-saqta-screen]').forEach((button) => button.addEventListener('click', () => {
+    saqtaScreen = button.dataset.saqtaScreen;
+    render();
+  }));
+  document.querySelectorAll('[data-saqta-category]').forEach((button) => button.addEventListener('click', () => {
+    saqtaCategory = button.dataset.saqtaCategory;
+    render();
+  }));
+  document.querySelectorAll('[data-saqta-favorite]').forEach((button) => button.addEventListener('click', () => {
+    const id = button.dataset.saqtaFavorite;
+    if (saqtaFavorites.has(id)) saqtaFavorites.delete(id); else saqtaFavorites.add(id);
+    render();
+  }));
+  document.querySelectorAll('[data-saqta-history]').forEach((button) => button.addEventListener('click', () => {
+    saqtaOrderHistory = button.dataset.saqtaHistory === 'true';
+    render();
+  }));
+  document.querySelectorAll('[data-saqta-reserve]').forEach((button) => button.addEventListener('click', () => {
+    const note = document.querySelector('.saqta-app-demo-note');
+    if (note) note.textContent = 'Это демонстрация: заказ не оформляется и оплата не списывается.';
+  }));
+  document.querySelectorAll('.saqta-app-search input').forEach((input) => input.addEventListener('input', () => {
+    const query = input.value.toLocaleLowerCase('ru');
+    document.querySelectorAll('.saqta-app-offer').forEach((card) => { card.hidden = !card.textContent.toLocaleLowerCase('ru').includes(query); });
+  }));
+  animatePage();
+
   const title = route === 'team' ? 'Команда'
     : departmentInfo[firstSegment]?.title || (firstSegment === 'fundraising' ? 'Fundraising' : '')
       || (firstSegment === 'projects' ? 'Проекты' : '')
