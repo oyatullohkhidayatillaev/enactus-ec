@@ -322,7 +322,7 @@ function projectsPage() {
 
 const projectNames = {
   easygo: 'easygo',
-  'eco-brew': 'eco-brew',
+  'eco-brew': 'EcoBrew',
   keepo: 'Keepo',
   saqta: 'Saqta',
 };
@@ -365,6 +365,109 @@ function saqtaAppPreview() {
   return `<section class="saqta-app-showcase"><div class="container saqta-showcase-grid"><div class="saqta-showcase-copy"><span class="saqta-eyebrow"><i></i> Enactus EC · Бишкек</span><h1>Хорошая еда<br /><em>не пропадает.</em></h1><p class="saqta-lead">Saqta помогает кафе и пекарням продавать остатки свежей еды, а студентам и горожанам — забирать их со скидкой.</p><div class="saqta-showcase-points"><span><b>50%+</b> скидка на боксы</span><span><b>15%</b> комиссия только с продажи</span><span><b>0 сом</b> за подключение кафе</span></div><a class="saqta-button saqta-scroll-link" href="#saqta-how-it-works">Узнать о проекте <span aria-hidden="true">↓</span></a></div><div class="saqta-app-demo"><div class="saqta-app-topline"><span class="saqta-app-brand"><span class="saqta-app-brand-mark">♧</span> SAQTA</span><span class="saqta-app-location">Бишкек <b>⌄</b></span></div><div class="saqta-app-content">${screenContent}</div><nav class="saqta-app-nav" aria-label="Разделы демо-приложения">${tabs.map(([id, icon, label]) => `<button type="button" data-saqta-screen="${id}" class="${saqtaScreen === id ? 'is-active' : ''} ${id === 'map' ? 'is-map-tab' : ''}" aria-current="${saqtaScreen === id ? 'page' : 'false'}"><span>${icon}</span><small>${label}</small></button>`).join('')}</nav></div></div></section>`;
 }
 
+function ecoBrewPage() {
+  return `
+    <main id="main" class="animate-in ecobrew-page">
+      <section class="eco-hero">
+        <span class="eco-glow eco-glow-one" aria-hidden="true"></span>
+        <span class="eco-glow eco-glow-two" aria-hidden="true"></span>
+        <div class="container eco-hero-grid">
+          <div class="eco-hero-copy">
+            <span class="eyebrow">Enactus EC · социальный проект</span>
+            <h1>Eco<span>Brew</span></h1>
+            <p class="eco-hero-lead">Возвращаем кофейные отходы в природный цикл — превращаем их в натуральное удобрение.</p>
+            <div class="eco-hero-tags"><span>Кофейный жмых</span><span>Яичная скорлупа</span><span>Повторное использование</span></div>
+            <a class="button button-primary" href="#eco-process">Как это работает <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="eco-product-stage">
+            <div class="eco-product-orbit" aria-hidden="true"></div>
+            <img src="assets/ecobrew-product.png" alt="Упаковка натурального удобрения EcoBrew" />
+            <div class="eco-product-note"><span>Из отходов</span><strong>в пользу для почвы</strong></div>
+          </div>
+        </div>
+        <div class="container eco-hero-foot"><span>Проект Enactus Engineering College</span><span>Кыргызстан <b aria-hidden="true">↗</b></span></div>
+      </section>
+
+      <section class="eco-stat-band" aria-label="Масштаб проблемы по данным презентации">
+        <div class="container eco-stat-grid">
+          <article><strong>2 <small>т / день</small></strong><span>кофейного жмыха от 600 кофеен</span></article>
+          <article><strong>1 <small>т / день</small></strong><span>яичной скорлупы от одной кондитерской</span></article>
+          <p>Оценки приведены в презентации EcoBrew.</p>
+        </div>
+      </section>
+
+      <section class="eco-section eco-problem">
+        <div class="container eco-two-column">
+          <div class="eco-copy-block">
+            <span class="eyebrow">Проблема</span>
+            <h2>Ценный ресурс часто становится отходом.</h2>
+            <p>Кофейный жмых и яичная скорлупа накапливаются каждый день. На свалках органические отходы разлагаются и усиливают выбросы метана.</p>
+            <div class="eco-callout"><strong>30%</strong><span>глобального потепления связано со свалочным метаном — оценка, приведённая в презентации.</span></div>
+          </div>
+          <figure class="eco-photo eco-waste-photo">
+            <img src="assets/ecobrew-waste.png" alt="Свалка как пример последствий неправильного обращения с отходами" loading="lazy" />
+            <figcaption>Проблема отходов требует решений на уровне производства и потребления.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="eco-section eco-research">
+        <div class="container">
+          <div class="eco-section-heading"><div><span class="eyebrow">Исследование</span><h2>Интерес к более устойчивым решениям уже есть.</h2></div><p>В презентации приводятся результаты опроса и оценка роста рынка кофеен.</p></div>
+          <div class="eco-metric-grid">
+            <article><strong>57.3<small>%</small></strong><span>готовы поддерживать переработку</span></article>
+            <article><strong>73.2<small>%</small></strong><span>садоводов интересуются удобрениями</span></article>
+            <article><strong>10<small>%</small></strong><span>ежегодный рост числа кофеен</span></article>
+          </div>
+          <p class="eco-source-note">Показатели и формулировки перенесены из презентации проекта; методика опроса в файле не описана.</p>
+        </div>
+      </section>
+
+      <section class="eco-section eco-process-section" id="eco-process">
+        <div class="container">
+          <div class="eco-section-heading"><div><span class="eyebrow">Решение</span><h2>Три шага от остатка до удобрения.</h2></div><p>EcoBrew соединяет точки сбора сырья, переработку и готовый продукт для растений.</p></div>
+          <div class="eco-process-grid">
+            <article class="eco-process-card"><span>01</span><div class="eco-step-icon" aria-hidden="true">↘</div><h3>Собираем</h3><p>Кофейный жмых и яичная скорлупа поступают от заведений и кондитерских.</p></article>
+            <article class="eco-process-card eco-process-photo"><img src="assets/ecobrew-processing.png" alt="Подготовка и взвешивание сырья для EcoBrew" loading="lazy" /><div><span>02</span><h3>Перерабатываем</h3><p>Подготавливаем органическое сырьё для нового применения.</p></div></article>
+            <article class="eco-process-card eco-finish-card"><span>03</span><div class="eco-finish-mark" aria-hidden="true">✳</div><h3>Возвращаем в почву</h3><p>Фасуем натуральное удобрение EcoBrew и предлагаем его садоводам.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="eco-section eco-benefits">
+        <div class="container eco-benefit-layout">
+          <figure class="eco-photo eco-test-photo"><img src="assets/ecobrew-test.png" alt="Растение из демонстрационного теста EcoBrew" loading="lazy" /><figcaption>Тестирование на растениях показано в презентации проекта.</figcaption></figure>
+          <div class="eco-copy-block"><span class="eyebrow">Проверяем на практике</span><h2>Удобрение для повседневного ухода.</h2><p>В презентации показано сравнение растений до и после применения EcoBrew.</p><ul class="eco-benefit-list"><li><span>✓</span> Простое применение</li><li><span>✓</span> До шести месяцев действия</li><li><span>✓</span> В презентации отмечены безопасность для пчёл и барьер от вредителей</li></ul><p class="eco-source-note">Результат зависит от условий применения; методика и контрольная группа в презентации не описаны.</p></div>
+        </div>
+      </section>
+
+      <section class="eco-section eco-impact">
+        <div class="container">
+          <div class="eco-section-heading"><div><span class="eyebrow">Первые результаты</span><h2>Идея уже прошла путь от теста к продажам.</h2></div><p>Цифры ниже взяты из презентации EcoBrew и показывают ранний этап проекта.</p></div>
+          <div class="eco-impact-grid"><article><strong>35 <small>кг</small></strong><span>удобрения продано</span></article><article><strong>24 560 <small>сом</small></strong><span>получено с продаж</span></article><article><strong>10 000 <small>сом</small></strong><span>призовой фонд хакатона</span></article></div>
+          <div class="eco-finance"><div><span class="eyebrow">Финансовая модель из презентации</span><h3>Проект зарабатывает и может реинвестировать в производство.</h3></div><div class="eco-price-pair"><span>Себестоимость <b>43 сом</b></span><i aria-hidden="true">→</i><span>Цена продажи <b>80 сом</b></span><strong>46% <small>прибыль</small></strong></div><div class="eco-price-pair"><span>Себестоимость <b>128 сом</b></span><i aria-hidden="true">→</i><span>Цена продажи <b>150 сом</b></span><strong>14% <small>прибыль</small></strong></div></div>
+          <p class="eco-source-note">Размер упаковки для ценовых пар в презентации не указан.</p>
+        </div>
+      </section>
+
+      <section class="eco-section eco-growth">
+        <div class="container eco-growth-grid">
+          <div><span class="eyebrow">Следующие шаги</span><h2>Масштабируем круговую модель.</h2><p>Планы роста из презентации проекта — развивать партнёрства и постепенно выходить на новые рынки.</p></div>
+          <div class="eco-growth-steps"><article><b>01</b><span><strong>Партнёрства с кофейнями</strong><small>Надёжный сбор органического сырья</small></span></article><article><b>02</b><span><strong>Другие города</strong><small>Расширение географии проекта</small></span></article><article><b>03</b><span><strong>B2B опт</strong><small>Поставки для партнёров и магазинов</small></span></article></div>
+        </div>
+      </section>
+
+      <section class="eco-section eco-team">
+        <div class="container"><div class="eco-section-heading"><div><span class="eyebrow">Команда EcoBrew</span><h2>Люди за проектом.</h2></div><p>Участники и роли указаны в презентации.</p></div>
+          <div class="eco-team-grid"><article><span>AA</span><h3>Asylbekov Askar</h3><p>Дизайнер</p></article><article><span>BA</span><h3>Bolot kyzy Adina</h3><p>Маркетолог</p></article><article><span>SA</span><h3>Shaidullaeva Amina</h3><p>Контроль качества</p></article><article><span>AU</span><h3>Adisbek Umai</h3><p>Координатор проекта</p></article></div>
+        </div>
+      </section>
+
+      <section class="eco-sdg"><div class="container eco-sdg-inner"><div><span class="eyebrow">Вклад в цели устойчивого развития</span><h2>Меньше отходов.<br />Больше пользы.</h2></div><div class="eco-sdg-badges"><div class="eco-sdg-badge eco-sdg-12"><strong>12</strong><span>Ответственное<br />потребление</span></div><div class="eco-sdg-badge eco-sdg-13"><strong>13</strong><span>Борьба с<br />изменением климата</span></div></div></div></section>
+
+      <section class="eco-cta"><div class="container eco-cta-inner"><div><span class="eyebrow">EcoBrew · Enactus EC</span><h2>Каждому ресурсу — второй шанс.</h2></div><a class="button button-primary" href="#/contacts">Связаться с командой <span aria-hidden="true">↗</span></a></div></section>
+    </main>`;
+}
 function projectPage(key) {
   const name = projectNames[key];
   if (!name) return placeholderPage('projects');
@@ -460,60 +563,7 @@ function projectPage(key) {
       </main>`;
   }
 
-  if (key === 'eco-brew') {
-    return `
-      <main id="main" class="animate-in eco-brew-page">
-        <section class="eco-hero">
-          <div class="container eco-hero-grid">
-            <div class="eco-hero-copy">
-              <span class="eco-eyebrow">Enactus EC <i></i> Студенческий проект</span>
-              <h1>Кофейный жмых.<br /><em>Новая жизнь.</em></h1>
-              <p class="eco-lead">EcoBrew изучает, как превратить остатки кофе в основу удобрения для растений.</p>
-              <div class="eco-hero-actions">
-                <a class="eco-button" href="#eco-process">Идея проекта <span aria-hidden="true">↓</span></a>
-                <a class="eco-text-link" href="#/projects">Все проекты <span aria-hidden="true">↗</span></a>
-              </div>
-              <span class="eco-hero-footnote">Меньше отходов. Больше возможностей для роста.</span>
-            </div>
-            <div class="eco-visual" role="img" aria-label="Иллюстрация EcoBrew: упаковка удобрения из кофейного жмыха среди листьев">
-              <span class="eco-leaf eco-leaf-one"></span><span class="eco-leaf eco-leaf-two"></span><span class="eco-leaf eco-leaf-three"></span>
-              <div class="eco-product-pack"><span class="eco-pack-label">ENACTUS EC <b>·</b> ИДЕЯ ПРОЕКТА</span><strong>eco<br /><i>brew</i></strong><span class="eco-pack-rule"></span><span class="eco-pack-copy">Кофейный жмых<br />для заботы о растениях</span><span class="eco-pack-seal">RE<br />USE</span></div>
-              <span class="eco-visual-note">Дать жмыху<br />новую роль</span>
-              <span class="eco-visual-index">01 / EC</span>
-            </div>
-          </div>
-        </section>
-
-        <section class="eco-intro">
-          <div class="container eco-intro-grid">
-            <div><span class="eco-kicker">О проекте</span><h2>Идея начинается<br />с того, что обычно выбрасывают.</h2></div>
-            <div><p>После приготовления кофе остаётся жмых. Команда EcoBrew ищет способ использовать его повторно и разрабатывает идею удобрения для растений.</p><p class="eco-muted">Подробный состав смеси и результаты испытаний добавим, когда команда подготовит материалы.</p></div>
-          </div>
-          <div class="container eco-values"><span><b>01</b> Повторное использование</span><span><b>02</b> Студенческая разработка</span><span><b>03</b> Забота о растениях</span></div>
-        </section>
-
-        <section class="eco-process" id="eco-process">
-          <div class="container">
-            <div class="eco-section-heading"><div><span class="eco-kicker">Путь идеи</span><h2>От кофейной чашки<br />к зелёной идее.</h2></div><p>Команда прорабатывает каждый этап: от сбора материала до проверки будущей смеси.</p></div>
-            <div class="eco-steps">
-              <article class="eco-step"><span class="eco-step-number">01</span><div class="eco-step-icon eco-icon-coffee" aria-hidden="true">✳</div><h3>Собрать жмых</h3><p>Использованный кофейный жмых становится исходным материалом проекта.</p></article>
-              <article class="eco-step"><span class="eco-step-number">02</span><div class="eco-step-icon eco-icon-mix" aria-hidden="true">⌁</div><h3>Продумать смесь</h3><p>Подобрать состав и способ смешивания, чтобы создать удобрение для растений.</p></article>
-              <article class="eco-step"><span class="eco-step-number">03</span><div class="eco-step-icon eco-icon-grow" aria-hidden="true">↟</div><h3>Проверить идею</h3><p>Испытать разработку и показать, как кофейный остаток можно использовать по-новому.</p></article>
-            </div>
-            <p class="eco-process-note">Точная рецептура и детали процесса будут опубликованы после подтверждения командой.</p>
-          </div>
-        </section>
-
-        <section class="eco-film-section">
-          <div class="container eco-film-card">
-            <div class="eco-film-art"><span class="eco-film-leaf eco-film-leaf-a"></span><span class="eco-film-leaf eco-film-leaf-b"></span><span class="eco-film-play" aria-hidden="true">▶</span><span class="eco-film-label">ECOBREW · ENACTUS EC</span></div>
-            <div class="eco-film-copy"><span class="eco-kicker">Скоро</span><h2>Покажем проект в деле.</h2><p>Команда готовит проморолик о EcoBrew. Здесь появится видео о пути от кофейного жмыха к новой идее.</p><a class="eco-text-link eco-dark-link" href="#/contacts">Связаться с командой <span aria-hidden="true">↗</span></a></div>
-          </div>
-        </section>
-
-        <section class="eco-bottom"><div class="container eco-bottom-inner"><div><span class="eco-kicker">EcoBrew · Enactus EC</span><h2>У каждой идеи есть шанс вырасти.</h2></div><a class="eco-button" href="#/projects">Вернуться к проектам <span aria-hidden="true">↗</span></a></div></section>
-      </main>`;
-  }
+  if (key === 'eco-brew') return ecoBrewPage();
   return `
     <main id="main" class="animate-in">
       <section class="page-hero"><div class="container"><span class="eyebrow">Проект Enactus EC</span><h1>${name}</h1><p class="lead">Студенческий проект инженерного колледжа.</p></div></section>
@@ -605,6 +655,7 @@ function render() {
   if (lastRenderedRoute !== null && route !== lastRenderedRoute) window.scrollTo(0, 0);
   lastRenderedRoute = route;
   const firstSegment = route.split('/')[0];
+  document.body.classList.toggle('theme-ecobrew', firstSegment === 'project' && route.split('/')[1] === 'eco-brew');
   let content = route === '' ? homePage()
     : firstSegment === 'team' ? teamPage()
         : firstSegment === 'fundraising' ? fundraisingPage()
@@ -613,7 +664,7 @@ function render() {
         : firstSegment === 'contacts' ? contactsPage()
       : departmentInfo[firstSegment] ? departmentPage(firstSegment)
         : placeholderPage(firstSegment);
-  if (firstSegment === 'project') content = content.replace('</main>', `${projectDetails(route.split('/')[1])}</main>`);
+  if (firstSegment === 'project' && route.split('/')[1] !== 'eco-brew') content = content.replace('</main>', `${projectDetails(route.split('/')[1])}</main>`);
   app.innerHTML = `${header(route.split('/')[0])}${breadcrumb(route)}${content}${footer()}`;
   const menu = document.querySelector('.menu-toggle');
   menu?.addEventListener('click', () => {
