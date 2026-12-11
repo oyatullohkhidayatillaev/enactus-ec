@@ -8,6 +8,22 @@ const navItems = [
 
 const app = document.querySelector('#app');
 
+const advisorProfiles = {
+  business: {
+    role: 'Бизнес-адвайзер',
+    name: 'Саткеев Максим Алексеевич',
+    summary: 'Поддержка развития проектов',
+    details: [
+      { label: 'Знакомство и образование', value: 'Около 15 лет назад Максим и Рамиль Агаев познакомились, когда вместе учились в Турецком лицее, и с тех пор поддерживали знакомство. После окончания лицея Максим уехал в США продолжать образование и изучал турецкий и английский языки. До знакомства с Enactus он также пробовал поступать в зарубежные университеты.' },
+      { label: 'Путь к Enactus', value: 'В 2020 году, во время пандемии, Максиму стало не хватать общения и активной деятельности. О предстоящем Enactus Day ему рассказала знакомая — так началось знакомство с организацией. Сначала он хотел чаще бывать на мероприятиях и знакомиться с людьми, а со временем Enactus стал для него местом, где он получил новый опыт, раскрыл способности и лучше понял себя.' },
+      { label: 'Работа в команде', value: 'В медианаправлении Enactus Максим монтировал видео, создавал подкасты и выполнял другие медиазадачи. У него также есть опыт работы в сфере продаж.' },
+      { label: 'Международный опыт Enactus', value: 'Максим рассказал о соревнованиях Enactus в Лондоне в 2018 году. Участница команды Эжешка представила проект по получению электроэнергии с использованием удобрений: команда показала чертежи, объяснила процесс реализации идеи и представила проект потенциальным партнёрам. Идея заинтересовала представителей мероприятия, которые выразили готовность профинансировать её реализацию.' },
+      { label: 'После Enactus', value: 'Позже Максим уехал за границу, а около двух лет назад вернулся. Полученный в Enactus опыт остался важной частью его личного и профессионального развития. Для него организация стала местом, где он социализировался, приобрёл полезные навыки и нашёл единомышленников.' },
+    ],
+  },
+  academic: { role: 'Академический адвайзер', name: 'ФИО будет добавлено', summary: 'Поддержка учебной стороны', details: [] },
+};
+
 const projectMeta = {
   easygo: { type: 'Мобильное приложение', status: 'Разработка', number: '01', idea: 'Команда развивает цифровой продукт и его функции.', task: 'Подробности задачи команда добавит после согласования.', audience: 'Подробности об аудитории уточняются.', participants: 'Состав проекта скоро появится на странице.' },
   'eco-brew': { type: 'Экологичный продукт', status: 'Идея продукта', number: '02', idea: 'Повторно использовать кофейный жмых.', task: 'Изучить, как превратить остатки кофе в удобрение.', audience: 'Люди, которые выращивают растения, и кофейни.', participants: 'Участники проекта скоро появятся на странице.' },
@@ -194,15 +210,14 @@ function teamPage() {
       <section class="page-hero"><div class="container"><span class="eyebrow">Люди Enactus EC</span><h1>Команда, которая превращает идеи в действия.</h1><p class="lead">Студенты инженерного колледжа и университета объединяются, чтобы учиться, сотрудничать и создавать полезные проекты.</p></div></section>
       <section class="page-content"><div class="container">
         <section class="leadership-chart" aria-label="Структура команды" data-reveal>
-          <div class="advisor-branches"><article><span>БИЗНЕС-АДВАЙЗЕР</span><b>Поддержка развития проектов</b></article><article><span>АКАДЕМИЧЕСКИЙ АДВАЙЗЕР</span><b>Поддержка учебной стороны</b></article></div>
+          <div class="advisor-branches"><article><span>БИЗНЕС-АДВАЙЗЕР</span><button class="advisor-name" type="button" data-advisor="business" aria-haspopup="dialog">${advisorProfiles.business.name}<span aria-hidden="true">↗</span></button></article><article><span>АКАДЕМИЧЕСКИЙ АДВАЙЗЕР</span><button class="advisor-name" type="button" data-advisor="academic" aria-haspopup="dialog">${advisorProfiles.academic.name}<span aria-hidden="true">↗</span></button></article></div>
           <div class="leadership-root"><span class="structure-level">КАПИТАН</span><strong>Улук</strong><small>Общее направление команды</small></div>
           <div class="leadership-branches"><article><span class="structure-level">ВИЦЕ-КАПИТАН</span><strong>Адина</strong><small>Координация команды</small></article><article><span class="structure-level">ВИЦЕ-КАПИТАН</span><strong>Умай</strong><small>Координация команды</small></article></div>
           <div class="structure-team"><span class="structure-level">НАПРАВЛЕНИЯ И ПРОЕКТЫ</span><div><a href="#/pr">PR</a><a href="#/hr">HR</a><a href="#/fundraising">Fundraising</a><a href="#/projects">Проекты</a></div><p>Участники — студенты инженерного колледжа и университета.</p></div>
+          <dialog class="advisor-dialog" data-advisor-dialog aria-labelledby="advisor-dialog-title"><button class="advisor-dialog-close" type="button" data-advisor-close aria-label="Закрыть">×</button><span class="eyebrow" data-advisor-role></span><h2 id="advisor-dialog-title" data-advisor-title></h2><div class="advisor-dialog-details" data-advisor-details></div></dialog>
         </section>
         <div class="section-heading"><div><span class="eyebrow">Руководство</span><h2>Студенческое лидерство</h2></div><p>Капитан и вице-капитаны помогают команде двигаться к общим целям.</p></div>
         <div class="team-strip">${leaders.map(([initial, name, role]) => `<article class="team-card"><div class="avatar" aria-hidden="true">${initial}</div><h3>${name}</h3><p>${role}</p></article>`).join('')}</div>
-        <div class="section-heading" style="margin-top:5rem"><div><span class="eyebrow">Советники</span><h2>Поддержка команды</h2></div><p>Имена советников добавим после подтверждения.</p></div>
-        <div class="info-grid"><article class="info-card"><span class="eyebrow">Advisor</span><h3>Business Advisor</h3><p>Помогает команде развивать практический и предпринимательский взгляд на проекты.</p></article><article class="info-card"><span class="eyebrow">Advisor</span><h3>Academic Advisor</h3><p>Поддерживает учебную и исследовательскую сторону работы команды.</p></article><article class="info-card"><span class="eyebrow">Участники</span><h3>Студенты колледжа и университета</h3><p>Участниками команды становятся действующие студенты инженерного колледжа и связанного с ним университета.</p></article></div>
       </div></section>
       <section class="section" style="padding-top:0"><div class="container cta-band"><div><span class="eyebrow">Хочешь присоединиться?</span><h2>Узнай, как связаться с командой.</h2></div><a class="button button-primary" href="#/contacts">Контакты <span aria-hidden="true">↗</span></a></div></section>
     </main>`;
@@ -721,6 +736,33 @@ function render() {
 window.addEventListener('hashchange', render);
 document.addEventListener('keydown', (event) => {
   if (event.key !== 'Escape') return;
+  const advisorDialog = document.querySelector('[data-advisor-dialog]');
+  document.querySelectorAll('[data-advisor]').forEach((button) => button.addEventListener('click', () => {
+    const profile = advisorProfiles[button.dataset.advisor];
+    if (!profile || !advisorDialog) return;
+    advisorDialog.querySelector('[data-advisor-role]').textContent = profile.role;
+    advisorDialog.querySelector('[data-advisor-title]').textContent = profile.name;
+    const details = advisorDialog.querySelector('[data-advisor-details]');
+    details.replaceChildren();
+    if (profile.details.length) {
+      profile.details.forEach(({ label, value }) => {
+        const section = document.createElement('section');
+        const heading = document.createElement('h3');
+        const text = document.createElement('p');
+        heading.textContent = label;
+        text.textContent = value;
+        section.append(heading, text);
+        details.append(section);
+      });
+    } else {
+      const note = document.createElement('p');
+      note.textContent = `${profile.summary}. Подробная информация появится после того, как команда добавит данные советника.`;
+      details.append(note);
+    }
+    advisorDialog.showModal();
+  }));
+  document.querySelector('[data-advisor-close]')?.addEventListener('click', () => advisorDialog?.close());
+  advisorDialog?.addEventListener('click', (event) => { if (event.target === advisorDialog) advisorDialog.close(); });
   const menu = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.main-nav');
   if (!nav?.classList.contains('is-open')) return;

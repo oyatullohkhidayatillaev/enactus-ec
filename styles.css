@@ -742,7 +742,20 @@ h3 { font-size: 1.35rem; }
 .advisor-branches { position: relative; max-width: 700px; margin: 0 auto; padding-bottom: 27px; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
 .advisor-branches::after { position: absolute; bottom: 0; left: 50%; height: 27px; border-left: 1px solid var(--line); content: ''; }
 .advisor-branches article { padding: 1rem; display: grid; gap: .5rem; border: 1px dashed #444a4a; border-radius: 12px; background: rgba(255,255,255,.015); text-align: left; }
-.advisor-branches article b { color: #c9ccca; font-size: .78rem; font-weight: 600; }
+.advisor-name { padding: 0; display: flex; align-items: center; justify-content: space-between; gap: .5rem; border: 0; background: transparent; color: #c9ccca; font: inherit; font-size: .9rem; font-weight: 700; text-align: left; cursor: pointer; transition: color .2s; }
+.advisor-name:hover,.advisor-name:focus-visible { color: var(--lime); }
+.advisor-name span { color: var(--lime); font-size: 1rem; transition: transform .2s; }
+.advisor-name:hover span { transform: translate(2px,-2px); }
+.advisor-dialog { position: fixed; width: min(92vw,560px); max-width: none; max-height: min(82vh,720px); padding: clamp(1.5rem,4vw,2.5rem); overflow: auto; border: 1px solid rgba(255,107,50,.4); border-radius: 20px; background: #171b1d; color: var(--ink); box-shadow: 0 28px 90px rgba(0,0,0,.55); }
+.advisor-dialog::backdrop { background: rgba(5,7,8,.78); backdrop-filter: blur(5px); }
+.advisor-dialog .eyebrow { display: block; padding-right: 2rem; }
+.advisor-dialog h2 { margin: .8rem 2.5rem 1.25rem 0; font: 700 clamp(1.5rem,4vw,2rem) Manrope,sans-serif; }
+.advisor-dialog-details { color: var(--muted); line-height: 1.7; }
+.advisor-dialog-details section + section { margin-top: 1.2rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+.advisor-dialog-details h3 { margin: 0 0 .35rem; color: var(--ink); font-size: .95rem; }
+.advisor-dialog-details p { margin: 0; }
+.advisor-dialog-close { position: absolute; top: 1rem; right: 1rem; width: 2.4rem; height: 2.4rem; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--ink); font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.advisor-dialog-close:hover { border-color: var(--lime); color: var(--lime); }
 .structure-team { margin: 1.2rem auto 0; padding: 1.2rem; border-top: 1px solid var(--line); }
 .structure-team > div { margin: 1rem 0 .6rem; display: flex; flex-wrap: wrap; justify-content: center; gap: .55rem; }
 .structure-team a { padding: .5rem .8rem; border: 1px solid var(--line); border-radius: 999px; background: #1a1e20; color: var(--ink); font-size: .78rem; font-weight: 700; text-decoration: none; transition: border-color .25s,color .25s,transform .25s; }
