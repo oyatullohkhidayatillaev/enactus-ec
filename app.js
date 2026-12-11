@@ -104,11 +104,6 @@ function homePage() {
               <a class="button button-secondary" href="#/team">Познакомиться с командой</a>
             </div>
           </div>
-          <div class="hero-art" aria-label="Логотип команды Enactus Engineering College">
-            <div class="orbit"><span class="orbit-dot"></span></div>
-            <div class="logo-card"><img src="assets/enactus-ec-logo.png" alt="Логотип Enactus Engineering College" /></div>
-            <div class="hero-note">Инициатива студентов.<br />Польза для сообщества.</div>
-          </div>
         </div>
       </section>
       <section class="impact-strip" aria-label="Enactus EC в цифрах">
