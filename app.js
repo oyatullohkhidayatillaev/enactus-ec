@@ -478,7 +478,45 @@ function ecoBrewPage() {
       <section class="eco-cta"><div class="container eco-cta-inner"><div><span class="eyebrow">EcoBrew · Enactus EC</span><h2>Каждому ресурсу — второй шанс.</h2></div><a class="button button-primary" href="#/contacts">Связаться с командой <span aria-hidden="true">↗</span></a></div></section>
     </main>`;
 }
+function easyGoPage() {
+  const sections = [
+    ['Транспортная перегрузка Бишкека', 2, '<p>По данным презентации, в городе более 700 000 автомобилей при пропускной способности около 350 000.</p><ul><li>До 60–65% машин перевозят только 1–2 человек.</li><li>Общественный транспорт перегружен, такси дорожает.</li></ul><p>Результат — постоянные пробки, потеря времени и рост расходов.</p>'],
+    ['Почему это важно', 3, '<p>Люди ежедневно теряют часы в пробках и больше тратят на топливо и транспорт. Это влияет на качество жизни, комфорт и здоровье. По оценке из презентации, до 30% загрязнения воздуха связано с транспортом.</p>'],
+    ['Совместные поездки', 4, '<p>EasyGo! соединяет водителей и пассажиров с совпадающими маршрутами. Водитель едет по своему маршруту, а приложение рассчитывает стоимость поездки. Для безопасности предусмотрены проверка пользователей и рейтинги.</p>'],
+    ['Как это работает', 5, '<ol><li>Водитель указывает маршрут.</li><li>Система находит совпадения.</li><li>Пассажир бронирует место.</li><li>Поездка проходит через приложение.</li><li>Пользователи оставляют отзывы.</li></ol>'],
+    ['Бизнес-модель', 6, '<p><strong>15–20 сом/км</strong> — стоимость поездки. <strong>3–5%</strong> — комиссия сервиса.</p><p>В презентации предусмотрены внутренняя валюта (токены) и быстрые безопасные транзакции. Пассажир платит меньше, водитель получает дополнительный доход.</p>'],
+    ['Обратная связь', null, '<ul><li>«Буду пользоваться, если дешевле такси».</li><li>«Важно, чтобы была проверка и безопасность».</li><li>«Готов делить поездку без лишних остановок».</li></ul><p>По итогам обратной связи команда добавила в концепцию верификацию через «Тундук», рейтинги и безопасную оплату.</p>'],
+    ['Влияние на город', 8, '<p>Проект нацелен на сокращение числа машин, пробок, выбросов CO₂ и транспортных расходов, а также на повышение мобильности. В презентации проект связан с ЦУР ООН №11 (устойчивые города) и №13 (борьба с изменением климата).</p>'],
+    ['Польза для пассажиров и водителей', 9, '<h3>Пассажирам</h3><p>По оценке команды, на 35–40% дешевле такси. В презентации указаны тарифы 15–20 сом/км у EasyGo! и 42 сом/км у такси. Среди ожидаемых преимуществ — скорость в часы пик и больший комфорт по сравнению с общественным транспортом.</p><h3>Водителям</h3><p>Компенсация затрат на топливо и дополнительный доход без отклонения от маршрута.</p>'],
+    ['План развития', 10, '<ol><li><strong>1–2 месяца</strong> — завершение MVP.</li><li><strong>3 месяца</strong> — пилотный запуск.</li><li><strong>6 месяцев</strong> — масштабирование.</li></ol><p>Далее — партнёрства, бонусные программы и выход в другие города. Сроки приведены по презентации.</p>'],
+    ['Команда', 11, '<ul><li>Айдин — управление проектом.</li><li>Оятилло — full-stack разработка.</li><li>Улукбек — маркетинг.</li><li>Камиль — дизайн.</li></ul><p>У команды есть исследование, прототип и сформированное понимание продукта.</p>'],
+  ];
+
+  return `
+    <main id="main" class="easygo-page">
+      <section class="easygo-hero">
+        <div class="container easygo-layout">
+          <div>
+            <span>Enactus Engineering College</span>
+            <h1>Easy<span>Go!</span></h1>
+            <p>Сервис совместных поездок для снижения пробок и выбросов в Бишкеке.</p>
+            <a href="#/projects">Все проекты ↗</a>
+          </div>
+          <img src="assets/easygo/slide-1.webp" alt="Неоновая метка на маршруте EasyGo">
+        </div>
+      </section>
+      ${sections.map(([title, slide, copy]) => `
+        <section class="easygo-section">
+          <div class="container easygo-layout ${slide ? '' : 'easygo-text-only'}">
+            <div><h2>${title}</h2>${copy}</div>
+            ${slide ? `<img src="assets/easygo/slide-${slide}.webp" alt="${slide === 4 || slide === 5 ? 'Экраны прототипа EasyGo' : ''}" loading="lazy">` : ''}
+          </div>
+        </section>`).join('')}
+    </main>`;
+}
+
 function projectPage(key) {
+  if (key === 'easygo') return easyGoPage();
   const name = projectNames[key];
   if (!name) return placeholderPage('projects');
   if (key === 'saqta') {
@@ -674,7 +712,7 @@ function render() {
         : firstSegment === 'contacts' ? contactsPage()
       : departmentInfo[firstSegment] ? departmentPage(firstSegment)
         : placeholderPage(firstSegment);
-  if (firstSegment === 'project' && route.split('/')[1] !== 'eco-brew') content = content.replace('</main>', `${projectDetails(route.split('/')[1])}</main>`);
+  if (firstSegment === 'project' && !['eco-brew', 'easygo'].includes(route.split('/')[1])) content = content.replace('</main>', `${projectDetails(route.split('/')[1])}</main>`);
   app.innerHTML = `${header(route.split('/')[0])}${breadcrumb(route)}${content}${footer()}`;
   const menu = document.querySelector('.menu-toggle');
   menu?.addEventListener('click', () => {
@@ -698,6 +736,33 @@ function render() {
     document.querySelector('#saqta-how-it-works')?.scrollIntoView({ behavior: 'smooth' });
   }));
   document.querySelectorAll('[data-scroll-top]').forEach((button) => button.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' })));
+  const advisorDialog = document.querySelector('[data-advisor-dialog]');
+  document.querySelectorAll('[data-advisor]').forEach((button) => button.addEventListener('click', () => {
+    const profile = advisorProfiles[button.dataset.advisor];
+    if (!profile || !advisorDialog) return;
+    advisorDialog.querySelector('[data-advisor-role]').textContent = profile.role;
+    advisorDialog.querySelector('[data-advisor-title]').textContent = profile.name;
+    const details = advisorDialog.querySelector('[data-advisor-details]');
+    details.replaceChildren();
+    if (profile.details.length) {
+      profile.details.forEach(({ label, value }) => {
+        const section = document.createElement('section');
+        const heading = document.createElement('h3');
+        const text = document.createElement('p');
+        heading.textContent = label;
+        text.textContent = value;
+        section.append(heading, text);
+        details.append(section);
+      });
+    } else {
+      const note = document.createElement('p');
+      note.textContent = `${profile.summary}. Подробная информация появится после того, как команда добавит данные советника.`;
+      details.append(note);
+    }
+    advisorDialog.showModal();
+  }));
+  document.querySelector('[data-advisor-close]')?.addEventListener('click', () => advisorDialog?.close());
+  advisorDialog?.addEventListener('click', (event) => { if (event.target === advisorDialog) advisorDialog.close(); });
   document.querySelectorAll('[data-saqta-screen]').forEach((button) => button.addEventListener('click', () => {
     saqtaScreen = button.dataset.saqtaScreen;
     render();
@@ -736,33 +801,6 @@ function render() {
 window.addEventListener('hashchange', render);
 document.addEventListener('keydown', (event) => {
   if (event.key !== 'Escape') return;
-  const advisorDialog = document.querySelector('[data-advisor-dialog]');
-  document.querySelectorAll('[data-advisor]').forEach((button) => button.addEventListener('click', () => {
-    const profile = advisorProfiles[button.dataset.advisor];
-    if (!profile || !advisorDialog) return;
-    advisorDialog.querySelector('[data-advisor-role]').textContent = profile.role;
-    advisorDialog.querySelector('[data-advisor-title]').textContent = profile.name;
-    const details = advisorDialog.querySelector('[data-advisor-details]');
-    details.replaceChildren();
-    if (profile.details.length) {
-      profile.details.forEach(({ label, value }) => {
-        const section = document.createElement('section');
-        const heading = document.createElement('h3');
-        const text = document.createElement('p');
-        heading.textContent = label;
-        text.textContent = value;
-        section.append(heading, text);
-        details.append(section);
-      });
-    } else {
-      const note = document.createElement('p');
-      note.textContent = `${profile.summary}. Подробная информация появится после того, как команда добавит данные советника.`;
-      details.append(note);
-    }
-    advisorDialog.showModal();
-  }));
-  document.querySelector('[data-advisor-close]')?.addEventListener('click', () => advisorDialog?.close());
-  advisorDialog?.addEventListener('click', (event) => { if (event.target === advisorDialog) advisorDialog.close(); });
   const menu = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.main-nav');
   if (!nav?.classList.contains('is-open')) return;
