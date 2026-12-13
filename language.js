@@ -124,7 +124,7 @@
   const getLanguage = () => supported.includes(readLanguage()) ? readLanguage() : 'ru';
   const dictionary = (lang) => {
     const words = Object.fromEntries(Object.entries(copy).map(([ru, values]) => [ru.trim(), lang === 'ru' ? ru.trim() : values[lang === 'en' ? 0 : 1].trim()]));
-    if (lang === 'ru') Object.assign(words, { 'ENGINEERING COLLEGE': 'ИНЖЕНЕРНЫЙ КОЛЛЕДЖ', 'Enactus Engineering College · Кыргызстан': 'Enactus · инженерный колледж Кыргызстана', Fundraising: 'Сбор средств', fundraising: 'сбор средств', 'Human Resources': 'Работа с командой' });
+    if (lang === 'ru') Object.assign(words, { 'ENGINEERING COLLEGE': 'ИНЖЕНЕРНЫЙ КОЛЛЕДЖ', 'Enactus Engineering College · Кыргызстан': 'Enactus · инженерный колледж Кыргызстана', Fundraising: 'Фандрайзинг', fundraising: 'фандрайзинг', 'Human Resources': 'Работа с командой' });
     if (lang === 'ky') Object.assign(words, { Fundraising: 'Каражат тартуу', fundraising: 'каражат тартуу', 'Human Resources': 'Адам ресурстары' });
     return words;
   };
