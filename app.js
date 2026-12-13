@@ -347,6 +347,7 @@ const projectNames = {
 
 let saqtaScreen = 'nearby';
 let saqtaCategory = 'Все';
+let saqtaQuery = '';
 let saqtaOrderHistory = false;
 const saqtaFavorites = new Set();
 
@@ -835,9 +836,15 @@ function render() {
     if (note) note.textContent = 'Это демонстрация: заказ не оформляется и оплата не списывается.';
   }));
   document.querySelectorAll('.saqta-app-search input').forEach((input) => input.addEventListener('input', () => {
+    saqtaQuery = input.value;
     const query = input.value.toLocaleLowerCase('ru');
     document.querySelectorAll('.saqta-app-offer').forEach((card) => { card.hidden = !card.textContent.toLocaleLowerCase('ru').includes(query); });
   }));
+  const saqtaSearch = app.querySelector('.saqta-app-search input');
+  if (saqtaSearch && saqtaQuery) {
+    saqtaSearch.value = saqtaQuery;
+    saqtaSearch.dispatchEvent(new Event('input'));
+  }
   bindStoryMotion(route);
   animatePage();
 
