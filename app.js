@@ -398,7 +398,7 @@ function ecoBrewPage() {
           </div>
           <div class="eco-product-stage">
             <div class="eco-product-orbit" aria-hidden="true"></div>
-            <img src="assets/ecobrew-product.png" alt="Упаковка натурального удобрения EcoBrew" />
+            <img src="assets/ecobrew-product.webp" alt="Упаковка натурального удобрения EcoBrew" />
             <div class="eco-product-note"><span>Из отходов</span><strong>в пользу для почвы</strong></div>
           </div>
         </div>
@@ -422,7 +422,7 @@ function ecoBrewPage() {
             <div class="eco-callout"><strong>30%</strong><span>глобального потепления связано со свалочным метаном — оценка, приведённая в презентации.</span></div>
           </div>
           <figure class="eco-photo eco-waste-photo">
-            <img src="assets/ecobrew-waste.png" alt="Свалка как пример последствий неправильного обращения с отходами" loading="lazy" />
+            <img src="assets/ecobrew-waste.webp" alt="Свалка как пример последствий неправильного обращения с отходами" loading="lazy" />
             <figcaption>Проблема отходов требует решений на уровне производства и потребления.</figcaption>
           </figure>
         </div>
@@ -445,7 +445,7 @@ function ecoBrewPage() {
           <div class="eco-section-heading"><div><span class="eyebrow">Решение</span><h2>Три шага от остатка до удобрения.</h2></div><p>EcoBrew соединяет точки сбора сырья, переработку и готовый продукт для растений.</p></div>
           <div class="eco-process-grid">
             <article class="eco-process-card"><span>01</span><div class="eco-step-icon" aria-hidden="true">↘</div><h3>Собираем</h3><p>Кофейный жмых и яичная скорлупа поступают от заведений и кондитерских.</p></article>
-            <article class="eco-process-card eco-process-photo"><img src="assets/ecobrew-processing.png" alt="Подготовка и взвешивание сырья для EcoBrew" loading="lazy" /><div><span>02</span><h3>Перерабатываем</h3><p>Подготавливаем органическое сырьё для нового применения.</p></div></article>
+            <article class="eco-process-card eco-process-photo"><img src="assets/ecobrew-processing.webp" alt="Подготовка и взвешивание сырья для EcoBrew" loading="lazy" /><div><span>02</span><h3>Перерабатываем</h3><p>Подготавливаем органическое сырьё для нового применения.</p></div></article>
             <article class="eco-process-card eco-finish-card"><span>03</span><div class="eco-finish-mark" aria-hidden="true">✳</div><h3>Возвращаем в почву</h3><p>Фасуем натуральное удобрение EcoBrew и предлагаем его садоводам.</p></article>
           </div>
         </div>
@@ -453,7 +453,7 @@ function ecoBrewPage() {
 
       <section class="eco-section eco-benefits">
         <div class="container eco-benefit-layout">
-          <figure class="eco-photo eco-test-photo"><img src="assets/ecobrew-test.png" alt="Растение из демонстрационного теста EcoBrew" loading="lazy" /><figcaption>Тестирование на растениях показано в презентации проекта.</figcaption></figure>
+          <figure class="eco-photo eco-test-photo"><img src="assets/ecobrew-test.webp" alt="Растение из демонстрационного теста EcoBrew" loading="lazy" /><figcaption>Тестирование на растениях показано в презентации проекта.</figcaption></figure>
           <div class="eco-copy-block"><span class="eyebrow">Проверяем на практике</span><h2>Удобрение для повседневного ухода.</h2><p>В презентации показано сравнение растений до и после применения EcoBrew.</p><ul class="eco-benefit-list"><li><span>✓</span> Простое применение</li><li><span>✓</span> До шести месяцев действия</li><li><span>✓</span> В презентации отмечены безопасность для пчёл и барьер от вредителей</li></ul><p class="eco-source-note">Результат зависит от условий применения; методика и контрольная группа в презентации не описаны.</p></div>
         </div>
       </section>
@@ -581,7 +581,7 @@ function projectPage(key) {
               <span class="keepo-orbit keepo-orbit-one"></span><span class="keepo-orbit keepo-orbit-two"></span><span class="keepo-signal keepo-signal-a"></span><span class="keepo-signal keepo-signal-b"></span>
               <div class="keepo-device"><span class="keepo-device-label">KEEPO · SOS</span><div class="keepo-device-button"><span>SOS</span></div><span class="keepo-device-caption">Нажать и отправить сигнал</span><span class="keepo-device-dot"></span></div>
               <div class="keepo-location-card"><span class="keepo-location-pin">⌖</span><span><b>Сигнал помощи</b><small>Доверенным контактам</small></span><span class="keepo-card-arrow">↗</span></div>
-              <span class="keepo-art-index">ENACTUS EC <b>·</b> 02 / 04</span>
+              <span class="keepo-art-index">ENACTUS EC <b>·</b> 03 / 04</span>
             </div>
           </div>
         </section>
