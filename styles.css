@@ -1178,3 +1178,12 @@ body.theme-ecobrew .breadcrumbs a { color: #c7ccc0; }
 ::view-transition-new(root) { animation: language-arrive .38s cubic-bezier(.2,.7,.2,1) both; }
 @keyframes language-leave { to { opacity: .25; transform: translateY(5px); filter: blur(2px); } }
 @media (prefers-reduced-motion: reduce) { #app.language-fade-in, #app.language-fade-out, ::view-transition-old(root), ::view-transition-new(root) { animation: none; transition: none; } }
+
+.awards-hero { background: radial-gradient(ellipse at 80% 20%, rgba(249,174,65,.17), transparent 55%), #111315; }
+.awards-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+.award-card,.awards-teaser { padding: clamp(1.4rem,4vw,3rem); border: 1px solid #775335; border-radius: 20px; background: linear-gradient(135deg,#302119,#18191a 72%); }
+.award-tag { display: inline-block; padding: .35rem .75rem; border: 1px solid #835535; border-radius: 999px; color: #ffd293; font-size: .8rem; }
+.award-card h2,.awards-teaser h2 { margin: .8rem 0 .55rem; }
+.award-card p,.awards-teaser p { margin: 0; color: var(--muted); }
+.awards-teaser { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; }
+@media (max-width: 680px) { .awards-grid { grid-template-columns: 1fr; } }

@@ -4,6 +4,7 @@ const navItems = [
   ['HR', 'hr'],
   ['Fundraising', 'fundraising'],
   ['Проекты', 'projects'],
+  ['Достижения', 'achievements'],
 ];
 
 const app = document.querySelector('#app');
@@ -40,7 +41,7 @@ function currentRoute() {
 function breadcrumb(route) {
   if (!route) return '';
   const parts = route.split('/');
-  const pageLabels = { team: 'Команда', pr: 'PR', hr: 'HR', fundraising: 'Fundraising', projects: 'Проекты', contacts: 'Контакты' };
+  const pageLabels = { team: 'Команда', pr: 'PR', hr: 'HR', fundraising: 'Fundraising', projects: 'Проекты', achievements: 'Достижения', contacts: 'Контакты' };
   const items = [{ label: 'Главная', href: '#/' }];
   if (parts[0] === 'project') {
     items.push({ label: 'Проекты', href: '#/projects' });
@@ -99,13 +100,40 @@ function footer() {
           <span class="brand-copy">ENACTUS EC<small>ENGINEERING COLLEGE</small></span>
         </a>
         <p class="footer-statement">Студенты создают решения для жизни.</p>
-        <div class="footer-column"><h2>Разделы</h2><a href="#/team">Команда</a><a href="#/projects">Проекты</a><a href="#/contacts">Контакты</a></div>
+        <div class="footer-column"><h2>Разделы</h2><a href="#/team">Команда</a><a href="#/projects">Проекты</a><a href="#/achievements">Достижения</a><a href="#/contacts">Контакты</a></div>
         <div class="footer-column"><h2>Направления</h2><a href="#/pr">PR</a><a href="#/hr">HR</a><a href="#/fundraising">Fundraising</a></div>
         <div class="footer-column"><h2>Проекты</h2><a href="#/project/easygo">easygo</a><a href="#/project/eco-brew">eco-brew</a><a href="#/project/keepo">Keepo</a><a href="#/project/saqta">Saqta</a></div>
         <div class="footer-column footer-contact"><h2>Связаться</h2><a href="tel:0226083646">022 608 3646</a><a href="https://www.instagram.com/enactus_ec/" target="_blank" rel="noreferrer">@enactus_ec ↗</a><button type="button" class="back-to-top" data-scroll-top>Наверх <span aria-hidden="true">↑</span></button></div>
         <div class="footer-meta"><span>© Enactus EC · Кыргызстан</span><span>Студенческая команда Engineering College</span></div>
       </div>
     </footer>`;
+}
+
+function achievementsPage() {
+  return `
+    <main id="main" class="animate-in">
+      <section class="page-hero awards-hero">
+        <div class="container">
+          <span class="eyebrow">EXPO 2026 «Жаштар Стартаптары»</span>
+          <h1>Первый год.<br>Две номинации.</h1>
+          <p class="lead">Уже в первый год Enactus EC команда получила награду «Прорыв года», а её академический эдвайзер был отмечен в отдельной номинации.</p>
+        </div>
+      </section>
+      <section class="page-content" aria-label="Достижения Enactus EC">
+        <div class="container awards-grid">
+          <article class="award-card">
+            <span class="award-tag">Награда команды</span>
+            <h2>«Прорыв года»</h2>
+            <p>За активность, инновационный подход и стремление создавать проекты с реальным потенциалом.</p>
+          </article>
+          <article class="award-card">
+            <span class="award-tag">Номинация советника</span>
+            <h2>«Лучший академический эдвайзер года»</h2>
+            <p>На EXPO 2026 академический эдвайзер Enactus EC был отмечен в этой номинации.</p>
+          </article>
+        </div>
+      </section>
+    </main>`;
 }
 
 function homePage() {
@@ -139,6 +167,16 @@ function homePage() {
           <article><strong data-count="3">0</strong><span>направления</span></article>
           <article><strong data-count="3">0</strong><span>лидера</span></article>
           <article><strong data-count="2">0</strong><span>советника</span></article>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container awards-teaser">
+          <div>
+            <span class="eyebrow">EXPO 2026 «Жаштар Стартаптары»</span>
+            <h2>Две номинации уже в первый год</h2>
+            <p>«Прорыв года» и «Лучший академический эдвайзер года»</p>
+          </div>
+          <a class="button button-primary" href="#/achievements">Наши достижения <span aria-hidden="true">↗</span></a>
         </div>
       </section>
       <div class="ticker" aria-label="Кратко о команде">
@@ -762,6 +800,7 @@ function render() {
     : firstSegment === 'team' ? teamPage()
         : firstSegment === 'fundraising' ? fundraisingPage()
         : firstSegment === 'projects' ? projectsPage()
+        : firstSegment === 'achievements' ? achievementsPage()
         : firstSegment === 'project' ? projectPage(route.split('/')[1])
         : firstSegment === 'contacts' ? contactsPage()
       : departmentInfo[firstSegment] ? departmentPage(firstSegment)
@@ -862,6 +901,7 @@ function render() {
   const title = route === 'team' ? 'Команда'
     : departmentInfo[firstSegment]?.title || (firstSegment === 'fundraising' ? 'Fundraising' : '')
       || (firstSegment === 'projects' ? 'Проекты' : '')
+      || (firstSegment === 'achievements' ? 'Достижения' : '')
       || (firstSegment === 'contacts' ? 'Контакты' : '')
       || (firstSegment === 'project' ? projectNames[route.split('/')[1]] || 'Проект' : 'Главная');
   document.title = `${title} — Enactus EC`;
