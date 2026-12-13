@@ -663,6 +663,49 @@ function runCounter(counter, observer) {
   requestAnimationFrame(tick);
 }
 
+function bindStoryMotion(route) {
+  const hero = app.querySelector('#main > section:first-of-type');
+  if (!hero) return;
+
+  const scenes = {
+    '': [['01', 'Идея'], ['02', 'Прототип'], ['03', 'Проверка']],
+    pr: [['▶', 'Видео'], ['✎', 'Публикация'], ['↗', 'Охват']],
+    hr: [['01', 'Знакомство'], ['✓', 'Команда'], ['↔', 'Обратная связь']],
+    fundraising: [['＋', 'Партнёр'], ['↗', 'Поддержка'], ['✓', 'Следующий шаг']],
+    team: [['01', 'Советники'], ['02', 'Капитан'], ['03', 'Направления']],
+    projects: [['↗', 'EasyGo!'], ['✳', 'EcoBrew'], ['⌖', 'KEEPO'], ['◇', 'Saqta']],
+  };
+  const scene = scenes[route];
+  if (scene) {
+    const art = document.createElement('div');
+    art.className = `story-motion story-motion--${route || 'home'}`;
+    art.setAttribute('aria-hidden', 'true');
+    scene.forEach(([symbol, label]) => {
+      const card = document.createElement('span');
+      const mark = document.createElement('b');
+      mark.textContent = symbol;
+      card.append(mark, label);
+      art.append(card);
+    });
+    hero.classList.add('has-story-motion');
+    hero.append(art);
+  }
+
+  const motion = window.matchMedia('(prefers-reduced-motion: no-preference) and (any-hover: hover)');
+  hero.addEventListener('pointermove', (event) => {
+    if (!motion.matches || event.pointerType !== 'mouse') return;
+    const { left, top, width, height } = hero.getBoundingClientRect();
+    hero.style.setProperty('--story-x', `${((event.clientX - left) / width - .5) * 40}px`);
+    hero.style.setProperty('--story-y', `${((event.clientY - top) / height - .5) * 30}px`);
+  }, { passive: true });
+  const reset = () => {
+    hero.style.removeProperty('--story-x');
+    hero.style.removeProperty('--story-y');
+  };
+  hero.addEventListener('pointerleave', reset);
+  hero.addEventListener('pointercancel', reset);
+}
+
 function animatePage() {
   revealObserver?.disconnect();
   countObserver?.disconnect();
@@ -788,6 +831,7 @@ function render() {
     const query = input.value.toLocaleLowerCase('ru');
     document.querySelectorAll('.saqta-app-offer').forEach((card) => { card.hidden = !card.textContent.toLocaleLowerCase('ru').includes(query); });
   }));
+  bindStoryMotion(route);
   animatePage();
 
   const title = route === 'team' ? 'Команда'

@@ -1111,3 +1111,55 @@ body.theme-ecobrew .breadcrumbs a { color: #c7ccc0; }
   .easygo-layout { grid-template-columns: 1fr; }
   .easygo-layout img { max-width: 450px; }
 }
+
+/* Motion follows the subject of each first screen. */
+.has-story-motion { position: relative; isolation: isolate; overflow: clip; }
+.has-story-motion > .container { position: relative; z-index: 1; }
+.story-motion {
+  position: absolute;
+  top: 50%;
+  right: max(4vw,calc((100vw - 1220px) / 2));
+  width: clamp(220px,28vw,340px);
+  display: grid;
+  gap: .6rem;
+  pointer-events: none;
+  translate: 0 -50%;
+}
+.story-motion > span {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  width: max-content;
+  padding: .65rem .9rem;
+  color: #ffbd99;
+  background: #2b1b16;
+  border: 1px solid #764331;
+  border-radius: 8px;
+  font-weight: 700;
+  translate: var(--story-x,0px) var(--story-y,0px);
+}
+.story-motion b { display: grid; place-items: center; width: 2rem; height: 2rem; background: #47271d; border-radius: .35rem; }
+.story-motion > span:nth-child(even) { justify-self: end; translate: calc(var(--story-x,0px) * -.65) calc(var(--story-y,0px) * -.65); }
+.story-motion--pr > span { border-radius: 4px; rotate: -5deg; }
+.story-motion--hr > span { border-radius: 999px; color: #c4e5d9; border-color: #427263; background: #142923; }
+.story-motion--hr b { background: #254a40; border-radius: 50%; }
+.story-motion--fundraising > span { color: #ffe0a0; background: #372b15; border-color: #765c30; }
+.story-motion--projects { grid-template-columns: repeat(2,1fr); }
+.story-motion--projects > span:nth-child(even) { justify-self: start; }
+.eco-product-stage img,.easygo-hero img,.keepo-device,.saqta-app-art-emoji,.saqta-map-point,.story-motion > span {
+  transition: translate .36s ease-out;
+  translate: var(--story-x,0px) var(--story-y,0px);
+}
+.eco-product-note,.keepo-location-card,.saqta-app-discount {
+  transition: translate .42s ease-out;
+  translate: calc(var(--story-x,0px) * -.5) calc(var(--story-y,0px) * -.5);
+}
+@media (min-width: 950px) {
+  .has-story-motion > .container { padding-right: clamp(230px,30vw,375px); }
+}
+@media (max-width: 949px) {
+  .story-motion { position: relative; top: auto; right: auto; width: min(92%,650px); margin: 1.6rem auto 0; display: flex; flex-wrap: wrap; translate: none; }
+}
+@media (prefers-reduced-motion: reduce), (any-hover: none) {
+  #main section { --story-x: 0px !important; --story-y: 0px !important; }
+}
