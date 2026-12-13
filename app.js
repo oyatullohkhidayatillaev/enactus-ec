@@ -126,6 +126,7 @@ function homePage() {
               <a class="orbit-node" style="--a:30deg" href="#/hr"><span>HR</span></a>
               <a class="orbit-node" style="--a:150deg" href="#/fundraising"><span>Fundraising</span></a>
             </div>
+            <a class="orbit-core" href="#/projects" aria-label="Все проекты"><b>4</b><span>проекта</span></a>
           </div>
         </div>
       </section>
