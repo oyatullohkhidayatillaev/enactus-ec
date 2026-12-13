@@ -1,5 +1,18 @@
 (() => {
   const copy = {
+    'Достижения': ['Achievements', 'Жетишкендиктер'],
+    'Наши достижения': ['Our achievements', 'Биздин жетишкендиктер'],
+    'Первый год.': ['First year.', 'Биринчи жыл.'],
+    'Две номинации.': ['Two nominations.', 'Эки номинация.'],
+    'Две номинации уже в первый год': ['Two nominations in our first year', 'Биринчи жылы эле эки номинация'],
+    'Уже в первый год Enactus EC команда получила награду «Прорыв года», а её академический эдвайзер был отмечен в отдельной номинации.': ['In its first year, Enactus EC received the “Breakthrough of the Year” award, and its academic advisor was recognized in a separate category.', 'Enactus EC командасы биринчи жылы эле «Жылдын жетишкендиги» сыйлыгын алды, ал эми анын академиялык кеңешчиси өзүнчө номинацияда белгиленди.'],
+    'Награда команды': ['Team award', 'Команданын сыйлыгы'],
+    'Номинация советника': ['Advisor nomination', 'Кеңешчинин номинациясы'],
+    '«Прорыв года»': ['“Breakthrough of the Year”', '«Жылдын жетишкендиги»'],
+    '«Лучший академический эдвайзер года»': ['“Best Academic Advisor of the Year”', '«Жылдын мыкты академиялык кеңешчиси»'],
+    '«Прорыв года» и «Лучший академический эдвайзер года»': ['“Breakthrough of the Year” and “Best Academic Advisor of the Year”', '«Жылдын жетишкендиги» жана «Жылдын мыкты академиялык кеңешчиси»'],
+    'За активность, инновационный подход и стремление создавать проекты с реальным потенциалом.': ['For initiative, an innovative approach, and a commitment to building projects with real potential.', 'Жигердүүлүгү, жаңычыл мамилеси жана келечеги бар долбоорлорду түзүүгө умтулуусу үчүн.'],
+    'На EXPO 2026 академический эдвайзер Enactus EC был отмечен в этой номинации.': ['The Enactus EC academic advisor was recognized in this category at EXPO 2026.', 'Enactus EC командасынын академиялык кеңешчиси EXPO 2026да ушул номинацияда белгиленди.'],
     'Команда': ['Team', 'Команда'], 'Проекты': ['Projects', 'Долбоорлор'], 'Связаться': ['Contact', 'Байланыш'],
     'Связаться с командой': ['Contact the team', 'Команда менен байланышуу'], 'Контакты': ['Contacts', 'Байланыш'],
     'Главная': ['Home', 'Башкы бет'], 'Наши проекты': ['Our projects', 'Долбоорлорубуз'], 'Познакомиться с командой': ['Meet the team', 'Команда менен таанышуу'],
@@ -142,8 +155,8 @@
     if (skipLink) skipLink.textContent = ({ ru: 'Перейти к содержимому', ky: 'Негизги мазмунга өтүү', en: 'Skip to content' })[lang];
     const title = document.title.replace(/ — Enactus EC$/, '');
     const titleTranslations = { 'Главная': ['Home', 'Башкы бет'], 'Команда': ['Team', 'Команда'], 'Проекты': ['Projects', 'Долбоорлор'], 'Контакты': ['Contacts', 'Байланыш'], 'Fundraising': ['Fundraising', 'Фандрайзинг'], 'PR': ['PR', 'PR'], 'HR': ['HR', 'HR'] };
-    if (titleTranslations[title] && lang !== 'ru') document.title = `${titleTranslations[title][lang === 'en' ? 0 : 1]} — Enactus EC`;
-    else if (titleTranslations[title]) document.title = `${title} — Enactus EC`;
+    const translatedTitle = lang === 'ru' ? title : titleTranslations[title]?.[lang === 'en' ? 0 : 1] ?? words[title] ?? title;
+    document.title = `${translatedTitle} — Enactus EC`;
     document.querySelectorAll('[data-language-select]').forEach((button) => {
       button.setAttribute('aria-pressed', String(button.dataset.languageSelect === lang));
     });
