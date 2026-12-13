@@ -82,6 +82,9 @@ function header(route) {
         <nav class="main-nav" id="main-nav" aria-label="Главная навигация">
           ${visibleNavItems.map(([label, path]) => `<a class="nav-link" href="#/${path}" ${activeRoute === path ? 'aria-current="page"' : ''}>${label}</a>`).join('')}
           <a class="nav-link nav-join" href="#/contacts">Связаться</a>
+          <div class="language-toggle" role="group" aria-label="Выбор языка">
+            <button type="button" data-language-select="ru">RU</button><button type="button" data-language-select="ky">KG</button><button type="button" data-language-select="en">EN</button>
+          </div>
         </nav>
       </div>
     </header>`;
