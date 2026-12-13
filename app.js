@@ -129,7 +129,7 @@ function homePage() {
               <a class="orbit-node" style="--a:30deg" href="#/hr"><span>HR</span></a>
               <a class="orbit-node" style="--a:150deg" href="#/fundraising"><span>Fundraising</span></a>
             </div>
-            <a class="orbit-core" href="#/projects" aria-label="Все проекты"><b>4</b><span>проекта</span></a>
+            <a class="orbit-core" href="#/projects" data-projects-link aria-label="Все проекты"><b>4</b><span>проекта</span></a>
           </div>
         </div>
       </section>
@@ -768,6 +768,14 @@ function render() {
         : placeholderPage(firstSegment);
   if (firstSegment === 'project' && !['eco-brew', 'easygo'].includes(route.split('/')[1])) content = content.replace('</main>', `${projectDetails(route.split('/')[1])}</main>`);
   app.innerHTML = `${header(route.split('/')[0])}${breadcrumb(route)}${content}${footer()}`;
+  app.querySelectorAll('[data-projects-link]').forEach((link) => link.addEventListener('click', (event) => {
+    event.preventDefault();
+    if (currentRoute() === 'projects') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    window.location.hash = '#/projects';
+  }));
   const menu = document.querySelector('.menu-toggle');
   menu?.addEventListener('click', () => {
     const nav = document.querySelector('.main-nav');
