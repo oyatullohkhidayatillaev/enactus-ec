@@ -120,6 +120,13 @@ function homePage() {
               <a class="button button-secondary" href="#/team">Познакомиться с командой</a>
             </div>
           </div>
+          <div class="hero-art" role="group" aria-label="Схема команды Enactus EC">
+            <div class="orbit"><span class="orbit-dot"></span>
+              <a class="orbit-node" style="--a:-90deg" href="#/pr"><span>PR</span></a>
+              <a class="orbit-node" style="--a:30deg" href="#/hr"><span>HR</span></a>
+              <a class="orbit-node" style="--a:150deg" href="#/fundraising"><span>Fundraising</span></a>
+            </div>
+          </div>
         </div>
       </section>
       <section class="impact-strip" aria-label="Enactus EC в цифрах">
@@ -668,7 +675,6 @@ function bindStoryMotion(route) {
   if (!hero) return;
 
   const scenes = {
-    '': [['01', 'Идея'], ['02', 'Прототип'], ['03', 'Проверка']],
     pr: [['▶', 'Видео'], ['✎', 'Публикация'], ['↗', 'Охват']],
     hr: [['01', 'Знакомство'], ['✓', 'Команда'], ['↔', 'Обратная связь']],
     fundraising: [['＋', 'Партнёр'], ['↗', 'Поддержка'], ['✓', 'Следующий шаг']],
