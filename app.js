@@ -258,6 +258,9 @@ function teamPage() {
     <main id="main" class="animate-in">
       <section class="page-hero"><div class="container"><span class="eyebrow">Люди Enactus EC</span><h1>Команда, которая превращает идеи в действия.</h1><p class="lead">Студенты инженерного колледжа и университета объединяются, чтобы учиться, сотрудничать и создавать полезные проекты.</p></div></section>
       <section class="page-content"><div class="container">
+        <figure class="team-photo">
+          <img src="assets/enactus-ec-team.png" width="1920" height="1280" alt="Групповое фото команды Enactus EC" decoding="async">
+        </figure>
         <section class="leadership-chart" aria-label="Структура команды" data-reveal>
           <div class="advisor-branches"><article><span>БИЗНЕС-АДВАЙЗЕР</span><button class="advisor-name" type="button" data-advisor="business" aria-haspopup="dialog">${advisorProfiles.business.name}<span aria-hidden="true">↗</span></button></article><article><span>АКАДЕМИЧЕСКИЙ АДВАЙЗЕР</span><button class="advisor-name" type="button" data-advisor="academic" aria-haspopup="dialog">${advisorProfiles.academic.name}<span aria-hidden="true">↗</span></button></article></div>
           <div class="leadership-root"><span class="structure-level">КАПИТАН</span><strong>Улук</strong><small>Общее направление команды</small></div>

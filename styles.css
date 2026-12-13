@@ -729,6 +729,8 @@ h3 { font-size: 1.35rem; }
 .breadcrumbs a:hover { color: var(--lime); }
 .breadcrumbs [aria-current="page"] { color: var(--lime); }
 .breadcrumb-divider { color: #5f6665; }
+.team-photo { margin: 0 0 clamp(1.5rem,4vw,3rem); overflow: hidden; border: 1px solid var(--line); border-radius: 20px; }
+.team-photo img { display: block; width: 100%; height: auto; }
 .leadership-chart { margin-bottom: 5rem; padding: clamp(1.2rem,3vw,2.4rem); overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: radial-gradient(ellipse at 50% 0,rgba(255,107,50,.09),transparent 40%),linear-gradient(145deg,#161a1c,#101315); text-align: center; }
 .leadership-root,.leadership-branches article { position: relative; width: min(100%,300px); margin-inline: auto; padding: 1.15rem; display: grid; gap: .22rem; border: 1px solid rgba(255,107,50,.35); border-radius: 12px; background: #1b2022; text-align: left; }
 .leadership-root { width: min(100%,360px); border-color: var(--lime); box-shadow: 0 12px 45px rgba(255,107,50,.08); }
