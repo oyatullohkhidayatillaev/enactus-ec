@@ -68,6 +68,8 @@ h1, h2, h3, .brand { font-family: 'Roboto Condensed', 'Arial Narrow', Roboto, sa
 .site-footer .brand-copy small { color: #d1d2cc; }
 .site-footer a { color: #f7f8f4; }
 .skip-link { background: #ffc222; color: #30333c; }
+/* Give EasyGo showcase images a clear frame and breathing room. */
+.easygo-layout img { width: calc(100% - 24px); max-width: 100%; margin: 12px; padding: 10px; border: 1px solid rgba(48,51,60,.12); border-radius: 24px; background: rgba(255,255,255,.72); box-shadow: 0 18px 48px rgba(48,51,60,.14); object-fit: contain; }
 /* Keep project showcases distinctive while using the reference palette elsewhere. */
 body.theme-ecobrew .site-header { border-color: rgba(48,51,60,.12); background: rgba(255,255,255,.95); }
 body.theme-ecobrew .brand-mark { background: #ffc222; color: #30333c; box-shadow: none; }
