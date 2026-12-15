@@ -62,8 +62,8 @@ function personButton(key) {
 const projectMeta = {
   easygo: { type: 'Мобильное приложение', status: 'Разработка', number: '01', idea: 'Команда развивает цифровой продукт и его функции.', task: 'Подробности задачи команда добавит после согласования.', audience: 'Подробности об аудитории уточняются.', participants: 'Состав проекта скоро появится на странице.' },
   'eco-brew': { type: 'Экологичный продукт', status: 'Идея продукта', number: '02', idea: 'Повторно использовать кофейный жмых.', task: 'Изучить, как превратить остатки кофе в удобрение.', audience: 'Люди, которые выращивают растения, и кофейни.', participants: 'Участники проекта скоро появятся на странице.' },
-  keepo: { type: 'Технологический проект', status: 'Концепция', number: '03', idea: 'Носимое устройство и приложение для связи с близкими.', task: 'Продумать удобные сценарии передачи сигнала и местоположения.', audience: 'Люди, которым важна связь с доверенными контактами.', participants: 'Участники проекта скоро появятся на странице.' },
-  saqta: { type: 'Сервис сокращения пищевых отходов', status: 'Приложение в App Store и Google Play', number: '04', idea: 'Продавать свежую еду, которая остаётся к закрытию.', task: 'Соединить кафе с покупателями через боксы со скидкой от 50%.', audience: 'Кофейни, пекарни и жители Бишкека, особенно студенты.', participants: 'Студенческая команда Saqta готовит первые партнёрства.' },
+  keepo: { type: 'Технологический проект', status: 'Концепция', number: '03', idea: 'Носимое устройство и приложение для связи с близкими.', task: 'Продумать удобные сценарии передачи сигнала и местоположения.', audience: 'Люди, которым важна связь с доверенными контактами.', participants: 'Команда из 5 студентов Enactus EC — имена выше на странице.' },
+  saqta: { type: 'Сервис сокращения пищевых отходов', status: 'Приложение в App Store и Google Play', number: '04', idea: 'Продавать свежую еду, которая остаётся к закрытию.', task: 'Соединить кафе с покупателями через боксы со скидкой от 50%.', audience: 'Кофейни, пекарни и жители Бишкека, особенно студенты.', participants: 'Команда из 6 студентов Enactus EC — имена выше на странице.' },
 };
 
 function currentRoute() {
@@ -131,8 +131,8 @@ function footer() {
         <p class="footer-statement">Студенты создают решения для жизни.</p>
         <div class="footer-column"><h2>Разделы</h2><a href="#/team">Команда</a><a href="#/projects">Проекты</a><a href="#/achievements">Достижения</a><a href="#/contacts">Контакты</a></div>
         <div class="footer-column"><h2>Направления</h2><a href="#/pr">PR</a><a href="#/hr">HR</a><a href="#/fundraising">Fundraising</a></div>
-        <div class="footer-column"><h2>Проекты</h2><a href="#/project/easygo">easygo</a><a href="#/project/eco-brew">eco-brew</a><a href="#/project/keepo">Keepo</a><a href="#/project/saqta">Saqta</a></div>
-        <div class="footer-column footer-contact"><h2>Связаться</h2><a href="tel:0226083646">022 608 3646</a><a href="https://www.instagram.com/enactus_ec/" target="_blank" rel="noreferrer">@enactus_ec ↗</a><button type="button" class="back-to-top" data-scroll-top>Наверх <span aria-hidden="true">↑</span></button></div>
+        <div class="footer-column"><h2>Проекты</h2><a href="#/project/easygo">EasyGO</a><a href="#/project/eco-brew">EcoBrew</a><a href="#/project/keepo">Keepo</a><a href="#/project/saqta">Sakta</a></div>
+        <div class="footer-column footer-contact"><h2>Связаться</h2><a href="https://wa.me/996226083646?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%BE%20Enactus%20EC" target="_blank" rel="noreferrer">WhatsApp: 022 608 3646</a><a href="https://www.instagram.com/enactus_ec/" target="_blank" rel="noreferrer">@enactus_ec ↗</a><button type="button" class="back-to-top" data-scroll-top>Наверх <span aria-hidden="true">↑</span></button></div>
         <div class="footer-meta"><span>© Enactus EC · Кыргызстан</span><span>Студенческая команда Engineering College</span></div>
       </div>
     </footer>`;
@@ -161,12 +161,62 @@ function achievementsPage() {
             <p>На EXPO 2026 академический эдвайзер Enactus EC был отмечен в этой номинации.</p>
           </article>
         </div>
+        <div class="container expo-gallery">
+          <div class="section-heading"><div><span class="eyebrow">Фото с церемонии</span><h2>«Прорыв года» — EXPO 2026.</h2></div><p>Команда Enactus Engineering College на EXPO «Жаштар Стартаптары» 2026.</p></div>
+          <div class="expo-grid">
+            <figure class="expo-photo expo-photo--main"><img src="assets/photos/expo/expo-team-cup-800.webp" srcset="assets/photos/expo/expo-team-cup-800.webp 800w, assets/photos/expo/expo-team-cup.webp 1600w" sizes="(max-width: 767px) 100vw, 66vw" width="1600" height="1067" alt="Команда Enactus EC с кубком и дипломом «Прорыв года» на фоне баннера EXPO 2026" loading="lazy"><figcaption>Команда с кубком и дипломом «Прорыв года»</figcaption></figure>
+            <figure class="expo-photo"><img src="assets/photos/expo/expo-award-800.webp" srcset="assets/photos/expo/expo-award-800.webp 800w, assets/photos/expo/expo-award.webp 1600w" sizes="(max-width: 767px) 100vw, 33vw" width="1600" height="1067" alt="Вручение диплома «Прорыв года» на EXPO 2026" loading="lazy"><figcaption>Вручение диплома</figcaption></figure>
+            <figure class="expo-photo"><img src="assets/photos/expo/expo-stage-800.webp" srcset="assets/photos/expo/expo-stage-800.webp 800w, assets/photos/expo/expo-stage.webp 1600w" sizes="(max-width: 767px) 100vw, 33vw" width="1600" height="1067" alt="Студенты на сцене EXPO 2026 с табличкой «Инженерный колледж» и кубками" loading="lazy"><figcaption>На сцене церемонии</figcaption></figure>
+            <figure class="expo-photo"><img src="assets/photos/expo/expo-team-flag-800.webp" srcset="assets/photos/expo/expo-team-flag-800.webp 800w, assets/photos/expo/expo-team-flag.webp 1600w" sizes="(max-width: 767px) 100vw, 33vw" width="1600" height="1067" alt="Команда Enactus EC с флагом Engineering College, кубком и дипломом" loading="lazy"><figcaption>С флагом Engineering College</figcaption></figure>
+          </div>
+        </div>
       </section>
     </main>`;
 }
 
+const projectTeams = {
+  'eco-brew': [['Адисбек Умай', 'Координатор проекта'], ['Асылбеков Аскар', 'Дизайнер'], ['Болот кызы Адина', 'Маркетолог'], ['Шайдуллаева Амина', 'Контроль качества']],
+  easygo: [['Айдин', 'Управление проектом'], ['Оятилло', 'Full-stack разработка'], ['Камиль', 'Дизайн']],
+  saqta: [['Касымбеков Исламбек', 'Координатор проекта'], 'Музуратбекова Сырга', 'Асылбеков Аскар', 'Пыльцев Иван', 'Болот кызы Адина', 'Шайдуллаева Амина'],
+  keepo: [['Талантбеков Абубакр', 'Координатор проекта'], 'Алакунова Малика', 'Сагындыкова Асема', 'Шайыкова Ажар', 'Ниязалиева Айтолдуажар'],
+};
+
+// «Фамилия Имя» → имя крупно, фамилия ниже, буква имени как знак бейджа
+function splitName(fullName) {
+  const parts = fullName.trim().split(/\s+/);
+  if (parts.length === 3 && /(вич|вна)$/.test(parts[2])) parts.pop(); // отчество не показываем
+  const given = parts.pop();
+  return { given, family: parts.join(' '), letter: given[0] };
+}
+
+function badge(fullName, { role = '', lead = false, nameHtml = '' } = {}) {
+  const { given, family, letter } = splitName(fullName);
+  return `<li class="badge${lead ? ' badge--lead' : ''}">
+    <span class="badge-slot" aria-hidden="true"></span>
+    <span class="badge-letter" aria-hidden="true">${letter}</span>
+    <div class="badge-body">
+      ${role ? `<p class="badge-role">${role}</p>` : ''}
+      <h3 class="badge-name">${nameHtml || given}</h3>
+      ${family ? `<p class="badge-family">${family}</p>` : ''}
+    </div>
+  </li>`;
+}
+
+// Первый в списке с ролью «Координатор» — ведущий бейдж
+function teamList(key, theme) {
+  const people = projectTeams[key].map((entry) => (Array.isArray(entry) ? entry : [entry, '']));
+  const hasLead = people[0][1] === 'Координатор проекта' || key === 'easygo';
+  return `<ul class="badge-grid badge-grid--${theme}${hasLead ? ' has-lead' : ''}" data-people="${people.length - (hasLead ? 1 : 0)}">${people.map(([name, role], index) => badge(name, { role, lead: hasLead && index === 0 })).join('')}</ul>`;
+}
+
+const projectList = [
+  ['easygo', 'EasyGO', 'Попутки по Бишкеку: водитель едет по своему маршруту и берёт попутчиков.'],
+  ['eco-brew', 'EcoBrew', 'Натуральное удобрение из кофейного жмыха и яичной скорлупы.'],
+  ['keepo', 'Keepo', 'Носимое устройство и приложение, чтобы быстро позвать на помощь.'],
+  ['saqta', 'Sakta', 'Боксы свежей еды из кафе и пекарен со скидкой от 50%.'],
+];
+
 function homePage() {
-  const projects = ['easygo', 'eco-brew', 'Keepo', 'Saqta'];
   return `
     <main id="main" class="animate-in">
       <section class="hero">
@@ -236,7 +286,7 @@ function homePage() {
             <p>Познакомьтесь с проектами команды. Подробные описания и результаты добавим после подтверждения информации.</p>
           </div>
           <div class="project-grid">
-            ${projects.map((name, index) => `<a class="project-card" href="#/project/${name.toLowerCase()}"><span class="project-index">0${index + 1}</span><h3>${name}</h3><p>${name.toLowerCase() === 'saqta' ? 'Спасаем свежую еду и помогаем покупать её выгоднее.' : 'Познакомьтесь с проектом Enactus EC.'}</p><span class="card-link">О проекте <span aria-hidden="true">↗</span></span></a>`).join('')}
+            ${projectList.map(([id, name, text], index) => `<a class="project-card" href="#/project/${id}"><span class="project-index">0${index + 1}</span><h3>${name}</h3><p>${text}</p><span class="card-link">О проекте <span aria-hidden="true">↗</span></span></a>`).join('')}
           </div>
         </div>
       </section>
@@ -295,7 +345,7 @@ function teamPage() {
           <dialog class="advisor-dialog" data-advisor-dialog aria-labelledby="advisor-dialog-title"><button class="advisor-dialog-close" type="button" data-advisor-close aria-label="Закрыть">×</button><span class="eyebrow" data-advisor-role></span><h2 id="advisor-dialog-title" data-advisor-title></h2><div class="advisor-dialog-details" data-advisor-details></div></dialog>
         </section>
         <div class="section-heading"><div><span class="eyebrow">Руководство</span><h2>Студенческое лидерство</h2></div><p>Капитан и вице-капитан помогают команде двигаться к общим целям.</p></div>
-        <div class="team-strip">${leaders.map(([initial, key]) => `<article class="team-card"><div class="avatar" aria-hidden="true">${initial}</div><h3>${personButton(key)}</h3><p>${advisorProfiles[key].role}</p></article>`).join('')}</div>
+        <ul class="badge-grid badge-grid--site badge-grid--leaders">${leaders.map(([, key]) => badge(advisorProfiles[key].fullName || advisorProfiles[key].name, { role: advisorProfiles[key].role, lead: true, nameHtml: personButton(key) })).join('')}</ul>
       </div></section>
       <section class="section" style="padding-top:0"><div class="container cta-band"><div><span class="eyebrow">Хочешь присоединиться?</span><h2>Узнай, как связаться с командой.</h2></div><a class="button button-primary" href="#/contacts">Контакты <span aria-hidden="true">↗</span></a></div></section>
     </main>`;
@@ -360,7 +410,7 @@ const departmentInfo = {
 function departmentPage(key) {
   const department = departmentInfo[key];
   const roles = department.roles?.length
-    ? `<section class="hr-team-section"><div class="section-heading"><div><span class="eyebrow">Команда ${department.title}</span><h2>Участники и обязанности</h2></div><p>Каждый участник отвечает за своё направление работы.</p></div><div class="hr-profile-grid">${department.roles.map((member) => `<article class="hr-profile-card"><div class="hr-profile-copy"><span class="eyebrow">${member.role}</span><h3>${member.name}</h3><h4>Обязанности</h4><ul>${member.duties.map((duty) => `<li>${duty}</li>`).join('')}</ul></div></article>`).join('')}</div></section>`
+    ? `<section class="hr-team-section"><div class="section-heading"><div><span class="eyebrow">Команда ${department.title}</span><h2>Участники и обязанности</h2></div><p>Каждый участник отвечает за своё направление работы.</p></div><div class="role-grid">${department.roles.map((member, index) => `<article class="role-card${index === 0 ? ' role-card--lead' : ''}"><header><span class="role-letter" aria-hidden="true">${member.name[0]}</span><div><h3>${member.name}</h3><p>${member.role}</p></div></header><ul>${member.duties.map((duty) => `<li>${duty}</li>`).join('')}</ul></article>`).join('')}</div></section>`
     : '';
   return `
     <main id="main" class="animate-in">
@@ -391,23 +441,21 @@ function fundraisingPage() {
 }
 
 function projectsPage() {
-  const names = ['easygo', 'eco-brew', 'Keepo', 'Saqta'];
   const icons = { easygo: '↗', 'eco-brew': '✳', keepo: '⌖', saqta: '◒' };
-  const descriptions = { easygo: 'Мобильное приложение и цифровой продукт.', 'eco-brew': 'Кофейный жмых получает новую роль.', keepo: 'Технологии безопасности и связи.', saqta: 'Свежая еда со скидкой и меньше отходов.' };
   return `
     <main id="main" class="animate-in">
       <section class="page-hero"><div class="container"><span class="eyebrow">Идеи Enactus EC</span><h1>Проекты, которые растут из идей.</h1><p class="lead">Четыре проекта студенческой команды. Описания и результаты добавим, когда команда подтвердит материалы.</p></div></section>
       <section class="page-content"><div class="container"><div class="project-grid">
-        ${names.map((name, index) => `<a class="project-card project-card-${name.toLowerCase()}" href="#/project/${name.toLowerCase()}" data-reveal><span class="project-index">0${index + 1}</span><span class="project-geometry geometry-${name.toLowerCase()}" aria-hidden="true">${icons[name.toLowerCase()]}</span><h3>${name}</h3><p>${descriptions[name.toLowerCase()]}</p><span class="card-link">Открыть страницу <span aria-hidden="true">↗</span></span></a>`).join('')}
+        ${projectList.map(([id, name, text], index) => `<a class="project-card project-card-${id}" href="#/project/${id}" data-reveal><span class="project-index">0${index + 1}</span><span class="project-geometry geometry-${id}" aria-hidden="true">${icons[id]}</span><h3>${name}</h3><p>${text}</p><span class="card-link">Открыть страницу <span aria-hidden="true">↗</span></span></a>`).join('')}
       </div></div></section>
     </main>`;
 }
 
 const projectNames = {
-  easygo: 'easygo',
+  easygo: 'EasyGO',
   'eco-brew': 'EcoBrew',
   keepo: 'Keepo',
-  saqta: 'Saqta',
+  saqta: 'Sakta',
 };
 
 let saqtaScreen = 'nearby';
@@ -457,9 +505,9 @@ function saqtaAppPreview() {
   } else if (saqtaScreen === 'orders') {
     screenContent = `<header class="saqta-app-header"><h2>Заказы</h2><p>Ваши бронирования</p></header><div class="saqta-app-segment"><button type="button" data-saqta-history="false" class="${!saqtaOrderHistory ? 'is-active' : ''}">Активные</button><button type="button" data-saqta-history="true" class="${saqtaOrderHistory ? 'is-active' : ''}">История</button></div><div class="saqta-app-empty"><span>▢</span><h3>${saqtaOrderHistory ? 'История пока пуста' : 'Активных заказов нет'}</h3><p>${saqtaOrderHistory ? 'Здесь появятся завершённые заказы.' : 'Загляните во вкладку «Рядом» — там боксы на сегодня.'}</p>${!saqtaOrderHistory ? '<button type="button" data-saqta-screen="nearby">Найти бокс</button>' : ''}</div>`;
   } else {
-    screenContent = `<header class="saqta-app-header"><h2>Профиль</h2><p>Ваш вклад в сокращение пищевых отходов</p></header><div class="saqta-app-user"><span class="saqta-app-avatar">S</span><div><b>Гость Saqta</b><small>Демо-профиль</small></div><span>↗</span></div><h3 class="saqta-app-section-title">Ваш вклад</h3><div class="saqta-app-impact"><article><span>♧</span><b>0</b><small>боксов спасено</small></article><article><span>♨</span><b>0 кг</b><small>еды</small></article><article><span>◇</span><b>0 сом</b><small>сэкономлено</small></article><article><span>☁</span><b>0 кг</b><small>CO₂ не попало в атмосферу</small></article></div><div class="saqta-app-menu"><div>♧ <span>Уведомления</span><b>›</b></div><div>♡ <span>Избранное</span><b>›</b></div><div>Язык <span>Русский · Кыргызча</span><b>›</b></div></div><p class="saqta-app-demo-note">Профиль показан как часть концепта приложения.</p>`;
+    screenContent = `<header class="saqta-app-header"><h2>Профиль</h2><p>Ваш вклад в сокращение пищевых отходов</p></header><div class="saqta-app-user"><span class="saqta-app-avatar">S</span><div><b>Гость Sakta</b><small>Демо-профиль</small></div><span>↗</span></div><h3 class="saqta-app-section-title">Ваш вклад</h3><div class="saqta-app-impact"><article><span>♧</span><b>0</b><small>боксов спасено</small></article><article><span>♨</span><b>0 кг</b><small>еды</small></article><article><span>◇</span><b>0 сом</b><small>сэкономлено</small></article><article><span>☁</span><b>0 кг</b><small>CO₂ не попало в атмосферу</small></article></div><div class="saqta-app-menu"><div>♧ <span>Уведомления</span><b>›</b></div><div>♡ <span>Избранное</span><b>›</b></div><div>Язык <span>Русский · Кыргызча</span><b>›</b></div></div><p class="saqta-app-demo-note">Профиль показан как часть концепта приложения.</p>`;
   }
-  return `<section class="saqta-app-showcase"><div class="container saqta-showcase-grid"><div class="saqta-showcase-copy"><span class="sk-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Бишкек · скидки от 50%</span><h1>Вкусная еда <em>без лишних потерь</em></h1><p class="saqta-lead">Пекарни, кафе и магазины продают то, что не успели продать за день, — боксами со скидкой от 50%. Вы экономите, а хорошая еда не пропадает.</p>${saqtaStores()}<div class="sk-hero-actions"><a class="sk-btn" href="https://sakta.aprd.kg/login" target="_blank" rel="noreferrer">Стать партнёром <span aria-hidden="true">→</span></a><a class="sk-btn sk-btn--ghost saqta-scroll-link" href="#saqta-how-it-works">Как это работает</a></div><p class="sk-enactus">Проект Enactus EC · 04 / 04</p></div><div class="saqta-app-demo"><div class="saqta-app-topline"><span class="saqta-app-brand"><span class="saqta-app-brand-mark">♧</span> SAQTA</span><span class="saqta-app-location">Бишкек <b>⌄</b></span></div><div class="saqta-app-content">${screenContent}</div><nav class="saqta-app-nav" aria-label="Разделы демо-приложения">${tabs.map(([id, icon, label]) => `<button type="button" data-saqta-screen="${id}" class="${saqtaScreen === id ? 'is-active' : ''} ${id === 'map' ? 'is-map-tab' : ''}" aria-current="${saqtaScreen === id ? 'page' : 'false'}"><span>${icon}</span><small>${label}</small></button>`).join('')}</nav></div></div></section>`;
+  return `<section class="saqta-app-showcase"><div class="container saqta-showcase-grid"><div class="saqta-showcase-copy"><span class="sk-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Бишкек · скидки от 50%</span><h1>Вкусная еда <em>без лишних потерь</em></h1><p class="saqta-lead">Пекарни, кафе и магазины продают то, что не успели продать за день, — боксами со скидкой от 50%. Вы экономите, а хорошая еда не пропадает.</p>${saqtaStores()}<div class="sk-hero-actions"><a class="sk-btn" href="https://sakta.aprd.kg/login" target="_blank" rel="noreferrer">Стать партнёром <span aria-hidden="true">→</span></a><a class="sk-btn sk-btn--ghost saqta-scroll-link" href="#saqta-how-it-works">Как это работает</a></div><p class="sk-enactus">Проект Enactus EC · 04 / 04</p></div><div class="saqta-app-demo"><div class="saqta-app-topline"><span class="saqta-app-brand"><span class="saqta-app-brand-mark">♧</span> SAKTA</span><span class="saqta-app-location">Бишкек <b>⌄</b></span></div><div class="saqta-app-content">${screenContent}</div><nav class="saqta-app-nav" aria-label="Разделы демо-приложения">${tabs.map(([id, icon, label]) => `<button type="button" data-saqta-screen="${id}" class="${saqtaScreen === id ? 'is-active' : ''} ${id === 'map' ? 'is-map-tab' : ''}" aria-current="${saqtaScreen === id ? 'page' : 'false'}"><span>${icon}</span><small>${label}</small></button>`).join('')}</nav></div></div></section>`;
 }
 
 function ecoBrewPage() {
@@ -556,7 +604,7 @@ function ecoBrewPage() {
 
       <section class="eco-section eco-team">
         <div class="container"><div class="eco-section-heading"><div><span class="eyebrow">Команда EcoBrew</span><h2>Люди за проектом.</h2></div><p>Участники и роли указаны в презентации.</p></div>
-          <div class="eco-team-grid"><article><img src="assets/enactus-ec-team.png" alt="Команда Enactus EC" loading="lazy"><h3>Сакматов Ашыр</h3><p>Участник проекта</p></article><article><img src="assets/enactus-ec-team.png" alt="Команда Enactus EC" loading="lazy"><h3>Алакулова Малика</h3><p>Участница проекта</p></article><article><img src="assets/enactus-ec-team.png" alt="Команда Enactus EC" loading="lazy"><h3>Каныбекова Айёлина</h3><p>Участница проекта</p></article></div>
+          ${teamList('eco-brew', 'ecobrew')}
         </div>
       </section>
 
@@ -659,7 +707,7 @@ function easyGoPage() {
             <article><b>до 30%</b><span>загрязнения воздуха связано с транспортом</span></article>
           </div>
           <p class="eg-impact">Совместные поездки сокращают число машин на дорогах, пробки, выбросы CO₂ и расходы на транспорт. Проект связан с целями устойчивого развития ООН №11 «Устойчивые города» и №13 «Борьба с изменением климата».</p>
-          <div class="eg-team"><h3>Команда проекта</h3><ul><li><b>Айдин</b>управление проектом</li><li><b>Оятилло</b>full-stack разработка</li><li><b>Улукбек</b>маркетинг</li><li><b>Камиль</b>дизайн</li></ul></div>
+          <div class="eg-team"><h3>Команда проекта</h3>${teamList('easygo', 'easygo')}</div>
         </div>
       </section>
 
@@ -770,6 +818,13 @@ function projectPage(key) {
           </div>
         </section>
 
+        <section class="sk-section sk-team">
+          <div class="container">
+            <div class="sk-head"><span class="sk-kicker">Команда Sakta</span><h2>Люди за проектом.</h2><p>Студенты Enactus Engineering College, которые развивают Sakta.</p></div>
+            ${teamList('saqta', 'sakta')}
+          </div>
+        </section>
+
         <section class="sk-section sk-faq-wrap">
           <div class="container sk-faq-grid">
             <div class="sk-head"><span class="sk-kicker">Вопросы</span><h2>Частые вопросы.</h2><p>Не нашли ответ? Напишите на <a href="mailto:sakta@aprd.kg">sakta@aprd.kg</a>.</p></div>
@@ -837,6 +892,13 @@ function projectPage(key) {
           </div>
         </section>
 
+        <section class="keepo-team">
+          <div class="container">
+            <div class="keepo-section-heading"><div><span class="keepo-kicker">Команда KEEPO</span><h2>Люди за проектом.</h2></div><p>Студенты Enactus Engineering College, которые развивают KEEPO.</p></div>
+            ${teamList('keepo', 'keepo')}
+          </div>
+        </section>
+
         <section class="keepo-bottom"><div class="container keepo-bottom-inner"><div><span class="keepo-kicker">KEEPO · Enactus EC</span><h2>Технологии, которые помогают чувствовать себя увереннее.</h2></div><a class="keepo-button" href="#/projects">Вернуться к проектам <span aria-hidden="true">↗</span></a></div></section>
       </main>`;
   }
@@ -858,7 +920,7 @@ function contactsPage() {
       <section class="page-hero"><div class="container"><span class="eyebrow">На связи</span><h1>Давайте познакомимся.</h1><p class="lead">Напиши или позвони команде Enactus EC, чтобы узнать о проектах и возможностях участия.</p></div></section>
       <section class="page-content"><div class="container">
         <div class="contact-grid">
-          <a class="contact-card" href="tel:0226083646"><span>Позвонить команде</span><strong>022 608 3646</strong></a>
+          <a class="contact-card" href="https://wa.me/996226083646?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%BE%20Enactus%20EC" target="_blank" rel="noreferrer"><span>Написать в WhatsApp</span><strong>022 608 3646 <span aria-hidden="true">↗</span></strong></a>
           <a class="contact-card" href="https://www.instagram.com/enactus_ec/" target="_blank" rel="noreferrer"><span>Instagram</span><strong>@enactus_ec <span aria-hidden="true">↗</span></strong></a>
         </div>
         <div class="placeholder-box">Участниками студенческой команды могут стать действующие студенты инженерного колледжа и связанного с ним университета. Подробности можно уточнить у команды.</div>
@@ -902,7 +964,7 @@ function bindStoryMotion(route) {
     hr: [['01', 'Знакомство'], ['✓', 'Команда'], ['↔', 'Обратная связь']],
     fundraising: [['＋', 'Партнёр'], ['↗', 'Поддержка'], ['✓', 'Следующий шаг']],
     team: [['01', 'Советники'], ['02', 'Капитан'], ['03', 'Направления']],
-    projects: [['↗', 'EasyGo!'], ['✳', 'EcoBrew'], ['⌖', 'KEEPO'], ['◇', 'Saqta']],
+    projects: [['↗', 'EasyGO'], ['✳', 'EcoBrew'], ['⌖', 'KEEPO'], ['◇', 'Sakta']],
   };
   const scene = scenes[route];
   if (scene) {
