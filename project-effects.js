@@ -4,7 +4,7 @@
   const $ = (s) => [...document.querySelectorAll(s)];
   const mk = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h) e.innerHTML = h; return e; };
   const ORDER = ['easygo', 'eco-brew', 'keepo', 'saqta'];
-  const NAME = { easygo: 'easygo', 'eco-brew': 'EcoBrew', keepo: 'Keepo', saqta: 'Saqta' };
+  const NAME = { easygo: 'EasyGO', 'eco-brew': 'EcoBrew', keepo: 'Keepo', saqta: 'Sakta' };
   const THEME = { easygo: ['#ae00ff', '#09060e'], 'eco-brew': ['#b8e820', '#0a1204'], keepo: ['#f5b832', '#101a2c'], saqta: ['#f1b36e', '#123d34'] };
   const route = () => location.hash.replace(/^#\/?/, '');
   const proj = () => { const r = route(); return r.startsWith('project/') ? r.slice(8) : null; };
