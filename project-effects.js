@@ -5,7 +5,7 @@
   const mk = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h) e.innerHTML = h; return e; };
   const ORDER = ['easygo', 'eco-brew', 'keepo', 'saqta'];
   const NAME = { easygo: 'easygo', 'eco-brew': 'EcoBrew', keepo: 'Keepo', saqta: 'Saqta' };
-  const THEME = { easygo: ['#ff6b32', '#150a05'], 'eco-brew': ['#b8e820', '#0a1204'], keepo: ['#f7c52b', '#0a0c0e'], saqta: ['#f1b36e', '#123d34'] };
+  const THEME = { easygo: ['#ae00ff', '#09060e'], 'eco-brew': ['#b8e820', '#0a1204'], keepo: ['#f5b832', '#101a2c'], saqta: ['#f1b36e', '#123d34'] };
   const route = () => location.hash.replace(/^#\/?/, '');
   const proj = () => { const r = route(); return r.startsWith('project/') ? r.slice(8) : null; };
   const m = { x: innerWidth / 2, y: innerHeight / 2, sx: innerWidth / 2, sy: innerHeight / 2 };
@@ -87,7 +87,7 @@
   }
 
   /* 3D-движение главных блоков проекта за мышью + «живые» буквы easygo */
-  const PT = [['.eco-product-stage img', -30, -24, 14], ['.eco-product-note', 34, 22, 0], ['.keepo-device', -24, -18, 16], ['.keepo-location-card', 36, 24, 0], ['.saqta-app-demo', -14, -10, 8], ['.fx-phone', -22, -16, 14]];
+  const PT = [['.eco-product-stage img', -30, -24, 14], ['.eco-product-note', 34, 22, 0], ['.keepo-device', -24, -18, 16], ['.keepo-location-card', 36, 24, 0], ['.saqta-app-demo', -14, -10, 8], ['.fx-phone', -22, -16, 14], ['.eg-phone--front', -18, -12, 10], ['.eg-phone--back', 14, 10, 8]];
   function loop() {
     requestAnimationFrame(loop);
     if (document.hidden || !fine || reduce) return;
