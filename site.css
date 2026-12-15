@@ -322,7 +322,7 @@ section[id], main[id] { scroll-margin-top: 110px; }
 .related-project-card { grid-template-columns: auto 1fr; align-items: center; gap: 16px; }
 
 /* Контакты */
-.contact-join-steps, .faq-section, .fx-form-wrap { margin-top: 72px; }
+.contact-join-steps, .faq-section { margin-top: 72px; }
 .join-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .join-steps article { padding: 28px; background: var(--surface); border-radius: var(--radius); border-top: 4px solid var(--accent); }
 .join-steps span { display: block; margin-bottom: 26px; color: var(--accent-text); font: 900 20px/1 var(--heading); }
@@ -335,17 +335,6 @@ section[id], main[id] { scroll-margin-top: 110px; }
 .faq-list summary::after { content: '+'; position: absolute; top: 50%; right: 26px; translate: 0 -50%; color: var(--accent-text); font: 400 30px/1 var(--body); }
 .faq-list details[open] summary::after { content: '–'; }
 .faq-list details p { margin: 0; padding: 0 26px 24px; color: var(--muted); }
-.fx-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; padding: 32px; background: var(--surface); border-radius: var(--radius); }
-.fx-form label { display: grid; gap: 8px; font-weight: 500; }
-.fx-form .wide { grid-column: 1 / -1; }
-.fx-form input, .fx-form select, .fx-form textarea { width: 100%; min-height: 48px; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius-small); background: var(--bg); color: var(--text); font-weight: 400; }
-.fx-form textarea { resize: vertical; }
-.fx-form [aria-invalid="true"] { border-color: var(--error); box-shadow: 0 0 0 1px var(--error); }
-.fx-err { min-height: 1.2em; color: var(--error); font-size: 14px; font-weight: 400; }
-.fx-form .hint { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: 14px; }
-.fx-result { margin-top: 24px; padding: 32px; background: var(--surface); border-radius: var(--radius); border-left: 6px solid var(--accent); }
-.fx-result pre { margin: 16px 0; padding: 18px; white-space: pre-wrap; background: var(--bg); border-radius: var(--radius-small); font: 15px/1.5 var(--body); }
-.fx-result .row { display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* Подвал */
 .site-footer { --focus: var(--accent); padding-block: clamp(40px, 4vw, 64px) 20px; background: #282b2d; color: var(--on-ink); }
@@ -418,8 +407,8 @@ section[id], main[id] { scroll-margin-top: 110px; }
   .direction-description { grid-column: 2 / -1; grid-row: 2; }
   .direction-arrow { grid-column: 3; grid-row: 1; }
   .awards-teaser, .cta-band { padding: 30px 24px; }
-  .awards-grid, .contact-grid, .hr-profile-grid, .other-directions-grid, .advisor-branches, .leadership-branches, .fx-form { grid-template-columns: minmax(0, 1fr); }
-  .award-card, .leadership-chart, .fx-form, .advisor-dialog { padding: 24px; }
+  .awards-grid, .contact-grid, .hr-profile-grid, .other-directions-grid, .advisor-branches, .leadership-branches { grid-template-columns: minmax(0, 1fr); }
+  .award-card, .leadership-chart, .advisor-dialog { padding: 24px; }
   .page-hero { padding-block: 48px 56px; }
   .project-meta-table { grid-template-columns: minmax(0, 1fr); }
 }
@@ -448,3 +437,141 @@ section[id], main[id] { scroll-margin-top: 110px; }
 .team-strip:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .advisor-dialog [data-advisor-role] { display: block; padding-right: 48px; }
 .advisor-dialog { overflow-y: auto; overscroll-behavior: contain; }
+
+/* Планшеты: шаги и короткие карточки остаются в 3 колонки, в один столбец — только на телефоне */
+@media (min-width: 641px) and (max-width: 900px) {
+  .process-grid, .join-steps, .info-grid, .team-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .process-card, .principle-grid article, .join-steps article { padding: 22px; }
+  .process-card h3, .principle-grid h3, .join-steps h3 { font-size: 22px; }
+}
+@media (max-width: 640px) {
+  .process-grid, .join-steps, .info-grid, .team-strip { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Фотогалерея EXPO на странице «Достижения» */
+.expo-gallery { margin-top: 72px; }
+.expo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.expo-photo { position: relative; margin: 0; overflow: hidden; border-radius: var(--radius); background: var(--surface); }
+.expo-photo img { display: block; width: 100%; height: 100%; aspect-ratio: 3 / 2; object-fit: cover; transition: transform 400ms ease; }
+.expo-photo:hover img { transform: scale(1.03); }
+.expo-photo figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 18px 14px; background: linear-gradient(0deg, rgb(12 13 12 / 78%), transparent); color: #fffdf7; font-weight: 600; font-size: 15px; }
+.expo-photo--main { grid-column: 1 / -1; border-bottom: 8px solid var(--accent); }
+.expo-photo--main img { aspect-ratio: 16 / 8.5; object-position: center 18%; }
+.expo-photo--main figcaption { font: 900 clamp(20px, 2.4vw, 28px)/1.15 var(--heading); padding: 60px 26px 22px; }
+@media (max-width: 767px) {
+  .expo-gallery { margin-top: 48px; }
+  .expo-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .expo-photo--main img { aspect-ratio: 3 / 2; }
+}
+@media (min-width: 768px) and (max-width: 900px) { .expo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .expo-photo figcaption { font-size: 13px; padding: 30px 12px 10px; } }
+
+/* ---------- Бейджи участников ----------
+   Один компонент для всех команд: прорезь под ленту, крупная буква имени
+   у края, имя крупно, фамилия ниже. Ведущий бейдж (координатор) — тёмный
+   и во всю ширину. Цвета задаёт тема через --b-*. */
+.badge-grid {
+  --b-bg: #fff; --b-ink: #30333c; --b-muted: #686b63; --b-line: #dcddd3; --b-hole: var(--bg);
+  --b-letter: #ffe7a3; --b-role: #775000;
+  --b-lead-bg: #30333c; --b-lead-ink: #fcfbf7; --b-lead-muted: #c9c6bd; --b-lead-letter: #ffc222; --b-lead-role: #ffc222;
+  --b-radius: 14px; --b-font: var(--heading); --b-name-weight: 800;
+  margin: 0; padding: 0; list-style: none;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+}
+.badge-grid[data-people="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.badge-grid[data-people="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.badge-grid[data-people="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.badge-grid[data-people="5"] { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
+.badge {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: 210px; padding: 52px 22px 22px;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  border: 1px solid var(--b-line); border-radius: var(--b-radius);
+  background: var(--b-bg); color: var(--b-ink);
+  transform-origin: 50% 0;
+  transition: transform .45s cubic-bezier(.25, 1.4, .5, 1), box-shadow .3s ease;
+}
+.badge:hover { transform: rotate(-1.4deg); box-shadow: 0 18px 40px rgb(0 0 0 / 12%); }
+.badge:nth-child(even):hover { transform: rotate(1.4deg); }
+.badge-slot {
+  position: absolute; top: 16px; left: 50%; width: 46px; height: 9px; margin-left: -23px;
+  border-radius: 9px; background: var(--b-hole); box-shadow: inset 0 1px 3px rgb(0 0 0 / 28%);
+}
+.badge-letter {
+  position: absolute; z-index: -1; right: -.04em; bottom: -.26em;
+  font: var(--b-name-weight) 168px/1 var(--b-font); letter-spacing: -.05em;
+  color: var(--b-letter); pointer-events: none; user-select: none;
+}
+.badge-body { min-width: 0; }
+.badge-grid .badge-name { color: var(--b-ink); }
+.badge-grid .badge--lead .badge-name { color: var(--b-lead-ink); }
+.badge .advisor-name span { display: inline-block; }
+.badge-role { margin: 0 0 10px; color: var(--b-role); font-size: 13px; font-weight: 700; line-height: 1.3; }
+.badge-name { margin: 0; color: inherit; font: var(--b-name-weight) 28px/1.05 var(--b-font); letter-spacing: -.02em; overflow-wrap: anywhere; }
+.badge-family { margin: 6px 0 0; color: var(--b-muted); font-size: 14px; line-height: 1.35; overflow-wrap: anywhere; }
+
+.badge--lead {
+  grid-column: 1 / -1; min-height: 240px; padding: 56px 34px 32px;
+  border-color: transparent; background: var(--b-lead-bg); color: var(--b-lead-ink);
+}
+.badge--lead:hover, .badge--lead:nth-child(even):hover { transform: rotate(-.5deg); }
+.badge--lead .badge-slot { left: 34px; margin-left: 0; }
+.badge--lead .badge-letter { right: .02em; bottom: -.3em; font-size: 300px; color: var(--b-lead-letter); opacity: .95; }
+.badge--lead .badge-role { color: var(--b-lead-role); font-size: 14px; }
+.badge--lead .badge-name { font-size: clamp(36px, 4.4vw, 56px); }
+.badge--lead .badge-family { color: var(--b-lead-muted); font-size: 16px; }
+
+/* Капитан и вице-капитан: два ведущих бейджа рядом, имя открывает историю */
+.badge-grid--leaders { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.badge-grid--leaders .badge--lead { grid-column: auto; }
+.badge-grid--leaders .badge--lead:nth-child(2) { --b-lead-bg: #43464f; }
+.badge .advisor-name {
+  display: inline-flex; width: auto; justify-content: flex-start; align-items: baseline; gap: .25em; padding: 0; border: 0; background: none;
+  color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer;
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .14em;
+  text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
+}
+.badge .advisor-name:hover { text-decoration-color: var(--b-lead-letter); }
+.badge .advisor-name span { font-size: .55em; color: var(--b-lead-letter); }
+
+:root[data-theme="dark"] .badge-grid--site { --b-bg: #21231f; --b-ink: #f1eee7; --b-muted: #b4b0a8; --b-line: #3a3c36; --b-letter: #4a3d12; --b-role: #ffc222; --b-lead-bg: #0f1010; }
+:root[data-theme="dark"] .badge-grid--leaders .badge--lead:nth-child(2) { --b-lead-bg: #2a2c2d; }
+
+/* ---------- Карточки ролей в отделах ---------- */
+.role-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.role-grid:has(> :nth-child(odd):last-child) > .role-card--lead { grid-column: 1 / -1; }
+.role-grid:has(> :nth-child(odd):last-child) > .role-card--lead ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+.role-card { overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.role-card header { display: flex; align-items: center; gap: 18px; padding: 24px 28px; border-bottom: 1px solid var(--line); }
+.role-letter { width: 64px; height: 64px; flex: none; display: grid; place-items: center; border-radius: 12px; background: var(--accent); color: #30333c; font: 900 36px/1 var(--heading); }
+.role-card h3 { margin: 0; font-size: 32px; line-height: 1; }
+.role-card header p { margin: 6px 0 0; color: var(--accent-text); font-size: 15px; font-weight: 700; }
+.role-card ul { margin: 0; padding: 24px 28px 28px; list-style: none; display: grid; gap: 12px; align-content: start; }
+.role-card li { position: relative; padding-left: 24px; color: var(--muted); line-height: 1.5; }
+.role-card li::before { content: ''; position: absolute; left: 0; top: .72em; width: 12px; height: 2px; background: var(--accent); }
+.role-card--lead header { background: #30333c; border-color: transparent; }
+.role-card--lead h3 { color: #fcfbf7; }
+.role-card--lead header p { color: #ffc222; }
+:root[data-theme="dark"] .role-card, :root[data-theme="dark"] .role-card header { border-color: #3a3c36; }
+:root[data-theme="dark"] .role-card--lead header { background: #0f1010; }
+
+@media (max-width: 1023px) {
+  .badge-grid[data-people="4"], .badge-grid[data-people="5"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .badge-grid, .badge-grid[data-people] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .badge-grid--leaders { grid-template-columns: minmax(0, 1fr); }
+  .badge { min-height: 180px; padding: 44px 16px 16px; }
+  .badge-name { font-size: 23px; }
+  .badge-letter { font-size: 132px; }
+  .badge--lead { min-height: 210px; padding: 48px 22px 24px; }
+  .badge--lead .badge-slot { left: 22px; }
+  .badge--lead .badge-letter { font-size: 220px; }
+  .role-grid { grid-template-columns: minmax(0, 1fr); }
+  .role-grid:has(> :nth-child(odd):last-child) > .role-card--lead ul { grid-template-columns: minmax(0, 1fr); }
+  .role-card header { padding: 20px; }
+  .role-card ul { padding: 20px 20px 24px; }
+  .role-card h3 { font-size: 28px; }
+}
+@media (max-width: 359px) { .badge-grid, .badge-grid[data-people] { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .badge, .badge:hover { transition: none; transform: none !important; } }
