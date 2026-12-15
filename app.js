@@ -23,13 +23,47 @@ const advisorProfiles = {
     ],
   },
   academic: { role: 'Академический адвайзер', name: 'ФИО будет добавлено', summary: 'Поддержка учебной стороны', details: [] },
+  // Краткую историю капитана и вице-капитанов добавить в details в формате { label: 'Заголовок', value: 'Текст' }.
+  captain: {
+    role: 'Капитан команды',
+    title: 'Капитан Enactus Engineering College',
+    name: 'Умай',
+    fullName: 'Адисбек Умай',
+    summary: 'Общее направление команды',
+    details: [
+      { label: 'Знакомство с Enactus', value: 'Умай учится на втором курсе Инженерного колледжа Light Academy по специальности Software Engineering. Впервые она узнала об Enactus, когда представитель Национального офиса приехал в колледж подписывать договор и провёл презентацию для студентов. Об Enactus ей рассказывала и академический адвайзер колледжа мисс Жибек. Умай хотелось сделать студенческую жизнь насыщеннее, познакомиться с новыми людьми и попробовать себя в проектах — так она присоединилась к команде.' },
+      { label: 'Путь от участницы до капитана', value: 'Умай начинала в проектном отделе. Постепенно она брала на себя всё больше ответственности, и ей доверили координировать EcoBrew. Когда проект показал первые результаты, Умай стала вице-капитаном, а позже возглавила всю команду.' },
+      { label: 'EcoBrew и Hult Prize', value: 'Особенно Умай запомнилась подготовка EcoBrew к Hult Prize. Тогда она ещё координировала проект и только осваивалась в роли вице-капитана. Большую часть работы над заявкой она взяла на себя: подробно описала проект и несколько раз переписывала презентацию под требования конкурса. За сутки до выступления выяснилось, что проект нужно представить ещё и на английском, и выступить поручили Умай. Это был её первый питч на английском языке, а на подготовку оставался всего день. По её словам, всё прошло лучше, чем она ожидала. EcoBrew вышел в финал национального этапа Hult Prize, а презентацию команды отобрали для представления в главном офисе конкурса в Лондоне.' },
+      { label: 'Работа с командой и цели на год', value: 'Как капитан, Умай помогает участникам расставлять приоритеты и понимать, ради чего они работают. Для неё важно, чтобы ребята поддерживали друг друга и получали удовольствие от общего дела — именно это она больше всего ценит в Enactus. В этом году команда стремится выиграть национальные соревнования Enactus Кыргызстан и представить на Enactus World Cup проект, который уже принёс людям ощутимую пользу. Среди целей — также победы в Early Stage и Hult Prize.' },
+      { label: 'Увлечения', value: 'О себе вне учёбы и проектов Умай говорит просто: «Я люблю людей и общение с ними».' },
+      { label: 'Тем, кто хочет вступить в Enactus', value: '«Enactus — это уникальное сообщество и опыт. Здесь вы развиваетесь, преодолеваете трудности и учитесь добиваться результатов не в одиночку, а вместе с командой».' },
+    ],
+  },
+  viceOyatullokh: {
+    role: 'Вице-капитан',
+    title: 'Вице-капитан Enactus Engineering College',
+    name: 'Оятуллох',
+    fullName: 'Хидаятиллаев Оятуллох Ахмадиллаевич',
+    summary: 'Координация команды',
+    details: [
+      { label: 'Знакомство с Enactus', value: 'Оятуллох учится на втором курсе Инженерного колледжа по специальности Software Engineering. Когда он поступил, команды Enactus в колледже ещё не было. Её основала мисс Жибек и пригласила студентов присоединиться. Оятуллох решил попробовать, чтобы получить практический опыт и научиться работать в команде.' },
+      { label: 'Путь от участника до вице-капитана', value: 'Он начинал как участник, затем стал координатором направления KFU, а позже возглавил PR-отдел: занимался съёмками и рассказывал о проектах и событиях команды. Оятуллох брался за новые задачи, доводил их до конца и подключался, когда коллегам нужна была помощь. Команда это оценила: ему доверили роль вице-капитана, а руководство PR-отделом он передал Эрболу.' },
+      { label: 'Работа в команде', value: 'Сейчас Оятуллох помогает капитану организовывать работу отделов. Вместе с координаторами он следит за ходом проектов и определяет, где нужна поддержка. Опыт в PR пригодился и в новой роли: на съёмках он научился ясно объяснять задумку, слушать предложения команды и вместе находить лучшее решение.' },
+      { label: 'Увлечения', value: 'В свободное время Оятуллох играет в футбол и занимается армрестлингом. В армрестлинге он стал чемпионом Казахстана.' },
+      { label: 'Тем, кто хочет вступить в Enactus', value: '«Я сам пришёл, чтобы набраться опыта. Если тебе интересно — приходи, первую задачу найдём вместе».' },
+    ],
+  },
 };
+
+function personButton(key) {
+  return `<button class="advisor-name" type="button" data-advisor="${key}" aria-haspopup="dialog">${advisorProfiles[key].name}<span aria-hidden="true">↗</span></button>`;
+}
 
 const projectMeta = {
   easygo: { type: 'Мобильное приложение', status: 'Разработка', number: '01', idea: 'Команда развивает цифровой продукт и его функции.', task: 'Подробности задачи команда добавит после согласования.', audience: 'Подробности об аудитории уточняются.', participants: 'Состав проекта скоро появится на странице.' },
   'eco-brew': { type: 'Экологичный продукт', status: 'Идея продукта', number: '02', idea: 'Повторно использовать кофейный жмых.', task: 'Изучить, как превратить остатки кофе в удобрение.', audience: 'Люди, которые выращивают растения, и кофейни.', participants: 'Участники проекта скоро появятся на странице.' },
   keepo: { type: 'Технологический проект', status: 'Концепция', number: '03', idea: 'Носимое устройство и приложение для связи с близкими.', task: 'Продумать удобные сценарии передачи сигнала и местоположения.', audience: 'Люди, которым важна связь с доверенными контактами.', participants: 'Участники проекта скоро появятся на странице.' },
-  saqta: { type: 'Сервис сокращения пищевых отходов', status: 'MVP · подготовка пилота', number: '04', idea: 'Продавать свежую еду, которая остаётся к закрытию.', task: 'Соединить кафе с покупателями через боксы со скидкой от 50%.', audience: 'Кофейни, пекарни и жители Бишкека, особенно студенты.', participants: 'Студенческая команда Saqta готовит первые партнёрства.' },
+  saqta: { type: 'Сервис сокращения пищевых отходов', status: 'Приложение в App Store и Google Play', number: '04', idea: 'Продавать свежую еду, которая остаётся к закрытию.', task: 'Соединить кафе с покупателями через боксы со скидкой от 50%.', audience: 'Кофейни, пекарни и жители Бишкека, особенно студенты.', participants: 'Студенческая команда Saqta готовит первые партнёрства.' },
 };
 
 function currentRoute() {
@@ -75,11 +109,9 @@ function header(route) {
   return `
     <header class="site-header">
       <div class="header-inner">
-        <a class="brand" href="#/" aria-label="Enactus EC — главная">
-          <span class="brand-mark" aria-hidden="true">E</span>
-          <span class="brand-copy">ENACTUS EC<small>ENGINEERING COLLEGE</small></span>
-        </a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Открыть меню">☰</button>
+        <a class="brand" href="#/" aria-label="Enactus EC — главная"><span class="club-logo"><img class="club-logo-light" src="assets/logo-centered-light.svg" width="465" height="252" alt=""><img class="club-logo-dark" src="assets/logo-centered-dark.svg" width="465" height="252" alt=""></span></a>
+        <label class="theme-toggle" title="Тема оформления"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg><select data-theme-select aria-label="Тема оформления"><option value="system">Как в системе</option><option value="light">Светлая</option><option value="dark">Тёмная</option></select></label>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Открыть меню"><span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span></button>
         <nav class="main-nav" id="main-nav" aria-label="Главная навигация">
           ${visibleNavItems.map(([label, path]) => `<a class="nav-link" href="#/${path}" ${activeRoute === path ? 'aria-current="page"' : ''}>${label}</a>`).join('')}
           <a class="nav-link nav-join" href="#/contacts">Связаться</a>
@@ -95,10 +127,7 @@ function footer() {
   return `
     <footer class="site-footer">
       <div class="container footer-grid">
-        <a class="brand" href="#/">
-          <span class="brand-mark" aria-hidden="true">E</span>
-          <span class="brand-copy">ENACTUS EC<small>ENGINEERING COLLEGE</small></span>
-        </a>
+        <a class="footer-logo" href="#/" aria-label="Enactus EC — главная"><img src="assets/logo-centered-dark.svg" width="465" height="252" alt=""></a>
         <p class="footer-statement">Студенты создают решения для жизни.</p>
         <div class="footer-column"><h2>Разделы</h2><a href="#/team">Команда</a><a href="#/projects">Проекты</a><a href="#/achievements">Достижения</a><a href="#/contacts">Контакты</a></div>
         <div class="footer-column"><h2>Направления</h2><a href="#/pr">PR</a><a href="#/hr">HR</a><a href="#/fundraising">Fundraising</a></div>
@@ -160,6 +189,7 @@ function homePage() {
             <a class="orbit-core" href="#/projects" data-projects-link aria-label="Все проекты"><b>4</b><span>проекта</span></a>
           </div>
         </div>
+        <div class="hero-bands" aria-hidden="true"><span class="band-yellow"></span><span class="band-base"></span><span class="band-shadow"></span><span class="band-gold"></span></div>
       </section>
       <section class="impact-strip" aria-label="Enactus EC в цифрах">
         <div class="container impact-grid">
@@ -249,11 +279,7 @@ function homePage() {
 }
 
 function teamPage() {
-  const leaders = [
-    ['У', 'Улук', 'Капитан команды'],
-    ['А', 'Адина', 'Вице-капитан'],
-    ['У', 'Умай', 'Вице-капитан'],
-  ];
+  const leaders = [['У', 'captain'], ['О', 'viceOyatullokh']];
   return `
     <main id="main" class="animate-in">
       <section class="page-hero"><div class="container"><span class="eyebrow">Люди Enactus EC</span><h1>Команда, которая превращает идеи в действия.</h1><p class="lead">Студенты инженерного колледжа и университета объединяются, чтобы учиться, сотрудничать и создавать полезные проекты.</p></div></section>
@@ -263,13 +289,13 @@ function teamPage() {
         </figure>
         <section class="leadership-chart" aria-label="Структура команды" data-reveal>
           <div class="advisor-branches"><article><span>БИЗНЕС-АДВАЙЗЕР</span><button class="advisor-name" type="button" data-advisor="business" aria-haspopup="dialog">${advisorProfiles.business.name}<span aria-hidden="true">↗</span></button></article><article><span>АКАДЕМИЧЕСКИЙ АДВАЙЗЕР</span><button class="advisor-name" type="button" data-advisor="academic" aria-haspopup="dialog">${advisorProfiles.academic.name}<span aria-hidden="true">↗</span></button></article></div>
-          <div class="leadership-root"><span class="structure-level">КАПИТАН</span><strong>Улук</strong><small>Общее направление команды</small></div>
-          <div class="leadership-branches"><article><span class="structure-level">ВИЦЕ-КАПИТАН</span><strong>Адина</strong><small>Координация команды</small></article><article><span class="structure-level">ВИЦЕ-КАПИТАН</span><strong>Умай</strong><small>Координация команды</small></article></div>
+          <div class="leadership-root"><span class="structure-level">КАПИТАН</span><strong>${personButton('captain')}</strong><small>Общее направление команды</small></div>
+          <div class="leadership-branches leadership-branches--single"><article><span class="structure-level">ВИЦЕ-КАПИТАН</span><strong>${personButton('viceOyatullokh')}</strong><small>Координация команды</small></article></div>
           <div class="structure-team"><span class="structure-level">НАПРАВЛЕНИЯ И ПРОЕКТЫ</span><div><a href="#/pr">PR</a><a href="#/hr">HR</a><a href="#/fundraising">Fundraising</a><a href="#/projects">Проекты</a></div><p>Участники — студенты инженерного колледжа и университета.</p></div>
           <dialog class="advisor-dialog" data-advisor-dialog aria-labelledby="advisor-dialog-title"><button class="advisor-dialog-close" type="button" data-advisor-close aria-label="Закрыть">×</button><span class="eyebrow" data-advisor-role></span><h2 id="advisor-dialog-title" data-advisor-title></h2><div class="advisor-dialog-details" data-advisor-details></div></dialog>
         </section>
-        <div class="section-heading"><div><span class="eyebrow">Руководство</span><h2>Студенческое лидерство</h2></div><p>Капитан и вице-капитаны помогают команде двигаться к общим целям.</p></div>
-        <div class="team-strip">${leaders.map(([initial, name, role]) => `<article class="team-card"><div class="avatar" aria-hidden="true">${initial}</div><h3>${name}</h3><p>${role}</p></article>`).join('')}</div>
+        <div class="section-heading"><div><span class="eyebrow">Руководство</span><h2>Студенческое лидерство</h2></div><p>Капитан и вице-капитан помогают команде двигаться к общим целям.</p></div>
+        <div class="team-strip">${leaders.map(([initial, key]) => `<article class="team-card"><div class="avatar" aria-hidden="true">${initial}</div><h3>${personButton(key)}</h3><p>${advisorProfiles[key].role}</p></article>`).join('')}</div>
       </div></section>
       <section class="section" style="padding-top:0"><div class="container cta-band"><div><span class="eyebrow">Хочешь присоединиться?</span><h2>Узнай, как связаться с командой.</h2></div><a class="button button-primary" href="#/contacts">Контакты <span aria-hidden="true">↗</span></a></div></section>
     </main>`;
@@ -284,14 +310,9 @@ const departmentInfo = {
     note: 'Фамилии участников добавим, когда команда их предоставит.',
     roles: [
       {
-        name: 'Оятуллох',
-        role: 'Координатор медиа-отдела',
-        duties: ['Распределяет задачи, следит за сроками и согласует материалы перед публикацией.', 'Проводит короткие еженедельные встречи и помогает решать организационные вопросы.', 'Связывает медиа-отдел с капитаном и остальной командой.', 'Координирует подготовку презентаций Enactus EC.'],
-      },
-      {
         name: 'Эрбол',
-        role: 'Заместитель координатора · отчётность',
-        duties: ['Поддерживает работу отдела и помогает распределять задачи.', 'Следит за ходом работы и сроками, когда координатора нет.', 'Собирает данные об охватах, подписчиках, публикациях и мероприятиях.', 'Готовит отчёты и презентационные материалы.'],
+        role: 'Координатор медиа-отдела',
+        duties: ['Распределяет задачи, следит за сроками и согласует материалы перед публикацией.', 'Проводит короткие еженедельные встречи и помогает решать организационные вопросы.', 'Связывает медиа-отдел с капитаном и остальной командой.', 'Собирает данные об охватах, подписчиках, публикациях и мероприятиях, готовит отчёты и презентации.'],
       },
       {
         name: 'Арлан',
@@ -410,6 +431,19 @@ function saqtaOfferCard(offer) {
   </article>`;
 }
 
+function saqtaStores(extra = '') {
+  return `<div class="sk-stores ${extra}"><a class="sk-store" href="https://apps.apple.com/ru/app/sakta/id6836420543" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8s-1.9-.8-3.1-.8C6.8 7.2 5.3 8.1 4.5 9.6c-1.7 2.9-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.1.8c1.3 0 2.1-1.2 2.9-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.7-1-2.7-3.9M14.1 5.6c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3"/></svg><span><small>Скачать</small>App Store</span></a><a class="sk-store" href="https://play.google.com/store/apps/details?id=kg.sakta.app" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5v17l9-8.5z" fill="#34d399"/><path d="m13 12 3.2 3L20 12.9c.8-.5.8-1.3 0-1.8L16.2 9z" fill="#facc15"/><path d="M4 3.5 13 12l3.2-3L5.4 2.8C4.8 2.5 4.3 2.8 4 3.5" fill="#60a5fa"/><path d="M4 20.5 13 12l3.2 3-10.8 6.2c-.6.3-1.1 0-1.4-.7" fill="#f87171"/></svg><span><small>Скачать</small>Google Play</span></a></div>`;
+}
+
+const saqtaFaq = [
+  ['Что лежит в боксе?', 'Еда, которую заведение не успело продать за день: выпечка, готовые блюда, десерты, продукты. Точный состав — сюрприз, а категория и примерная стоимость видны заранее.'],
+  ['Сколько это стоит?', 'Цена бокса — не меньше 100 сом и не больше половины стоимости его содержимого. То есть скидка всегда от 50%.'],
+  ['Как забрать заказ?', 'Приходите в заведение в указанное окно выдачи и покажите QR-код из приложения. Окно — от 30 минут до 3 часов, обычно вечером.'],
+  ['Можно ли отменить заказ?', 'Да, не позже чем за 2 часа до начала выдачи — деньги вернутся. Если бокс отменит само заведение, деньги вернутся автоматически.'],
+  ['Что если еда не понравилась?', 'В течение 24 часов после выдачи можно отправить жалобу с фото прямо из приложения — мы разберёмся.'],
+  ['Как стать партнёром?', 'Нажмите «Подать заявку», войдите по номеру телефона и заполните данные заведения. Проверка занимает 1–2 рабочих дня.'],
+];
+
 function saqtaAppPreview() {
   const tabs = [['nearby', '⌂', 'Рядом'], ['favorites', '♡', 'Избранное'], ['map', '⌖', 'Карта'], ['orders', '▢', 'Заказы'], ['profile', '♙', 'Профиль']];
   const offerList = saqtaOffers.filter((offer) => (saqtaScreen !== 'favorites' || saqtaFavorites.has(offer.id)) && (saqtaCategory === 'Все' || offer.type === saqtaCategory));
@@ -425,7 +459,7 @@ function saqtaAppPreview() {
   } else {
     screenContent = `<header class="saqta-app-header"><h2>Профиль</h2><p>Ваш вклад в сокращение пищевых отходов</p></header><div class="saqta-app-user"><span class="saqta-app-avatar">S</span><div><b>Гость Saqta</b><small>Демо-профиль</small></div><span>↗</span></div><h3 class="saqta-app-section-title">Ваш вклад</h3><div class="saqta-app-impact"><article><span>♧</span><b>0</b><small>боксов спасено</small></article><article><span>♨</span><b>0 кг</b><small>еды</small></article><article><span>◇</span><b>0 сом</b><small>сэкономлено</small></article><article><span>☁</span><b>0 кг</b><small>CO₂ не попало в атмосферу</small></article></div><div class="saqta-app-menu"><div>♧ <span>Уведомления</span><b>›</b></div><div>♡ <span>Избранное</span><b>›</b></div><div>Язык <span>Русский · Кыргызча</span><b>›</b></div></div><p class="saqta-app-demo-note">Профиль показан как часть концепта приложения.</p>`;
   }
-  return `<section class="saqta-app-showcase"><div class="container saqta-showcase-grid"><div class="saqta-showcase-copy"><span class="saqta-eyebrow"><i></i> Enactus EC · Бишкек</span><h1>Хорошая еда<br /><em>не пропадает.</em></h1><p class="saqta-lead">Saqta помогает кафе и пекарням продавать остатки свежей еды, а студентам и горожанам — забирать их со скидкой.</p><div class="saqta-showcase-points"><span><b>50%+</b> скидка на боксы</span><span><b>15%</b> комиссия только с продажи</span><span><b>0 сом</b> за подключение кафе</span></div><a class="saqta-button saqta-scroll-link" href="#saqta-how-it-works">Узнать о проекте <span aria-hidden="true">↓</span></a></div><div class="saqta-app-demo"><div class="saqta-app-topline"><span class="saqta-app-brand"><span class="saqta-app-brand-mark">♧</span> SAQTA</span><span class="saqta-app-location">Бишкек <b>⌄</b></span></div><div class="saqta-app-content">${screenContent}</div><nav class="saqta-app-nav" aria-label="Разделы демо-приложения">${tabs.map(([id, icon, label]) => `<button type="button" data-saqta-screen="${id}" class="${saqtaScreen === id ? 'is-active' : ''} ${id === 'map' ? 'is-map-tab' : ''}" aria-current="${saqtaScreen === id ? 'page' : 'false'}"><span>${icon}</span><small>${label}</small></button>`).join('')}</nav></div></div></section>`;
+  return `<section class="saqta-app-showcase"><div class="container saqta-showcase-grid"><div class="saqta-showcase-copy"><span class="sk-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Бишкек · скидки от 50%</span><h1>Вкусная еда <em>без лишних потерь</em></h1><p class="saqta-lead">Пекарни, кафе и магазины продают то, что не успели продать за день, — боксами со скидкой от 50%. Вы экономите, а хорошая еда не пропадает.</p>${saqtaStores()}<div class="sk-hero-actions"><a class="sk-btn" href="https://sakta.aprd.kg/login" target="_blank" rel="noreferrer">Стать партнёром <span aria-hidden="true">→</span></a><a class="sk-btn sk-btn--ghost saqta-scroll-link" href="#saqta-how-it-works">Как это работает</a></div><p class="sk-enactus">Проект Enactus EC · 04 / 04</p></div><div class="saqta-app-demo"><div class="saqta-app-topline"><span class="saqta-app-brand"><span class="saqta-app-brand-mark">♧</span> SAQTA</span><span class="saqta-app-location">Бишкек <b>⌄</b></span></div><div class="saqta-app-content">${screenContent}</div><nav class="saqta-app-nav" aria-label="Разделы демо-приложения">${tabs.map(([id, icon, label]) => `<button type="button" data-saqta-screen="${id}" class="${saqtaScreen === id ? 'is-active' : ''} ${id === 'map' ? 'is-map-tab' : ''}" aria-current="${saqtaScreen === id ? 'page' : 'false'}"><span>${icon}</span><small>${label}</small></button>`).join('')}</nav></div></div></section>`;
 }
 
 function ecoBrewPage() {
@@ -531,40 +565,126 @@ function ecoBrewPage() {
       <section class="eco-cta"><div class="container eco-cta-inner"><div><span class="eyebrow">EcoBrew · Enactus EC</span><h2>Каждому ресурсу — второй шанс.</h2></div><a class="button button-primary" href="#/contacts">Связаться с командой <span aria-hidden="true">↗</span></a></div></section>
     </main>`;
 }
-function easyGoPage() {
-  const sections = [
-    ['Транспортная перегрузка Бишкека', 2, '<p>По данным презентации, в городе более 700 000 автомобилей при пропускной способности около 350 000.</p><ul><li>До 60–65% машин перевозят только 1–2 человек.</li><li>Общественный транспорт перегружен, такси дорожает.</li></ul><p>Результат — постоянные пробки, потеря времени и рост расходов.</p>'],
-    ['Почему это важно', 3, '<p>Люди ежедневно теряют часы в пробках и больше тратят на топливо и транспорт. Это влияет на качество жизни, комфорт и здоровье. По оценке из презентации, до 30% загрязнения воздуха связано с транспортом.</p>'],
-    ['Совместные поездки', 4, '<p>EasyGo! соединяет водителей и пассажиров с совпадающими маршрутами. Водитель едет по своему маршруту, а приложение рассчитывает стоимость поездки. Для безопасности предусмотрены проверка пользователей и рейтинги.</p>'],
-    ['Как это работает', 5, '<ol><li>Водитель указывает маршрут.</li><li>Система находит совпадения.</li><li>Пассажир бронирует место.</li><li>Поездка проходит через приложение.</li><li>Пользователи оставляют отзывы.</li></ol>'],
-    ['Бизнес-модель', 6, '<p><strong>15–20 сом/км</strong> — стоимость поездки. <strong>3–5%</strong> — комиссия сервиса.</p><p>В презентации предусмотрены внутренняя валюта (токены) и быстрые безопасные транзакции. Пассажир платит меньше, водитель получает дополнительный доход.</p>'],
-    ['Обратная связь', null, '<ul><li>«Буду пользоваться, если дешевле такси».</li><li>«Важно, чтобы была проверка и безопасность».</li><li>«Готов делить поездку без лишних остановок».</li></ul><p>По итогам обратной связи команда добавила в концепцию верификацию через «Тундук», рейтинги и безопасную оплату.</p>'],
-    ['Влияние на город', 8, '<p>Проект нацелен на сокращение числа машин, пробок, выбросов CO₂ и транспортных расходов, а также на повышение мобильности. В презентации проект связан с ЦУР ООН №11 (устойчивые города) и №13 (борьба с изменением климата).</p>'],
-    ['Польза для пассажиров и водителей', 9, '<h3>Пассажирам</h3><p>По оценке команды, на 35–40% дешевле такси. В презентации указаны тарифы 15–20 сом/км у EasyGo! и 42 сом/км у такси. Среди ожидаемых преимуществ — скорость в часы пик и больший комфорт по сравнению с общественным транспортом.</p><h3>Водителям</h3><p>Компенсация затрат на топливо и дополнительный доход без отклонения от маршрута.</p>'],
-    ['План развития', 10, '<ol><li><strong>1–2 месяца</strong> — завершение MVP.</li><li><strong>3 месяца</strong> — пилотный запуск.</li><li><strong>6 месяцев</strong> — масштабирование.</li></ol><p>Далее — партнёрства, бонусные программы и выход в другие города. Сроки приведены по презентации.</p>'],
-    ['Команда', 11, '<ul><li>Айдин — управление проектом.</li><li>Оятилло — full-stack разработка.</li><li>Улукбек — маркетинг.</li><li>Камиль — дизайн.</li></ul><p>У команды есть исследование, прототип и сформированное понимание продукта.</p>'],
-  ];
+const easyGoFaq = [
+  ['Чем EasyGO отличается от такси?', 'Такси едет к вам, а потом везёт по вашему маршруту. В EasyGO водитель уже едет по своим делам и берёт попутчиков, которым в ту же сторону. Поэтому он не наматывает лишние километры, а вы платите фиксированную ставку за км.'],
+  ['Почему нужно подойти к машине?', 'Чтобы водитель не делал большой крюк. EasyGO подбирает точку посадки рядом с его маршрутом и заранее показывает, сколько до неё идти и когда подъедет машина.'],
+  ['Как считается цена?', '25 сом за километр вашего маршрута. Цена показывается до отправки заявки и не меняется из-за спроса. 85% получает водитель, 15% — комиссия сервиса.'],
+  ['Как стать водителем?', 'В приложении переключите тумблер на «Водитель», загрузите паспорт, водительское удостоверение, техпаспорт и фото машины, укажите марку, модель, цвет, госномер и число мест. После проверки документов можно публиковать маршрут.'],
+  ['Кто видит мои данные и где я нахожусь?', 'Водитель видит ваше имя, точку посадки и рейтинг. Вы видите имя водителя, машину, госномер и где она едет — только во время поездки. Геолокация используется, когда приложение открыто. Мы не продаём данные.'],
+  ['Где работает и на каких телефонах?', 'Сейчас — Бишкек. Android и iPhone. Русский, кыргызский и английский — переключаются в приложении.'],
+];
 
+function easyGoStores() {
+  return `<div class="eg-stores">
+    <a class="eg-store" href="https://play.google.com/store/apps/details?id=com.easygo.mobile" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5v17l9-8.5z" fill="#34d399"/><path d="m13 12 3.2 3L20 12.9c.8-.5.8-1.3 0-1.8L16.2 9z" fill="#facc15"/><path d="M4 3.5 13 12l3.2-3L5.4 2.8C4.8 2.5 4.3 2.8 4 3.5" fill="#60a5fa"/><path d="M4 20.5 13 12l3.2 3-10.8 6.2c-.6.3-1.1 0-1.4-.7" fill="#f87171"/></svg><span><small>Доступно в</small>Google Play</span></a>
+    <span class="eg-store is-soon" aria-label="Скоро в App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8s-1.9-.8-3.1-.8C6.8 7.2 5.3 8.1 4.5 9.6c-1.7 2.9-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.1.8c1.3 0 2.1-1.2 2.9-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.7-1-2.7-3.9M14.1 5.6c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3"/></svg><span><small>Скоро в</small>App Store</span></span>
+  </div>`;
+}
+
+function easyGoPage() {
+  const check = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.5 4 4 8-9"/></svg>';
+  const compare = ['Довезёт по городу', 'Водитель уже едет в вашу сторону', 'Цена за км известна до заказа', 'Один аккаунт — пассажир и водитель', 'Водитель зарабатывает на своей обычной дороге'];
   return `
-    <main id="main" class="easygo-page">
-      <section class="easygo-hero">
-        <div class="container easygo-layout">
-          <div>
-            <span>Enactus Engineering College</span>
-            <h1>Easy<span>Go!</span></h1>
-            <p>Сервис совместных поездок для снижения пробок и выбросов в Бишкеке.</p>
-            <a href="#/projects">Все проекты ↗</a>
+    <main id="main" class="easygo-page eg">
+      <section class="eg-hero">
+        <div class="container eg-hero-grid">
+          <div class="eg-hero-copy">
+            <div class="eg-brand"><img src="assets/easygo/logo.webp" width="96" height="96" alt=""><span>Easy<b>GO</b></span><em>Проект Enactus EC · 01 / 04</em></div>
+            <span class="eg-pill"><i aria-hidden="true"></i>Уже в Google Play · скоро в App Store</span>
+            <h1>Нужно ехать — найдите машину по пути.<span>Едете сами — возьмите попутчика.</span></h1>
+            <p class="eg-lead">Водитель публикует свой маршрут, EasyGO находит пассажиров, которым в ту же сторону. Вы подходите к машине, едете и платите <b>25 сом за км</b> — цена известна до заказа.</p>
+            ${easyGoStores()}
+            <ul class="eg-chips"><li>Бишкек</li><li>Один аккаунт — пассажир и водитель</li><li>RU · KG · EN</li></ul>
           </div>
-          <img src="assets/easygo/slide-1.webp" alt="Неоновая метка на маршруте EasyGo">
+          <div class="eg-phones">
+            <figure class="eg-phone eg-phone--back"><img src="assets/easygo/screen-passenger.webp" width="400" height="889" alt="Экран пассажира EasyGO: водитель приедет через 10 минут, машина и госномер"></figure>
+            <figure class="eg-phone eg-phone--front"><img src="assets/easygo/screen-driver.webp" width="400" height="889" alt="Экран водителя EasyGO: статус «Вы онлайн» и маршрут на карте Бишкека"></figure>
+            <div class="eg-float eg-float--price"><b>25 сом за км</b><span>цена видна до заказа</span></div>
+            <div class="eg-float eg-float--share"><b>85% — водителю</b><span>с каждой поездки</span></div>
+          </div>
         </div>
       </section>
-      ${sections.map(([title, slide, copy]) => `
-        <section class="easygo-section">
-          <div class="container easygo-layout ${slide ? '' : 'easygo-text-only'}">
-            <div><h2>${title}</h2>${copy}</div>
-            ${slide ? `<img src="assets/easygo/slide-${slide}.webp" alt="${slide === 4 || slide === 5 ? 'Экраны прототипа EasyGo' : ''}" loading="lazy">` : ''}
+
+      <section class="eg-section" id="eg-how">
+        <div class="container">
+          <div class="eg-head"><span class="eg-kicker">Как это работает</span><h2>Три шага — и вы уже едете.</h2><p>Не нужно ждать, пока машина приедет через весь город. EasyGO ищет водителей, которые и так едут в вашу сторону.</p></div>
+          <div class="eg-steps">
+            <article><span>01</span><h3>Водитель публикует маршрут</h3><p>Откуда и куда он едет и сколько свободных мест. Статус «онлайн» — только когда ему удобно.</p></article>
+            <article><span>02</span><h3>EasyGO находит попутчиков</h3><p>Система сверяет направление, точки посадки и высадки рядом с маршрутом и время подачи. Пассажир видит машины, цену и рейтинг.</p></article>
+            <article><span>03</span><h3>Пассажир подходит к машине</h3><p>Водитель принимает заявку, дальше — чат и поездка на карте в реальном времени. После поездки — взаимная оценка.</p></article>
           </div>
-        </section>`).join('')}
+        </div>
+      </section>
+
+      <section class="eg-section">
+        <div class="container eg-why">
+          <div class="eg-head"><span class="eg-kicker">Почему это другое</span><h2>Такси везёт вас. EasyGO — едет с вами по пути.</h2><p>Машина, которая и так едет в вашу сторону, не делает лишних километров. Поэтому цена честная, а водитель зарабатывает на дороге, которую всё равно проезжает.</p></div>
+          <div class="eg-compare" role="table" aria-label="Сравнение такси и EasyGO">
+            <div class="eg-compare-row eg-compare-head" role="row"><span role="columnheader"></span><span role="columnheader">Такси</span><span role="columnheader">EasyGO</span></div>
+            ${compare.map((row, i) => `<div class="eg-compare-row" role="row"><span role="rowheader">${row}</span><span role="cell">${i === 0 ? check : '<em aria-label="нет">—</em>'}</span><span role="cell" class="is-eg">${check}</span></div>`).join('')}
+          </div>
+        </div>
+      </section>
+
+      <section class="eg-section" id="eg-plans">
+        <div class="container">
+          <div class="eg-head eg-head--center"><span class="eg-kicker">Цены</span><h2>Платите за километры, а не за спрос.</h2><p>Одна ставка за километр для всех. Регистрация и поиск машин — бесплатно.</p></div>
+          <div class="eg-km" role="group" aria-label="Длина поездки"><button type="button" data-eg-km="5" aria-pressed="true">5 км</button><button type="button" data-eg-km="10" aria-pressed="false">10 км</button><span>25 сом / км</span></div>
+          <div class="eg-plans">
+            <article class="eg-plan">
+              <h3>Пассажир</h3>
+              <p class="eg-price"><b data-eg-passenger>125</b> сом</p>
+              <small>За поездку <span data-eg-distance>5</span> км · цена видна до заказа</small>
+              <ul><li>Машины, которые едут в вашу сторону</li><li>Цена, время подачи и рейтинг водителя заранее</li><li>Чат с водителем и поездка на карте</li><li>Сохранённые адреса: «Дом», «Работа»</li></ul>
+              <button class="eg-btn" type="button" data-eg-scroll="eg-download">Скачать бесплатно</button>
+            </article>
+            <article class="eg-plan is-driver">
+              <h3>Водитель <small>Зарабатывайте по пути</small></h3>
+              <p class="eg-price"><b data-eg-driver>106</b> сом вам</p>
+              <small>85% стоимости · комиссия сервиса 15%</small>
+              <ul><li>Публикуете свой маршрут — берёте попутчиков</li><li>Сами принимаете или отклоняете заявки</li><li>Не больше 3 пассажиров — удобно и водителю, и попутчикам</li><li>Выходите «онлайн», когда удобно</li><li>История поездок и рейтинг</li></ul>
+              <button class="eg-btn eg-btn--light" type="button" data-eg-scroll="eg-download">Стать водителем</button>
+            </article>
+          </div>
+          <p class="eg-note">Пример расчёта. Итоговая цена считается по маршруту и показывается до отправки заявки.</p>
+        </div>
+      </section>
+
+      <section class="eg-section">
+        <div class="container eg-story">
+          <div class="eg-head"><span class="eg-kicker">Зачем Бишкеку EasyGO</span><h2>Меньше пустых мест — меньше пробок.</h2><p>Идея проекта выросла из исследования команды Enactus EC о транспорте Бишкека.</p></div>
+          <div class="eg-facts">
+            <article><b>700 000+</b><span>автомобилей в городе при пропускной способности около 350 000</span></article>
+            <article><b>60–65%</b><span>машин везут только 1–2 человек</span></article>
+            <article><b>до 30%</b><span>загрязнения воздуха связано с транспортом</span></article>
+          </div>
+          <p class="eg-impact">Совместные поездки сокращают число машин на дорогах, пробки, выбросы CO₂ и расходы на транспорт. Проект связан с целями устойчивого развития ООН №11 «Устойчивые города» и №13 «Борьба с изменением климата».</p>
+          <div class="eg-team"><h3>Команда проекта</h3><ul><li><b>Айдин</b>управление проектом</li><li><b>Оятилло</b>full-stack разработка</li><li><b>Улукбек</b>маркетинг</li><li><b>Камиль</b>дизайн</li></ul></div>
+        </div>
+      </section>
+
+      <section class="eg-section" id="eg-faq">
+        <div class="container eg-faq-grid">
+          <div class="eg-head"><span class="eg-kicker">FAQ</span><h2>Что спрашивают чаще всего.</h2><p>Ответим в Instagram или по почте — обычно в течение дня.</p></div>
+          <div class="eg-faq">${easyGoFaq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
+        </div>
+      </section>
+
+      <section class="eg-section eg-final" id="eg-download">
+        <div class="container">
+          <div class="eg-cta">
+            <img src="assets/easygo/logo.webp" width="96" height="96" alt="">
+            <h2>Установите EasyGO и поезжайте по пути.</h2>
+            <p>Один аккаунт — и пассажир, и водитель. Регистрация по номеру телефона займёт минуту.</p>
+            ${easyGoStores()}
+          </div>
+          <div class="eg-contacts">
+            <a href="https://www.instagram.com/easygo_kg_/" target="_blank" rel="noreferrer"><small>Написать в Instagram</small>@easygo_kg_ ↗</a>
+            <a href="mailto:easygo.com.kg@gmail.com"><small>Email · для пассажиров, водителей и партнёров</small>easygo.com.kg@gmail.com</a>
+            <a href="https://easygo-kg.vercel.app/" target="_blank" rel="noreferrer"><small>Официальный сайт</small>easygo-kg.vercel.app ↗</a>
+          </div>
+        </div>
+      </section>
     </main>`;
 }
 
@@ -577,38 +697,95 @@ function projectPage(key) {
       <main id="main" class="animate-in saqta-page">
         ${saqtaAppPreview()}
 
-        <section class="saqta-problem">
-          <div class="container saqta-intro-grid">
-            <div><span class="saqta-kicker">Зачем нужен Saqta</span><h2>Свежая еда остаётся.<br />Польза может остаться тоже.</h2></div>
-            <div><p>К закрытию в кофейнях и пекарнях остаются свежие продукты и выпечка. Заведения списывают их, а горожане — особенно студенты — ищут вкусную еду по доступной цене.</p><p class="saqta-muted">Saqta помогает найти друг друга: заведения возвращают часть выручки, покупатели забирают боксы со скидкой.</p></div>
-          </div>
-        </section>
+        <div class="sk-marquee" aria-hidden="true"><div>${'<span>Бишкек · скидки от 50%</span><b>✦</b><span>Sakta</span><b>✦</b>'.repeat(6)}</div></div>
 
-        <section class="saqta-how" id="saqta-how-it-works">
+        <section class="sk-section sk-boxes">
           <div class="container">
-            <div class="saqta-section-heading"><div><span class="saqta-kicker">Путь заказа</span><h2>Четыре шага — и бокс у тебя.</h2></div><p>Заказ и оплата проходят в приложении, получение — в выбранном заведении.</p></div>
-            <div class="saqta-steps"><article><span>01</span><div aria-hidden="true">⌖</div><h3>Найти рядом</h3><p>Открыть карту или ленту и выбрать кофейню либо пекарню поблизости.</p></article><article><span>02</span><div aria-hidden="true">▣</div><h3>Забронировать бокс</h3><p>Выбрать бокс-сюрприз со свежими продуктами и скидкой от 50%.</p></article><article><span>03</span><div aria-hidden="true">↗</div><h3>Оплатить онлайн</h3><p>Оформить заказ и оплатить его прямо в приложении.</p></article><article><span>04</span><div aria-hidden="true">▦</div><h3>Забрать по QR</h3><p>Прийти в указанное время, показать QR-код и получить заказ без очереди.</p></article></div>
-            <div class="saqta-mvp-note"><span class="saqta-mvp-check">✓</span><p><b>В MVP уже есть онлайн-оплата и получение заказа по QR-коду.</b><br />Сейчас команда готовится проверить сервис в реальных заведениях.</p></div>
+            <div class="sk-head"><span class="sk-kicker">Боксы рядом</span><h2>Сегодня вечером в Бишкеке.</h2><p>Пример того, как выглядят предложения в приложении: заведение, окно выдачи и цена со скидкой.</p></div>
+            <div class="sk-box-grid">
+              ${[['bakery', 'Пекарня', 'Пакет выпечки', '20:00–21:30', 450, 150, '−67%', 'Сдобные булочки на противне'], ['coffee', 'Кофейня', 'Кофейный бокс', '21:00–22:00', 600, 200, '−67%', 'Круассаны с фисташкой на витрине'], ['ashkana', 'Ашкана', 'Бокс готовой еды', '19:00–20:30', 520, 180, '−65%', 'Выпечка в корзинах на витрине']].map(([img, place, name, time, old, price, off, alt]) => `<article class="sk-box"><figure><img src="assets/saqta/box-${img}.webp" width="640" height="300" alt="${alt}" loading="lazy"><span>${off}</span></figure><div><small>${place} · ${time}</small><h3>${name}</h3><p><s>${old}</s> <b>${price} сом</b></p></div></article>`).join('')}
+            </div>
+            <ul class="sk-cats"><li>Выпечка</li><li>Готовая еда</li><li>Десерты</li><li>Кофе</li><li>Продукты</li><li class="is-accent">от −50%</li></ul>
           </div>
         </section>
 
-        <section class="saqta-model">
-          <div class="container saqta-model-grid"><div><span class="saqta-kicker">Модель проекта</span><h2>Просто для кафе.<br />Выгодно для покупателя.</h2><p>Подключение заведений бесплатное, абонентской платы нет. Saqta получает комиссию только с проданного заказа.</p></div><div class="saqta-model-cards"><article><span>Для партнёров</span><strong>0 сом</strong><p>Подключение без платы и подписки.</p></article><article><span>С продажи</span><strong>15%</strong><p>Комиссия Saqta с каждого заказа.</p></article><article><span>Для покупателей</span><strong>−50%+</strong><p>Скидка на бокс перед закрытием.</p></article></div></div>
-        </section>
-
-        <section class="saqta-proof">
+        <section class="sk-section sk-how" id="saqta-how-it-works">
           <div class="container">
-            <div class="saqta-section-heading"><div><span class="saqta-kicker">Проверка идеи</span><h2>Что команда уже узнала.</h2></div><p>Результаты опроса жителей Бишкека, проведённого командой проекта.</p></div>
-            <div class="saqta-stats"><article><strong>420</strong><span>жителей участвовали в опросе</span></article><article><strong>90%</strong><span>поддержали идею Saqta</span></article><article><strong>84%</strong><span>готовы покупать бокс за 200 сомов</span></article><article><strong>126</strong><span>потенциальных заведений в базе для обхода</span></article></div>
-            <p class="saqta-data-note">Данные опроса и базы заведений предоставлены командой Saqta.</p>
+            <div class="sk-head sk-head--center"><span class="sk-kicker">Как это работает</span><h2>Четыре шага до вкусной находки.</h2></div>
+            <div class="sk-steps">
+              <article><span>01</span><div class="sk-step-art"><b>150</b><b>200</b><b>180</b><i></i></div><h3>Найдите бокс рядом</h3><p>Список и карта заведений вокруг вас с боксами на сегодня.</p></article>
+              <article><span>02</span><div class="sk-step-art sk-step-art--pay"><small>Бронь 09:58</small><b>Оплатить 150 сом</b></div><h3>Забронируйте и оплатите</h3><p>Бронь держится 10 минут — оплатите прямо в приложении.</p></article>
+              <article><span>03</span><div class="sk-step-art sk-step-art--code"><small>Код выдачи</small><b>482 913</b></div><h3>Заберите по QR-коду</h3><p>Приходите в окно выдачи и покажите код — всё быстро.</p></article>
+              <article><span>04</span><div class="sk-step-art sk-step-art--done"><small>Вы сэкономили</small><b>300 сом</b></div><h3>Наслаждайтесь</h3><p>Что внутри — сюрприз от заведения, а цена — минимум вдвое ниже.</p></article>
+            </div>
           </div>
         </section>
 
-        <section class="saqta-next">
-          <div class="container saqta-next-grid"><div><span class="saqta-kicker">Следующий этап</span><h2>От MVP — к первым точкам в Бишкеке.</h2><p>Сейчас команда планирует лично обойти заведения из базы, договориться с первыми партнёрами и провести первые реальные продажи.</p></div><div class="saqta-next-list"><div><b>01</b><span>Посетить 126 потенциальных заведений</span></div><div><b>02</b><span>Подключить первые кофейни и пекарни</span></div><div><b>03</b><span>Провести первые продажи и измерить результат</span></div><div><b>04</b><span>Посчитать килограммы еды, спасённой от списания</span></div></div></div>
+        <section class="sk-section sk-save">
+          <div class="container sk-save-grid">
+            <div class="sk-head"><span class="sk-kicker">Сколько это экономит</span><h2>Платите меньше половины.</h2><p>Пример: пакет выпечки в пекарне. Цена бокса — всегда не больше половины его обычной стоимости.</p></div>
+            <div class="sk-bars" aria-label="Обычная цена 450 сом, с Sakta 150 сом">
+              <div><span>Обычно</span><i style="--w:100%"></i><b>450 сом</b></div>
+              <div class="is-sakta"><span>С Sakta</span><i style="--w:33.3%"></i><b>150 сом</b></div>
+              <p><strong>−67%</strong> · вы экономите 300 сом</p>
+            </div>
+          </div>
         </section>
 
-        <section class="saqta-bottom"><div class="container saqta-bottom-inner"><div><span class="saqta-kicker">Saqta · Enactus EC</span><h2>Каждый бокс — меньше еды впустую.</h2><p>Хочешь подключить заведение или узнать о проекте? Свяжись с командой.</p></div><a class="saqta-button" href="#/contacts">Связаться с командой <span aria-hidden="true">↗</span></a></div></section>
+        <section class="sk-section sk-why">
+          <div class="container">
+            <div class="sk-head"><span class="sk-kicker">Зачем это нужно</span><h2>Выгодно вам, бережно к еде.</h2></div>
+            <div class="sk-why-grid">
+              <article><b>−50%</b><h3>Скидка от 50%</h3><p>Бокс всегда стоит не больше половины его обычной цены.</p></article>
+              <article><b>♻</b><h3>Меньше выброшенной еды</h3><p>Свежая еда находит покупателя, а не отправляется в мусор.</p></article>
+              <article><b>⌖</b><h3>Рядом и вовремя</h3><p>Заведения у дома или работы, удобное окно выдачи вечером.</p></article>
+            </div>
+            <p class="sk-fao">По оценке ФАО ООН, в мире теряется или выбрасывается около <b>трети</b> всей произведённой еды.</p>
+          </div>
+        </section>
+
+        <section class="sk-section sk-sides">
+          <div class="container">
+            <div class="sk-head sk-head--center"><span class="sk-kicker">Для всех</span><h2>Две стороны, одно приложение.</h2></div>
+            <div class="sk-sides-grid">
+              <article><h3>Покупателям</h3><ul><li>Еда из любимых мест со скидкой от 50%</li><li>Оплата в приложении и выдача по QR-коду</li><li>Отмена не позже чем за 2 часа до выдачи — с возвратом денег</li><li>Жалоба в течение 24 часов, если что-то не так</li></ul></article>
+              <article class="is-green"><h3>Заведениям</h3><ul><li>Выручка с того, что раньше списывалось</li><li>Новые гости, которые потом возвращаются</li><li>Расписание: боксы публикуются сами каждый день</li><li>Кабинет на телефоне: заказы, выдача по QR, статистика</li></ul></article>
+            </div>
+          </div>
+        </section>
+
+        <section class="sk-section sk-partners">
+          <div class="container sk-partner-grid">
+            <div class="sk-head"><span class="sk-kicker">Для ресторанов, кафе и пекарен</span><h2>Ваши излишки — это выручка.</h2><p>Подключение бесплатное. Вы сами решаете, сколько боксов, по какой цене и когда их выдавать.</p>
+              <div class="sk-hero-actions"><a class="sk-btn" href="https://sakta.aprd.kg/login" target="_blank" rel="noreferrer">Подать заявку <span aria-hidden="true">→</span></a><a class="sk-btn sk-btn--ghost" href="https://sakta.aprd.kg/login" target="_blank" rel="noreferrer">Войти в кабинет</a></div></div>
+            <ol class="sk-partner-steps"><li><b>1</b><span>Подайте заявку — 5 минут</span></li><li><b>2</b><span>Мы проверим её за 1–2 рабочих дня</span></li><li><b>3</b><span>Публикуйте боксы и принимайте заказы</span></li></ol>
+            <div class="sk-model"><article><span>Подключение</span><strong>0 сом</strong><p>Без платы и подписки.</p></article><article><span>С продажи</span><strong>15%</strong><p>Комиссия только с проданного заказа.</p></article><article><span>Для покупателя</span><strong>−50%+</strong><p>Скидка на каждый бокс.</p></article></div>
+          </div>
+        </section>
+
+        <section class="sk-section sk-proof">
+          <div class="container">
+            <div class="sk-head"><span class="sk-kicker">Проверка идеи · Enactus EC</span><h2>С чего начинала команда.</h2><p>Перед запуском команда провела опрос жителей Бишкека и собрала базу заведений.</p></div>
+            <div class="sk-stats"><article><strong>420</strong><span>жителей участвовали в опросе</span></article><article><strong>90%</strong><span>поддержали идею</span></article><article><strong>84%</strong><span>готовы покупать бокс за 200 сом</span></article><article><strong>126</strong><span>заведений в базе для подключения</span></article></div>
+          </div>
+        </section>
+
+        <section class="sk-section sk-faq-wrap">
+          <div class="container sk-faq-grid">
+            <div class="sk-head"><span class="sk-kicker">Вопросы</span><h2>Частые вопросы.</h2><p>Не нашли ответ? Напишите на <a href="mailto:sakta@aprd.kg">sakta@aprd.kg</a>.</p></div>
+            <div class="sk-faq">${saqtaFaq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
+          </div>
+        </section>
+
+        <section class="sk-final">
+          <div class="container">
+            <img src="assets/saqta/logo.svg" width="72" height="72" alt="">
+            <h2>Начните экономить на вкусной еде.</h2>
+            <p>Приложение Sakta — в App Store и Google Play.</p>
+            ${saqtaStores('is-center')}
+            <div class="sk-contacts"><a href="mailto:sakta@aprd.kg"><small>Связаться с нами</small>sakta@aprd.kg</a><a href="https://sakta.aprd.kg/" target="_blank" rel="noreferrer"><small>Официальный сайт</small>sakta.aprd.kg ↗</a><a href="https://sakta.aprd.kg/login" target="_blank" rel="noreferrer"><small>Для заведений</small>Кабинет партнёра ↗</a></div>
+          </div>
+        </section>
       </main>`;
   }
   if (key === 'keepo') {
@@ -831,6 +1008,14 @@ function render() {
     menu?.setAttribute('aria-expanded', 'false');
     menu?.setAttribute('aria-label', 'Открыть меню');
   }));
+  const themeSelect = document.querySelector('[data-theme-select]');
+  if (themeSelect) {
+    themeSelect.value = document.documentElement.dataset.themePreference || 'system';
+    themeSelect.addEventListener('change', () => {
+      try { localStorage.setItem('enactus-theme', themeSelect.value); } catch { /* Тема применяется и без хранилища. */ }
+      applyTheme(themeSelect.value);
+    });
+  }
   document.querySelectorAll('.keepo-scroll-link').forEach((link) => link.addEventListener('click', (event) => {
     event.preventDefault();
     document.querySelector('#keepo-directions')?.scrollIntoView({ behavior: 'smooth' });
@@ -844,8 +1029,8 @@ function render() {
   document.querySelectorAll('[data-advisor]').forEach((button) => button.addEventListener('click', () => {
     const profile = advisorProfiles[button.dataset.advisor];
     if (!profile || !advisorDialog) return;
-    advisorDialog.querySelector('[data-advisor-role]').textContent = profile.role;
-    advisorDialog.querySelector('[data-advisor-title]').textContent = profile.name;
+    advisorDialog.querySelector('[data-advisor-role]').textContent = profile.title || profile.role;
+    advisorDialog.querySelector('[data-advisor-title]').textContent = profile.fullName || profile.name;
     const details = advisorDialog.querySelector('[data-advisor-details]');
     details.replaceChildren();
     if (profile.details.length) {
@@ -860,13 +1045,22 @@ function render() {
       });
     } else {
       const note = document.createElement('p');
-      note.textContent = `${profile.summary}. Подробная информация появится после того, как команда добавит данные советника.`;
+      note.textContent = `${profile.summary}. Краткая история появится, когда команда добавит информацию.`;
       details.append(note);
     }
     advisorDialog.showModal();
   }));
   document.querySelector('[data-advisor-close]')?.addEventListener('click', () => advisorDialog?.close());
   advisorDialog?.addEventListener('click', (event) => { if (event.target === advisorDialog) advisorDialog.close(); });
+  document.querySelectorAll('[data-eg-scroll]').forEach((button) => button.addEventListener('click', () => document.getElementById(button.dataset.egScroll)?.scrollIntoView({ behavior: 'smooth' })));
+  document.querySelectorAll('[data-eg-km]').forEach((button) => button.addEventListener('click', () => {
+    const km = Number(button.dataset.egKm);
+    document.querySelectorAll('[data-eg-km]').forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+    const fare = km * 25;
+    document.querySelector('[data-eg-passenger]').textContent = fare;
+    document.querySelector('[data-eg-driver]').textContent = Math.floor(fare * 0.85);
+    document.querySelector('[data-eg-distance]').textContent = km;
+  }));
   document.querySelectorAll('[data-saqta-screen]').forEach((button) => button.addEventListener('click', () => {
     saqtaScreen = button.dataset.saqtaScreen;
     render();
@@ -910,6 +1104,12 @@ function render() {
   document.title = `${title} — Enactus EC`;
 }
 
+function applyTheme(preference) {
+  const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  document.documentElement.dataset.themePreference = preference;
+  document.documentElement.dataset.theme = preference === 'system' ? (dark ? 'dark' : 'light') : preference;
+}
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyTheme(document.documentElement.dataset.themePreference || 'system'));
 window.addEventListener('hashchange', render);
 document.addEventListener('keydown', (event) => {
   if (event.key !== 'Escape') return;
