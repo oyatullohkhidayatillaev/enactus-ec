@@ -3,19 +3,34 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0a0c0e" />
+    <meta name="theme-color" content="#fcfbf7" />
     <meta name="description" content="Enactus EC — студенческая команда инженерного колледжа. Узнайте о команде, её направлениях и проектах." />
     <title>Enactus EC — инженерный колледж</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff6b32'/%3E%3Cstop offset='1' stop-color='%23f7c52b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='36' font-weight='700' text-anchor='middle' fill='%230b0b0c'%3EE%3C/text%3E%3C/svg%3E" />
+    <meta name="claude:search" content="Многостраничный сайт студенческой команды Enactus EC инженерного колледжа: главная, команда, направления PR, HR и фандрайзинг, проекты easygo, EcoBrew, Keepo и Saqta, достижения и контакты. Светлый кремовый дизайн с золотым акцентом, тёмными баннерами и фото клуба, есть тёмная тема и переключение языков RU, KG и EN. Похож на сайт студенческой организации или клуба." />
+    <link rel="icon" type="image/svg+xml" href="assets/logo-centered-light.svg" />
     <meta property="og:title" content="Enactus EC — инженерный колледж" />
     <meta property="og:description" content="Студенты создают проекты, которые улучшают жизнь людей." />
     <meta property="og:type" content="website" />
+    <link rel="preload" href="assets/fonts/Roboto.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="assets/fonts/RobotoCondensed.ttf" as="font" type="font/ttf" crossorigin />
+    <script>
+      (() => {
+        let preference = 'system';
+        try {
+          const saved = localStorage.getItem('enactus-theme');
+          if (['light', 'dark', 'system'].includes(saved)) preference = saved;
+        } catch { /* Системная тема работает и без хранилища. */ }
+        const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.themePreference = preference;
+        document.documentElement.dataset.theme = preference === 'system' ? (dark ? 'dark' : 'light') : preference;
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@400;500;700;800&display=swap" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" />
+    <link rel="stylesheet" href="site.css" />
     <link rel="stylesheet" href="effects.css" />
-    <link rel="stylesheet" href="reference-design.css" />
+    <link rel="stylesheet" href="projects.css" />
     <script src="app.js" defer></script>
     <script src="language.js" defer></script>
     <script src="effects.js" defer></script>
