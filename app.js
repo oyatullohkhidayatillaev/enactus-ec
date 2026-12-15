@@ -522,7 +522,7 @@ function ecoBrewPage() {
 
       <section class="eco-section eco-team">
         <div class="container"><div class="eco-section-heading"><div><span class="eyebrow">Команда EcoBrew</span><h2>Люди за проектом.</h2></div><p>Участники и роли указаны в презентации.</p></div>
-          <div class="eco-team-grid"><article><span>AA</span><h3>Asylbekov Askar</h3><p>Дизайнер</p></article><article><span>BA</span><h3>Bolot kyzy Adina</h3><p>Маркетолог</p></article><article><span>SA</span><h3>Shaidullaeva Amina</h3><p>Контроль качества</p></article><article><span>AU</span><h3>Adisbek Umai</h3><p>Координатор проекта</p></article></div>
+          <div class="eco-team-grid"><article><img src="assets/enactus-ec-team.png" alt="Команда Enactus EC" loading="lazy"><h3>Сакматов Ашыр</h3><p>Участник проекта</p></article><article><img src="assets/enactus-ec-team.png" alt="Команда Enactus EC" loading="lazy"><h3>Алакулова Малика</h3><p>Участница проекта</p></article><article><img src="assets/enactus-ec-team.png" alt="Команда Enactus EC" loading="lazy"><h3>Каныбекова Айёлина</h3><p>Участница проекта</p></article></div>
         </div>
       </section>
 
