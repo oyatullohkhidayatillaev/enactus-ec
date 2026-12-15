@@ -44,7 +44,7 @@
 
   /* частицы-созвездие, реагирующие на мышь */
   const cv = mk('canvas', 'fx-canvas'); document.body.append(cv);
-  const cx = cv.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 1.5), COL = ['255,107,50', '247,197,43', '170,172,178'];
+  const cx = cv.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 1.5), COL = ['255,194,34', '188,133,28', '120,122,114'];
   let W, H, P = [];
   const spawn = () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .3, vy: (Math.random() - .5) * .3, r: Math.random() * 1.5 + .7, c: COL[Math.random() * 3 | 0] });
   const resize = () => { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); const n = Math.min(fine ? 90 : 38, Math.round(W * H / 19000)); while (P.length < n) P.push(spawn()); P.length = n; };
@@ -79,7 +79,7 @@
       const dx = p.x - m.sx, dy = p.y - m.sy, d = Math.hypot(dx, dy);
       if (d < 150 && d > 1) { p.x += dx / d * (150 - d) * .018; p.y += dy / d * (150 - d) * .018; }
       cx.fillStyle = `rgba(${p.c},.7)`; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.283); cx.fill();
-      if (m.seen && d < 170) { cx.strokeStyle = `rgba(255,140,60,${(1 - d / 170) * .45})`; cx.beginPath(); cx.moveTo(p.x, p.y); cx.lineTo(m.sx, m.sy); cx.stroke(); }
+      if (m.seen && d < 170) { cx.strokeStyle = `rgba(188,133,28,${(1 - d / 170) * .45})`; cx.beginPath(); cx.moveTo(p.x, p.y); cx.lineTo(m.sx, m.sy); cx.stroke(); }
       for (let j = i + 1; j < P.length; j++) {
         const q = P[j], ex = p.x - q.x, ey = p.y - q.y, e = ex * ex + ey * ey;
         if (e < 12100) { cx.strokeStyle = `rgba(${p.c},${(1 - Math.sqrt(e) / 110) * .2})`; cx.beginPath(); cx.moveTo(p.x, p.y); cx.lineTo(q.x, q.y); cx.stroke(); }
