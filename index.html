@@ -3,24 +3,42 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0a0c0e" />
+    <meta name="theme-color" content="#141517" />
     <meta name="description" content="Enactus EC — студенческая команда инженерного колледжа. Узнайте о команде, её направлениях и проектах." />
     <title>Enactus EC — инженерный колледж</title>
+    <meta name="claude:search" content="Многостраничный сайт студенческой команды Enactus EC инженерного колледжа: главная, команда, направления PR, HR и фандрайзинг, проекты easygo, EcoBrew, Keepo и Saqta, достижения и контакты. Светлый кремовый дизайн с золотым акцентом, тёмными баннерами и фото клуба, есть тёмная тема и переключение языков RU, KG и EN. Похож на сайт студенческой организации или клуба." />
+    <link rel="icon" type="image/svg+xml" href="assets/logo-centered-light.svg" />
     <meta property="og:title" content="Enactus EC — инженерный колледж" />
     <meta property="og:description" content="Студенты создают проекты, которые улучшают жизнь людей." />
     <meta property="og:type" content="website" />
+    <link rel="preload" href="assets/fonts/Roboto.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="assets/fonts/RobotoCondensed.ttf" as="font" type="font/ttf" crossorigin />
+    <script>
+      (() => {
+        let preference = 'dark';
+        try {
+          const saved = localStorage.getItem('enactus-theme');
+          if (['light', 'dark', 'system'].includes(saved)) preference = saved;
+        } catch { /* Системная тема работает и без хранилища. */ }
+        const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.themePreference = preference;
+        document.documentElement.dataset.theme = preference === 'system' ? (dark ? 'dark' : 'light') : preference;
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" />
+    <link rel="stylesheet" href="site.css?v=expo-cup-2" />
     <link rel="stylesheet" href="effects.css" />
     <link rel="stylesheet" href="projects.css" />
-    <link rel="stylesheet" href="team-and-expo.css" />
-    <script src="app.js" defer></script>
+    <link rel="stylesheet" href="motion.css" />
+    <link rel="stylesheet" href="refresh.css" />
+    <script src="app.js?v=ec-logo" defer></script>
     <script src="language.js" defer></script>
     <script src="effects.js" defer></script>
     <script src="project-effects.js" defer></script>
     <script src="extras.js" defer></script>
+    <script src="motion.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Перейти к содержимому</a>
