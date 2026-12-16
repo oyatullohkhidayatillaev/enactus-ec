@@ -47,7 +47,7 @@ const advisorProfiles = {
     summary: 'Координация команды',
     details: [
       { label: 'Знакомство с Enactus', value: 'Оятуллох учится на втором курсе Инженерного колледжа по специальности Software Engineering. Когда он поступил, команды Enactus в колледже ещё не было. Её основала мисс Жибек и пригласила студентов присоединиться. Оятуллох решил попробовать, чтобы получить практический опыт и научиться работать в команде.' },
-      { label: 'Путь от участника до вице-капитана', value: 'Он начинал как участник, затем стал координатором направления KFU, а позже возглавил PR-отдел: занимался съёмками и рассказывал о проектах и событиях команды. Оятуллох брался за новые задачи, доводил их до конца и подключался, когда коллегам нужна была помощь. Команда это оценила: ему доверили роль вице-капитана, а руководство PR-отделом он передал Эрболу.' },
+      { label: 'Путь от участника до вице-капитана', value: 'Он начинал как участник, затем стал координатором KFU — Кыргыз Футбол Юнион, а позже возглавил PR-отдел: занимался съёмками и рассказывал о проектах и событиях команды. Оятуллох брался за новые задачи, доводил их до конца и подключался, когда коллегам нужна была помощь. Команда это оценила: ему доверили роль вице-капитана, а руководство PR-отделом он передал Эрболу.' },
       { label: 'Работа в команде', value: 'Сейчас Оятуллох помогает капитану организовывать работу отделов. Вместе с координаторами он следит за ходом проектов и определяет, где нужна поддержка. Опыт в PR пригодился и в новой роли: на съёмках он научился ясно объяснять задумку, слушать предложения команды и вместе находить лучшее решение.' },
       { label: 'Увлечения', value: 'В свободное время Оятуллох играет в футбол и занимается армрестлингом. В армрестлинге он стал чемпионом Казахстана.' },
       { label: 'Тем, кто хочет вступить в Enactus', value: '«Я сам пришёл, чтобы набраться опыта. Если тебе интересно — приходи, первую задачу найдём вместе».' },
@@ -340,7 +340,7 @@ function teamPage() {
           <div class="advisor-branches"><article><span>БИЗНЕС-АДВАЙЗЕР</span><button class="advisor-name" type="button" data-advisor="business" aria-haspopup="dialog">${advisorProfiles.business.name}<span aria-hidden="true">↗</span></button></article><article><span>АКАДЕМИЧЕСКИЙ АДВАЙЗЕР</span><button class="advisor-name" type="button" data-advisor="academic" aria-haspopup="dialog">${advisorProfiles.academic.name}<span aria-hidden="true">↗</span></button></article></div>
           <div class="leadership-root"><span class="structure-level">КАПИТАН</span><strong>${personButton('captain')}</strong><small>Общее направление команды</small></div>
           <div class="leadership-branches leadership-branches--single"><article><span class="structure-level">ВИЦЕ-КАПИТАН</span><strong>${personButton('viceOyatullokh')}</strong><small>Координация команды</small></article></div>
-          <div class="structure-team"><span class="structure-level">НАПРАВЛЕНИЯ И ПРОЕКТЫ</span><div><a href="#/pr">PR</a><a href="#/hr">HR</a><a href="#/fundraising">Fundraising</a><a href="#/projects">Проекты</a></div><p>Участники — студенты инженерного колледжа и университета.</p></div>
+          <div class="structure-team"><span class="structure-level">НАПРАВЛЕНИЯ И ПРОЕКТЫ</span><div><a href="#/pr">PR</a><a href="#/hr">HR</a><a href="#/fundraising">Fundraising</a><a href="#/projects">Проекты</a><span>KFU · Кыргыз Футбол Юнион</span></div><p>Участники — студенты Engineering College.</p></div>
           <dialog class="advisor-dialog" data-advisor-dialog aria-labelledby="advisor-dialog-title"><button class="advisor-dialog-close" type="button" data-advisor-close aria-label="Закрыть">×</button><span class="eyebrow" data-advisor-role></span><h2 id="advisor-dialog-title" data-advisor-title></h2><div class="advisor-dialog-details" data-advisor-details></div></dialog>
         </section>
         <div class="section-heading"><div><span class="eyebrow">Руководство</span><h2>Студенческое лидерство</h2></div><p>Капитан и вице-капитан помогают команде двигаться к общим целям.</p></div>
@@ -368,6 +368,8 @@ const departmentInfo = {
         role: 'Видеограф и видеомонтажёр',
         duties: ['Снимает фото и видео о проектах, работе и результатах команды.', 'Монтирует Reels, короткие презентационные видео, интервью и видеоотчёты.', 'Подбирает кадры, добавляет музыку, титры и субтитры.', 'Проверяет готовые материалы и передаёт их координатору.'],
       },
+      { name: 'Молдагазиева Нурайым', role: 'Участница PR', duties: ['Участница PR-отдела.'] },
+      { name: 'Бакытов Арсен', role: 'Участник PR · проект Saqta', duties: ['Участник PR-отдела и проекта Saqta.'] },
     ],
   },
   hr: {
@@ -375,7 +377,7 @@ const departmentInfo = {
     fullName: 'Human Resources',
     intro: 'HR помогает участникам знакомиться с командой, взаимодействовать друг с другом и делиться обратной связью.',
     focus: 'Направление координирует внутреннюю работу HR, помогает участникам ориентироваться в командных задачах и поддерживает рабочее взаимодействие.',
-    note: 'Фамилии участников добавим позже, когда команда их предоставит.',
+    note: 'Состав HR-команды.',
     roles: [
       {
         name: 'Шрамко Злата-Ярослава',
@@ -386,11 +388,6 @@ const departmentInfo = {
         name: 'Таласбеков Алим',
         role: 'Deputy Coordinator',
         duties: ['Помогает координатору управлять работой отдела.', 'Поддерживает распределение и контроль задач.', 'Ведёт протоколы и отчёты по итогам встреч.', 'Передаёт важную информацию между координатором и участниками.'],
-      },
-      {
-        name: 'Нурмухаммед',
-        role: 'HR Specialist',
-        duties: ['Поддерживает рабочее взаимодействие и дисциплину в команде.', 'Проводит индивидуальные беседы, когда участникам нужна поддержка.', 'Помогает конструктивно разбирать спорные ситуации.', 'Работает с обращениями и обратной связью участников.'],
       },
       {
         name: 'Жапарова Анеля',
@@ -437,7 +434,7 @@ function fundraisingPage() {
       <section class="page-content"><div class="container">
         <div class="section-heading"><div><span class="eyebrow">Ресурсы и партнёрства</span><h2>Помогаем идеям двигаться вперёд.</h2></div><p>Устойчивые проекты требуют планирования, сотрудничества и ответственного отношения к ресурсам.</p></div>
         <div class="info-grid"><article class="info-card"><span class="eyebrow">Партнёрство</span><h3>Находить общие цели</h3><p>Искать организации и людей, которым близка идея проекта и сотрудничества со студентами.</p></article><article class="info-card"><span class="eyebrow">Ресурсы</span><h3>Поддерживать проекты</h3><p>Продумывать, какие ресурсы необходимы для развития инициатив команды.</p></article><article class="info-card"><span class="eyebrow">Планирование</span><h3>Работать прозрачно</h3><p>Планировать работу с партнёрами и ресурсами ответственно и понятно.</p></article></div>
-        <div class="placeholder-box">Это общее описание fundraising-направления. Партнёров, результаты, конкретные задачи и состав подразделения добавим после подтверждения командой.</div>
+        <section class="hr-team-section"><div class="section-heading"><div><span class="eyebrow">Partnerships, Finance & Fundraising</span><h2>Участники направления</h2></div></div><div class="role-grid"><article class="role-card role-card--lead"><header><span class="role-letter">А</span><div><h3>Абылкасымов Алым</h3><p>Координатор</p></div></header></article><article class="role-card"><header><span class="role-letter">Э</span><div><h3>Эркинова Гульнура</h3><p>Участница</p></div></header></article><article class="role-card"><header><span class="role-letter">А</span><div><h3>Алымбаева Лионора</h3><p>Участница</p></div></header></article><article class="role-card"><header><span class="role-letter">Б</span><div><h3>Бекешов Урмат</h3><p>Участник</p></div></header></article><article class="role-card"><header><span class="role-letter">А</span><div><h3>Алия Мамадалиева</h3><p>Участница</p></div></header></article></div></section>
         <div style="margin-top:2rem"><a class="button button-dark" href="#/contacts">Связаться с командой</a></div>
       </div></section>
       ${otherDirections('fundraising')}
