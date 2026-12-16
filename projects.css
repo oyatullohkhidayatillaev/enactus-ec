@@ -961,7 +961,7 @@ body:has(.saqta-page) { background: #f5f1e8; }
 
 /* ===== Адаптивность страниц проектов: телефоны, планшеты, ноутбуки, большие мониторы ===== */
 /* Полоса «Следующий проект» не берёт цвета из палитры страницы (на EcoBrew они светлые). */
-.fx-next { background: #202222; color: #fffdf7; }
+.fx-next { background: #0f1012; color: #f3f1ec; }
 /* Удобные для пальца ссылки (не меньше 44 px по высоте). */
 .card-link, .keepo-link, .related-project-card { min-height: 44px; }
 .card-link, .keepo-link { display: inline-flex; align-items: center; }
