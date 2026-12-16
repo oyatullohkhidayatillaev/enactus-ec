@@ -1,0 +1,152 @@
+@font-face{font-family:'Rubik';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/rf/rubik-cyrillic-ext-600-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:'Rubik';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/rf/rubik-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Rubik';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/rf/rubik-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Rubik';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/rf/rubik-cyrillic-ext-700-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:'Rubik';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/rf/rubik-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Rubik';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/rf/rubik-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Rubik';font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/rf/rubik-cyrillic-ext-800-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:'Rubik';font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/rf/rubik-cyrillic-800-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Rubik';font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/rf/rubik-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/rf/golos-text-cyrillic-ext-400-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/rf/golos-text-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/rf/golos-text-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/rf/golos-text-cyrillic-ext-500-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/rf/golos-text-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/rf/golos-text-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/rf/golos-text-cyrillic-ext-600-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/rf/golos-text-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/rf/golos-text-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/rf/golos-text-cyrillic-ext-700-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/rf/golos-text-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/rf/golos-text-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* =====================================================================
+   Enactus EC — обновлённый стиль: те же жёлтый и серо-чёрный,
+   но своя форма: мягкие скруглённые панели, круглые кнопки,
+   шрифты Rubik и Golos Text, без диагональных полос и треугольников.
+   ===================================================================== */
+:root {
+  --heading: 'Rubik', 'Golos Text', Arial, sans-serif;
+  --body: 'Golos Text', Arial, sans-serif;
+  --radius: 22px; --radius-small: 999px; --panel: 28px;
+}
+:root[data-theme="dark"] { --surface: #1d1e21; --border: #2d2f33; }
+body { font-size: 17px; }
+h1, h2, h3 { font-weight: 700; letter-spacing: -.02em; line-height: 1.06; }
+h1 { font-size: clamp(40px, 5.6vw, 76px); }
+h2 { font-size: clamp(30px, 3.6vw, 48px); }
+h3 { font-size: 24px; }
+
+/* Убираем элементы шаблона: полосы, треугольники, цветной разделитель */
+.hero-bands, .hero-chevrons { display: none !important; }
+.page-hero::before, .page-hero::after, .awards-teaser::before, .awards-teaser::after { content: none !important; }
+.section + .section { border-image: none; border-top: 0; }
+
+/* Подпись над заголовком — плашка с точкой */
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 7px 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text); font: 500 14px/1.2 var(--body); letter-spacing: 0; text-transform: none; }
+.eyebrow::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); }
+.section-heading h2::after { content: none; }
+
+/* Кнопки — круглые */
+.button { min-height: 50px; padding: 12px 26px; border-radius: 999px; font: 600 16px/1 var(--body); }
+.button > span[aria-hidden="true"] { display: inline-grid; place-items: center; width: 28px; height: 28px; margin-right: -12px; border-radius: 50%; background: color-mix(in srgb, currentColor 14%, transparent); }
+.nav-join { border-radius: 999px !important; }
+
+/* Главный экран — фото в скруглённой панели с отступом от краёв */
+.hero { margin: 12px clamp(8px, 1.2vw, 16px) 0; border-radius: var(--panel); overflow: hidden; }
+.hero .eyebrow { background: rgb(20 21 23 / 55%); border-color: rgb(255 255 255 / 14%); color: #f3f1ec; backdrop-filter: blur(8px); }
+.hero h1 span { color: var(--accent); }
+.orbit-node span { border-radius: 999px; }
+
+/* Цифры — отдельные плитки под первым экраном */
+.impact-strip { margin-top: 20px; }
+.impact-grid { gap: 14px; overflow: visible; background: transparent; color: var(--text); box-shadow: none; border-radius: 0; }
+.impact-grid article { padding: 26px 28px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.impact-grid article + article { border-left: 1px solid var(--border); }
+.impact-grid article:first-child { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.impact-grid article:first-child span { color: var(--on-accent); }
+.impact-grid strong { color: var(--accent); font: 800 clamp(46px, 4.8vw, 68px)/1 var(--heading); }
+.impact-grid article:first-child strong { color: var(--on-accent); }
+.impact-grid span { color: var(--muted); font-weight: 500; }
+
+/* Карточки — мягкие, с тонкой рамкой; жёлтое появляется при наведении */
+.project-card, .process-card, .principle-grid article, .join-steps article, .info-card, .contact-card, .award-card,
+.other-directions-grid a, .related-project-card, .faq-list details, .detail-aside, .leadership-chart, .story-panel {
+  border: 1px solid var(--border); border-radius: var(--radius) !important; background: var(--surface); box-shadow: none;
+}
+.project-card { border-bottom: 1px solid var(--border); transition: border-color .25s, translate .25s; }
+.project-card:hover { transform: none; translate: 0 -4px; border-color: var(--accent); box-shadow: none; }
+.process-card, .principle-grid article, .join-steps article { border-top: 1px solid var(--border); }
+.award-card { border-bottom: 1px solid var(--border); }
+.other-directions-grid a:hover, .related-project-card:hover, .contact-card:hover { box-shadow: none; border-color: var(--accent); }
+
+/* Номера — жёлтые кружки */
+.project-index, .process-index, .principle-grid span, .join-steps span {
+  width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%;
+  background: var(--accent); color: var(--on-accent); font: 700 16px/1 var(--heading);
+}
+.project-index { margin-bottom: auto; }
+.direction-number { color: var(--accent); font: 700 16px/1 var(--heading); }
+.process-card.m-reached { box-shadow: 0 0 0 1px var(--accent); }
+.process-card.m-reached .process-index { transform: scale(1.1); }
+.process-track { border-radius: 4px; }
+
+/* Плашка наград — панель с мягким жёлтым свечением */
+.awards-teaser { border: 1px solid var(--border); border-radius: var(--panel); background: radial-gradient(520px 260px at 100% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%), var(--surface); color: var(--text); }
+.awards-teaser h2 { color: var(--text); }
+.awards-teaser p { color: var(--muted); }
+
+/* Бегущая строка — капсулы */
+.marquee { border: 0; background: transparent; }
+.marquee-row { gap: 12px; padding-right: 12px; }
+.marquee-item { min-height: 0; margin-block: 18px; padding: 16px 26px; gap: 0; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); font: 600 clamp(18px, 1.8vw, 24px)/1 var(--heading); }
+.marquee-item:nth-child(even) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.marquee-item::after { content: none; }
+
+/* Направления — строки в общей панели */
+.direction-list { border: 1px solid var(--border); border-radius: var(--panel); overflow: hidden; background: var(--surface); }
+.direction-row { padding-inline: 24px; }
+.direction-row:last-child { border-bottom: 0; }
+.direction-row:hover, .direction-row:focus-visible { padding-inline: 32px; background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+
+/* О нас и призыв */
+.story-panel { border-radius: var(--panel) !important; }
+.story-art::after { content: none; }
+.story-stamp { border-radius: 18px; }
+.cta-band { border-radius: var(--panel); }
+.cta-band .eyebrow { background: rgb(0 0 0 / 10%); border-color: rgb(0 0 0 / 14%); color: var(--on-accent); }
+.cta-band .eyebrow::before { background: var(--on-accent); box-shadow: none; }
+
+/* Внутренние страницы — шапка-панель со свечением вместо треугольников */
+.page-hero { margin: 0 clamp(8px, 1.2vw, 16px); border-radius: var(--panel); background: radial-gradient(640px 320px at 92% 10%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 70%), var(--ink); }
+.page-hero .eyebrow { background: rgb(255 255 255 / 6%); border-color: rgb(255 255 255 / 12%); color: #f3f1ec; }
+.team-photo img, .expo-photo { border-radius: var(--panel) !important; }
+.team-photo img { box-shadow: none; }
+.expo-photo--main { border-bottom: 0; }
+.leadership-root { border-bottom: 0; }
+.leadership-root, .leadership-branches > *, .structure-team, .role-card { border-radius: var(--radius) !important; }
+.structure-team a { border-radius: 999px; }
+.role-letter { border-radius: 50%; }
+
+/* Подвал — тоже панель */
+.site-footer { margin: 0 clamp(8px, 1.2vw, 16px) 12px; border-radius: var(--panel); }
+
+/* Страницы проектов сохраняют свой стиль */
+:is(.ecobrew-page, .keepo-page, .saqta-page, .eg) { --heading: 'Roboto Condensed', Roboto, 'Arial Narrow', sans-serif; --body: Roboto, Arial, sans-serif; --radius: 10px; --radius-small: 6px; font-family: var(--body); }
+:is(.ecobrew-page, .keepo-page) :is(h1, h2, h3) { font-weight: 900; letter-spacing: -.025em; }
+:is(.ecobrew-page, .keepo-page, .saqta-page, .eg) .eyebrow { display: inline-block; padding: 0; border: 0; border-radius: 0; background: none; font: 700 13px/1.3 var(--body); letter-spacing: .1em; text-transform: uppercase; color: inherit; }
+:is(.ecobrew-page, .keepo-page, .saqta-page, .eg) .eyebrow::before { content: none; }
+
+@media (max-width: 760px) {
+  .impact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .impact-grid article { padding: 20px; }
+  .hero, .page-hero, .site-footer { margin-inline: 8px; }
+  .direction-row { padding-inline: 16px; }
+  .direction-row:hover { padding-inline: 18px; }
+}
+.process-card .process-index { display: grid; }
+.process-card.m-reached .process-index { transform-origin: 50% 50%; }
+.direction-title { font: 700 clamp(28px, 3.2vw, 44px)/1 var(--heading); overflow-wrap: anywhere; }
+.impact-grid strong, .direction-number { color: var(--accent-text); }
+.awards-teaser .eyebrow, .eyebrow { color: var(--text); }
+@media (max-width: 760px) { .hero-art .orbit { width: min(74%, 300px); } }
