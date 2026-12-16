@@ -102,6 +102,28 @@ function otherDirections(current) {
   return `<section class="other-directions"><div class="container"><div class="section-heading"><div><span class="eyebrow">Команда в действии</span><h2>Другие направления.</h2></div><a class="card-link" href="#/team">Структура команды ↗</a></div><div class="other-directions-grid">${directions.map(([key,title,description]) => `<a href="#/${key}"><span>${title}</span><small>${description}</small><b aria-hidden="true">↗</b></a>`).join('')}</div></div></section>`;
 }
 
+function headerLogo() {
+  // Сохраняем цвета сгибов, а надпись окрашиваем в цвет текста текущей темы.
+  // На исходном снимке жёлтый знак выделяется по разнице R и B, буквы — по B.
+  return `
+    <a class="brand" href="#/" aria-label="Enactus EC — главная">
+      <svg class="club-logo" viewBox="78 262 750 414" aria-hidden="true" focusable="false">
+        <defs>
+          <filter id="ec-header-logo" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+            <feColorMatrix in="SourceGraphic" result="emblem"
+              values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  1.85 0 -1.85 0 -0.01"/>
+            <feColorMatrix in="SourceGraphic" result="letters"
+              values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 1.7 0 -0.54"/>
+            <feFlood flood-color="currentColor"/>
+            <feComposite in2="letters" operator="in"/>
+            <feComposite in2="emblem" operator="over"/>
+          </filter>
+        </defs>
+        <image href="assets/enactus-ec.png" width="1080" height="1080" filter="url(#ec-header-logo)"/>
+      </svg>
+    </a>`;
+}
+
 function header(route) {
   const activeRoute = route.startsWith('project/') ? 'projects' : route.split('/')[0];
   const isDepartmentPage = ['pr', 'hr', 'fundraising'].includes(activeRoute);
@@ -109,8 +131,9 @@ function header(route) {
   return `
     <header class="site-header">
       <div class="header-inner">
-        <a class="brand" href="#/" aria-label="Enactus EC — главная">Enactus EC</a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Открыть меню">☰</button>
+        ${headerLogo()}
+        <label class="theme-toggle" title="Тема оформления"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg><select data-theme-select aria-label="Тема оформления"><option value="system">Как в системе</option><option value="light">Светлая</option><option value="dark">Тёмная</option></select></label>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Открыть меню"><span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span></button>
         <nav class="main-nav" id="main-nav" aria-label="Главная навигация">
           ${visibleNavItems.map(([label, path]) => `<a class="nav-link" href="#/${path}" ${activeRoute === path ? 'aria-current="page"' : ''}>${label}</a>`).join('')}
           <a class="nav-link nav-join" href="#/contacts">Связаться</a>
@@ -126,7 +149,7 @@ function footer() {
   return `
     <footer class="site-footer">
       <div class="container footer-grid">
-        <a class="footer-logo" href="#/" aria-label="Enactus EC — главная">Enactus EC</a>
+        <a class="footer-logo" href="#/" aria-label="Enactus EC — главная"><img src="assets/logo-centered-dark.svg" width="465" height="252" alt=""></a>
         <p class="footer-statement">Студенты создают решения для жизни.</p>
         <div class="footer-column"><h2>Разделы</h2><a href="#/team">Команда</a><a href="#/projects">Проекты</a><a href="#/achievements">Достижения</a><a href="#/contacts">Контакты</a></div>
         <div class="footer-column"><h2>Направления</h2><a href="#/pr">PR</a><a href="#/hr">HR</a><a href="#/fundraising">Fundraising</a></div>
@@ -216,14 +239,13 @@ const projectList = [
 ];
 
 function homePage() {
-  const projects = ['easygo', 'eco-brew', 'Keepo', 'Saqta'];
   return `
     <main id="main" class="animate-in">
       <section class="hero">
         <div class="container hero-grid">
           <div>
             <span class="eyebrow">Enactus Engineering College · Кыргызстан</span>
-            <h1>Создаём<br />решения, которые <span>двигают вперёд.</span></h1>
+            <h1>Создаём<br />решения, которые <span>двигают вперёд.<i class="hero-chevrons" aria-hidden="true"><b></b><b></b><b></b></i></span></h1>
             <p class="lead">Мы — студенческая команда Enactus EC. Создаём проекты, которые помогают улучшать жизнь людей и студентов.</p>
             <div class="hero-actions">
               <a class="button button-primary" href="#/projects">Наши проекты <span aria-hidden="true">↗</span></a>
@@ -239,6 +261,7 @@ function homePage() {
             <a class="orbit-core" href="#/projects" data-projects-link aria-label="Все проекты"><b>4</b><span>проекта</span></a>
           </div>
         </div>
+        <div class="hero-bands" aria-hidden="true"><span class="band-yellow"></span><span class="band-base"></span><span class="band-shadow"></span><span class="band-gold"></span></div>
       </section>
       <section class="impact-strip" aria-label="Enactus EC в цифрах">
         <div class="container impact-grid">
@@ -258,12 +281,8 @@ function homePage() {
           <a class="button button-primary" href="#/achievements">Наши достижения <span aria-hidden="true">↗</span></a>
         </div>
       </section>
-      <div class="ticker" aria-label="Кратко о команде">
-        <div class="container ticker-inner">
-          <span class="ticker-item"><b>01</b> Студенты колледжа и университета</span>
-          <span class="ticker-item"><b>02</b> Инженерное мышление</span>
-          <span class="ticker-item"><b>03</b> Проекты с пользой</span>
-        </div>
+      <div class="marquee" aria-label="Ценности Enactus EC">
+        <div class="marquee-track"><div class="marquee-row"><span class="marquee-item">Люди</span><span class="marquee-item">Планета</span><span class="marquee-item">Процветание</span><span class="marquee-item">Предпринимательские действия ради других</span><span class="marquee-item">Студенты колледжа и университета</span><span class="marquee-item">Инженерное мышление</span><span class="marquee-item">Проекты с пользой</span></div><div class="marquee-row" aria-hidden="true"><span class="marquee-item">Люди</span><span class="marquee-item">Планета</span><span class="marquee-item">Процветание</span><span class="marquee-item">Предпринимательские действия ради других</span><span class="marquee-item">Студенты колледжа и университета</span><span class="marquee-item">Инженерное мышление</span><span class="marquee-item">Проекты с пользой</span></div></div>
       </div>
       <section class="section department-section" id="directions">
         <div class="container">
@@ -285,7 +304,7 @@ function homePage() {
             <p>Познакомьтесь с проектами команды. Подробные описания и результаты добавим после подтверждения информации.</p>
           </div>
           <div class="project-grid">
-            ${projects.map((name, index) => `<a class="project-card" href="#/project/${name.toLowerCase()}"><span class="project-index">0${index + 1}</span><h3>${name}</h3><p>${name.toLowerCase() === 'saqta' ? 'Спасаем свежую еду и помогаем покупать её выгоднее.' : 'Познакомьтесь с проектом Enactus EC.'}</p><span class="card-link">О проекте <span aria-hidden="true">↗</span></span></a>`).join('')}
+            ${projectList.map(([id, name, text], index) => `<a class="project-card" href="#/project/${id}"><span class="project-index">0${index + 1}</span><h3>${name}</h3><p>${text}</p><span class="card-link">О проекте <span aria-hidden="true">↗</span></span></a>`).join('')}
           </div>
         </div>
       </section>
@@ -295,10 +314,13 @@ function homePage() {
             <div><span class="eyebrow">От замысла к действию</span><h2>Как идея становится проектом.</h2></div>
             <p>Понятный маршрут помогает связать важную задачу с работающим решением.</p>
           </div>
+          <div class="process-flow">
+          <div class="process-track" aria-hidden="true"><i></i></div>
           <div class="process-grid">
             <article class="process-card"><span class="process-index">01</span><h3>Замечаем задачу</h3><p>Разбираемся, кому и почему нужна помощь.</p></article>
             <article class="process-card"><span class="process-index">02</span><h3>Развиваем идею</h3><p>Обсуждаем, каким может быть полезное решение.</p></article>
             <article class="process-card"><span class="process-index">03</span><h3>Действуем вместе</h3><p>Работаем над проектом и делимся его развитием.</p></article>
+          </div>
           </div>
         </div>
       </section>
@@ -1071,6 +1093,14 @@ function render() {
     menu?.setAttribute('aria-expanded', 'false');
     menu?.setAttribute('aria-label', 'Открыть меню');
   }));
+  const themeSelect = document.querySelector('[data-theme-select]');
+  if (themeSelect) {
+    themeSelect.value = document.documentElement.dataset.themePreference || 'system';
+    themeSelect.addEventListener('change', () => {
+      try { localStorage.setItem('enactus-theme', themeSelect.value); } catch { /* Тема применяется и без хранилища. */ }
+      applyTheme(themeSelect.value);
+    });
+  }
   document.querySelectorAll('.keepo-scroll-link').forEach((link) => link.addEventListener('click', (event) => {
     event.preventDefault();
     document.querySelector('#keepo-directions')?.scrollIntoView({ behavior: 'smooth' });
@@ -1159,6 +1189,12 @@ function render() {
   document.title = `${title} — Enactus EC`;
 }
 
+function applyTheme(preference) {
+  const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  document.documentElement.dataset.themePreference = preference;
+  document.documentElement.dataset.theme = preference === 'system' ? (dark ? 'dark' : 'light') : preference;
+}
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyTheme(document.documentElement.dataset.themePreference || 'system'));
 window.addEventListener('hashchange', render);
 document.addEventListener('keydown', (event) => {
   if (event.key !== 'Escape') return;
