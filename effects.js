@@ -42,13 +42,19 @@
   }, { passive: true });
   document.addEventListener('pointerout', (e) => { const c = e.target.closest?.('.fx-card'); if (c && !c.contains(e.relatedTarget)) c.style.rotate = 'none'; });
 
-  /* частицы-созвездие, реагирующие на мышь */
+  /* поднимающиеся «шевроны» Enactus: маленькие треугольники летят вверх, как стрелка логотипа */
   const cv = mk('canvas', 'fx-canvas'); document.body.append(cv);
-  const cx = cv.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 1.5), COL = ['255,194,34', '188,133,28', '120,122,114'];
+  const cx = cv.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 1.5), COL = ['255,194,34', '255,154,85', '120,122,114'];
   let W, H, P = [];
-  const spawn = () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .3, vy: (Math.random() - .5) * .3, r: Math.random() * 1.5 + .7, c: COL[Math.random() * 3 | 0] });
-  const resize = () => { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); const n = Math.min(fine ? 90 : 38, Math.round(W * H / 19000)); while (P.length < n) P.push(spawn()); P.length = n; };
+  const spawn = (fresh) => ({ x: Math.random() * W, y: fresh ? Math.random() * H : H + 20, vx: (Math.random() - .5) * .12, vy: -(Math.random() * .35 + .12), s: Math.random() * 5 + 3, a0: -1.5708 + (Math.random() - .5) * .9, ph: Math.random() * 6.283, a: 0, c: COL[Math.random() * 3 | 0], fill: Math.random() < .55, o: Math.random() * .35 + .25 });
+  const resize = () => { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); const n = Math.min(fine ? 46 : 20, Math.round(W * H / 30000)); while (P.length < n) P.push(spawn(true)); P.length = n; };
   addEventListener('resize', resize); resize();
+  const tri = (p) => {
+    cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a); cx.beginPath();
+    cx.moveTo(p.s, 0); cx.lineTo(-p.s * .8, p.s * .75); cx.lineTo(-p.s * .35, 0); cx.lineTo(-p.s * .8, -p.s * .75); cx.closePath();
+    if (p.fill) { cx.fillStyle = `rgba(${p.c},${p.o})`; cx.fill(); } else { cx.strokeStyle = `rgba(${p.c},${p.o + .15})`; cx.lineWidth = 1.2; cx.stroke(); }
+    cx.restore();
+  };
 
   function frame() {
     requestAnimationFrame(frame);
@@ -72,18 +78,12 @@
       b.style.translate = `${b._tx.toFixed(2)}px ${b._ty.toFixed(2)}px`;
     });
     cx.clearRect(0, 0, W, H);
-    for (let i = 0; i < P.length; i++) {
-      const p = P[i]; p.x += p.vx; p.y += p.vy;
-      if (p.x < -10) p.x = W + 10; else if (p.x > W + 10) p.x = -10;
-      if (p.y < -10) p.y = H + 10; else if (p.y > H + 10) p.y = -10;
+    for (const p of P) {
+      p.x += p.vx; p.y += p.vy; p.ph += .012; p.a = p.a0 + Math.sin(p.ph) * .35;
+      if (p.y < -20 || p.x < -20 || p.x > W + 20) Object.assign(p, spawn(false));
       const dx = p.x - m.sx, dy = p.y - m.sy, d = Math.hypot(dx, dy);
-      if (d < 150 && d > 1) { p.x += dx / d * (150 - d) * .018; p.y += dy / d * (150 - d) * .018; }
-      cx.fillStyle = `rgba(${p.c},.7)`; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.283); cx.fill();
-      if (m.seen && d < 170) { cx.strokeStyle = `rgba(188,133,28,${(1 - d / 170) * .45})`; cx.beginPath(); cx.moveTo(p.x, p.y); cx.lineTo(m.sx, m.sy); cx.stroke(); }
-      for (let j = i + 1; j < P.length; j++) {
-        const q = P[j], ex = p.x - q.x, ey = p.y - q.y, e = ex * ex + ey * ey;
-        if (e < 12100) { cx.strokeStyle = `rgba(${p.c},${(1 - Math.sqrt(e) / 110) * .2})`; cx.beginPath(); cx.moveTo(p.x, p.y); cx.lineTo(q.x, q.y); cx.stroke(); }
-      }
+      if (d < 140 && d > 1) { p.x += dx / d * (140 - d) * .02; p.y += dy / d * (140 - d) * .02; }
+      tri(p);
     }
   }
   requestAnimationFrame(frame);
