@@ -37,7 +37,7 @@
     'Мы — студенческая команда Enactus EC. Создаём проекты, которые помогают улучшать жизнь людей и студентов.': ['We are the Enactus EC student team. We build projects that help improve the lives of people and students.', 'Биз Enactus EC студенттик командабыз. Адамдардын жана студенттердин жашоосун жакшыртууга жардам берген долбоорлорду түзөбүз.'],
     'проекта': ['projects', 'долбоор'], 'направления': ['departments', 'багыт'], 'лидера': ['leaders', 'лидер'], 'советника': ['advisors', 'кеңешчи'],
     'Студенты колледжа и университета': ['College and university students', 'Колледждин жана университеттин студенттери'],
-    'Инженерное мышление': ['Engineering mindset', 'Инженердик ой жүгүртүү'], 'Проекты с пользой': ['Projects that make a difference', 'Пайдалуу долбоорлор'],
+    'Люди': ['People', 'Адамдар'], 'Планета': ['Planet', 'Планета'], 'Процветание': ['Prosperity', 'Гүлдөнүү'], 'Предпринимательские действия ради других': ['Entrepreneurial action for others', 'Башкалар үчүн ишкердик аракет'], 'Инженерное мышление': ['Engineering mindset', 'Инженердик ой жүгүртүү'], 'Проекты с пользой': ['Projects that make a difference', 'Пайдалуу долбоорлор'],
     'Команда в действии': ['The team in action', 'Команда иш үстүндө'], 'Три направления.': ['Three departments.', 'Үч багыт.'], 'Одна команда.': ['One team.', 'Бир команда.'],
     'Наведите на строку, чтобы увидеть, чем занимается направление. Каждая роль усиливает проекты Enactus EC.': ['Hover over a row to learn what each department does. Every role strengthens Enactus EC projects.', 'Багыттын ишин көрүү үчүн саптын үстүнө алып барыңыз. Ар бир роль Enactus EC долбоорлорун күчөтөт.'],
     'Рассказывает о команде, проектах и результатах — от публикаций до презентаций.': ['Shares the team, its projects and results, from posts to presentations.', 'Команда, долбоорлор жана жыйынтыктар тууралуу посттордон презентацияларга чейин айтып берет.'],
@@ -168,7 +168,7 @@
         en: 'We create<br>solutions that <span>move us forward.</span>',
         ky: 'Биз адамдарды<br><span>алдыга жылдырган чечимдерди жаратабыз.</span>',
       };
-      heroTitle.innerHTML = heroTitles[lang];
+      heroTitle.innerHTML = heroTitles[lang].replace('</span>', '<i class="hero-chevrons" aria-hidden="true"><b></b><b></b><b></b></i></span>');
     }
     const description = document.querySelector('meta[name="description"]');
     if (description?.content) description.content = words[description.content] || description.content;
